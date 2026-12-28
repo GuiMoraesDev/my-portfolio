@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useTransition } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { LogoMark, LogoWordmark } from "@/components/atoms/Logo";
+import { SITE_NAME } from "@/constants/site";
 import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useStore } from "@/stores/createStore";
 import { stageStore } from "@/stores/stage";
@@ -34,12 +36,11 @@ export const Header = () => {
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 md:px-8">
         <a
           href="#top"
-          className={twMerge(
-            "rounded-sm font-mono text-sm font-medium",
-            focusRing,
-          )}
+          className={twMerge("flex items-center gap-2.5 rounded-sm", focusRing)}
         >
-          guimoraes<span className="text-accent-500">.dev</span>
+          <LogoMark className="size-8" />
+          <LogoWordmark className="hidden h-4.5 sm:block" />
+          <span className="sr-only">{SITE_NAME}</span>
         </a>
 
         <nav className="flex items-center gap-2 min-[380px]:gap-4">

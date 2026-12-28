@@ -1,4 +1,9 @@
 {
+  "metadata": {
+    "title": "Guilherme Moraes | Senior Software Engineer",
+    "description": "Senior Software Engineer in Brazil, working remotely with product teams in the United States and Switzerland. I build reliable frontend systems with React, Next.js and TypeScript.",
+    "image-alt": "Guilherme Moraes, Senior Software Engineer. The pixel-art mascot Cria says: “I build frontend systems that stay reliable as products and teams grow.”"
+  },
   "links": {
     "home": "Home",
     "contact": "Contact"

@@ -1,11 +1,14 @@
 import "@/styles/globals.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { getTranslations } from "next-intl/server";
 
 import { Backdrop } from "@/components/atoms/Backdrop";
 import { Footer } from "@/components/organisms/Footer";
 import { Header } from "@/components/organisms/Header";
+import { AUTHOR, SITE_NAME, SITE_URL } from "@/constants/site";
+import { GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 import { AppProvider } from "@/provider/AppProvider";
 
 const geist = Geist({
@@ -20,46 +23,74 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const description =
-  "Senior Software Engineer building reliable, maintainable frontend systems with React, Next.js and TypeScript.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.guimoraes.dev"),
-  referrer: "origin-when-cross-origin",
-  keywords: [
-    "portfolio",
-    "frontend engineer",
-    "TypeScript",
-    "Next.js",
-    "React",
-    "JavaScript",
-    "Node.js",
-  ],
-  authors: { name: "Guilherme Moraes", url: "https://github.com/GuiMoraesDev" },
-  creator: "Guilherme Moraes",
-  publisher: "Guilherme Moraes",
-  title: "Guilherme Moraes | Software engineer",
-  description,
-  openGraph: {
-    title: "Guilherme Moraes",
-    description,
-    url: "https://www.guimoraes.dev/",
-    siteName: "Guilherme Moraes | Software engineer",
-    locale: "en",
-    type: "website",
-  },
-};
-
 type RootLayoutProps = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 };
+
+const OPEN_GRAPH_LOCALES: Record<string, string> = {
+  en: "en_US",
+  pt: "pt_BR",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0d020d",
+  colorScheme: "dark",
+};
+
+export const generateMetadata = async ({
+  params,
+}: Pick<RootLayoutProps, "params">): Promise<Metadata> => {
+  const { locale } = await params;
+  const t = await getTranslations("metadata");
+  const title = t("title");
+  const description = t("description");
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    applicationName: SITE_NAME,
+    authors: { name: AUTHOR, url: SITE_URL },
+    creator: AUTHOR,
+    referrer: "origin-when-cross-origin",
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: SITE_NAME,
+      title,
+      description,
+      locale: OPEN_GRAPH_LOCALES[locale],
+      images: {
+        url: "/share-image.png",
+        width: 1200,
+        height: 630,
+        alt: t("image-alt"),
+      },
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+};
+
+const profileData = ({ jobTitle }: { jobTitle: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: AUTHOR,
+    url: SITE_URL,
+    jobTitle,
+    sameAs: [LINKEDIN_URL, GITHUB_URL],
+  },
+});
 
 export default async function RootLayout({
   children,
   params,
 }: RootLayoutProps) {
   const { locale } = await params;
+  const t = await getTranslations("presentation");
 
   return (
     <html
@@ -68,6 +99,12 @@ export default async function RootLayout({
       lang={locale}
     >
       <body className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-bg-canvas font-body text-text-primary">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(profileData({ jobTitle: t("title") })),
+          }}
+        />
         <AppProvider>
           <Backdrop />
           <Header />

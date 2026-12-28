@@ -1,4 +1,9 @@
 {
+  "metadata": {
+    "title": "Guilherme Moraes | Engenheiro de Software Sênior",
+    "description": "Engenheiro de Software Sênior no Brasil, com trabalho remoto para times de produto nos Estados Unidos e na Suíça. Construo sistemas de frontend confiáveis com React, Next.js e TypeScript.",
+    "image-alt": "Guilherme Moraes, Engenheiro de Software Sênior. A mascote Cria, em pixel art, diz em inglês: “Construo sistemas de frontend que continuam confiáveis enquanto produtos e times crescem.”"
+  },
   "links": {
     "home": "Início",
     "contact": "Contato"

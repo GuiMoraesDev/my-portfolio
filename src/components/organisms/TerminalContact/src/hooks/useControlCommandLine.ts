@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
+import { commandName } from "../utils/commandName";
 import { findSuggestion } from "../utils/suggestion";
 
 import {
@@ -12,6 +13,7 @@ import {
 import { RPS_URL } from "@/constants/projects";
 import { GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 import { huntStore } from "@/stores/hunt";
+import { track } from "@/utils/analytics";
 import { getYearsOfExperience } from "@/utils/yearsOfExperience";
 
 export type TerminalLine = {
@@ -216,12 +218,21 @@ export const useControlCommandLine = () => {
     }
   };
 
+  const knownNames = [
+    ...PLAIN_COMMAND_NAMES,
+    ...slashCommandNames.map((name) => `/${name}`),
+  ];
+
   const onSubmitCommand = (input: string) => {
     const trimmed = input.trim();
     const result = runCommand(trimmed);
 
     if (trimmed) {
       setHistory((prev) => [trimmed, ...prev]);
+      track({
+        event: "terminal_command",
+        properties: { command: commandName({ text: trimmed, knownNames }) },
+      });
     }
 
     if (result.clear) {

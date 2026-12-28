@@ -1,15 +1,22 @@
 import { playFanfare, unlockAudio } from "./fanfare";
 import { type Turn } from "./game";
 
-import { huntStore, type Relic, RELICS } from "@/stores/hunt";
+import { type Hunt, huntStore, type Relic, RELICS } from "@/stores/hunt";
 import {
   announce,
   exciteCria,
   showHuntScene,
   stageStore,
 } from "@/stores/stage";
+import { track } from "@/utils/analytics";
 
 const DANCE_DURATION = 3_400;
+
+const trackProgress = ({ pieces, relics }: Pick<Hunt, "pieces" | "relics">) =>
+  track({
+    event: "plum_hunt_progress",
+    properties: { pieces, relics: relics.length },
+  });
 
 export const advanceHunt = ({
   hunt,
@@ -20,6 +27,7 @@ export const advanceHunt = ({
 
   if (isRecap || hunt.pieces !== before.pieces) {
     showHuntScene(hunt.pieces);
+    trackProgress(hunt);
   }
   if (hunt.pieces === 2 && before.pieces === 1) announce("two-pieces");
 };
@@ -41,6 +49,7 @@ export const finishHunt = () => {
 export const findRelic = (relic: Relic) => {
   const relics = [...new Set([...huntStore.get().relics, relic])];
   unlockAudio();
+  trackProgress({ pieces: relics.length < RELICS.length ? 2 : 3, relics });
 
   if (relics.length < RELICS.length) {
     huntStore.set({ relics });

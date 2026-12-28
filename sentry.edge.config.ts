@@ -5,12 +5,14 @@
 
 import * as Sentry from "@sentry/nextjs";
 
-import { isTrackingEnabled } from "@/utils/tracking";
+import { isTrackingEnabled, SENTRY_DATA_COLLECTION } from "@/utils/tracking";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   enabled: isTrackingEnabled(),
+
+  dataCollection: SENTRY_DATA_COLLECTION,
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,

@@ -11,11 +11,18 @@ import {
 
 import { useStore } from "@/stores/createStore";
 import { huntStore } from "@/stores/hunt";
+import { track } from "@/utils/analytics";
 
 const tellConsole = (...lines: string[]) =>
   lines.forEach((line) => {
     // eslint-disable-next-line no-console
     console.log(`%c${line}`, "color: #ce8bb3; font: 600 14px monospace");
+  });
+
+const trackQuestion = (action: "right" | "wrong" | "hint") =>
+  track({
+    event: "console_question",
+    properties: { question: huntStore.get().question + 1, action },
   });
 
 export const useConsoleQuestions = () => {
@@ -33,14 +40,17 @@ export const useConsoleQuestions = () => {
     Object.assign(window, {
       answer: (value: unknown) =>
         whileAsking(() => {
-          const turn = checkAnswer({ value, hunt: huntStore.get(), t });
+          const hunt = huntStore.get();
+          const turn = checkAnswer({ value, hunt, t });
+          trackQuestion(turn.hunt === hunt ? "wrong" : "right");
           tellConsole(...turn.lines);
           advanceHunt(turn);
         }),
       hint: () =>
-        whileAsking(() =>
-          tellConsole(questionHint({ hunt: huntStore.get(), t })),
-        ),
+        whileAsking(() => {
+          trackQuestion("hint");
+          tellConsole(questionHint({ hunt: huntStore.get(), t }));
+        }),
     });
 
     tellConsole(t("console-intro"), questionText({ hunt: huntStore.get(), t }));

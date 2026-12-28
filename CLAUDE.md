@@ -60,6 +60,8 @@ Each component folder uses an `index.ts` barrel re-export and keeps the implemen
 
 **Styling** uses Tailwind CSS v4 with `tailwind-merge` and `tailwind-variants`. Canonical class ordering is enforced by ESLint (`eslint-plugin-tailwind-canonical-classes`). Theme tokens live in `src/styles/globals.css`: prefer the semantic ones (e.g. `bg-bg-canvas`, `bg-bg-elevated`, `text-text-primary/secondary/muted`, `border-border-subtle/strong`, `text-accent-500`). Styles that need custom keyframes or docking positions sit next to it, one file per organism. Fonts are Geist (`font-body`/`font-title`) and Geist Mono (`font-mono`). `:root[data-plum]` is the Plum Hunt prize theme.
 
+**Analytics**: Vercel Analytics counts every visit. PostHog (`src/utils/analytics.ts`, started by `Tracking` in `src/provider/src/`) loads only in production and only after the visitor answers Cria (`visitorStore.tracking`): `all` adds replays (with console output, for Plum Hunt) and a saved ID, `anonymous` is cookieless, `off` sends nothing. Send events with `track`; never send text the visitor typed, and add `ph-no-capture` to elements that show it. New data collection must be added to `cria.see-how`.
+
 **Observability**: Sentry is integrated via `@sentry/nextjs` with source map upload. `src/instrumentation.ts` / `src/instrumentation-client.ts` initialize it.
 
 ## Testing

@@ -40,6 +40,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-28">
       <section
+        id="intro"
         data-testid="presentation"
         className="flex flex-col gap-8 pt-10 md:pt-24"
       >

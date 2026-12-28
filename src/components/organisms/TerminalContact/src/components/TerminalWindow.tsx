@@ -87,7 +87,10 @@ export const TerminalWindow = ({
         {lines.map((line, index) => (
           <li key={index} className="flex flex-col">
             {line.type === "input" && (
-              <div data-testid="terminal-line-input" className="flex gap-2">
+              <div
+                data-testid="terminal-line-input"
+                className="ph-no-capture flex gap-2"
+              >
                 <span className="text-plum-300 select-none">$</span>
                 <span className="text-text-primary">{line.text}</span>
               </div>
@@ -108,7 +111,7 @@ export const TerminalWindow = ({
             {line.type === "error" && (
               <div
                 data-testid="terminal-line-error"
-                className="pl-4 text-red-400"
+                className="ph-no-capture pl-4 text-red-400"
               >
                 {line.text}
               </div>
@@ -116,7 +119,7 @@ export const TerminalWindow = ({
             {line.type === "output" && (
               <div
                 data-testid="terminal-line-output"
-                className="pl-4 wrap-anywhere whitespace-pre-wrap text-text-secondary"
+                className="ph-no-capture pl-4 wrap-anywhere whitespace-pre-wrap text-text-secondary"
               >
                 {line.text}
               </div>

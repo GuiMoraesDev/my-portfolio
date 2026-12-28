@@ -1,5 +1,7 @@
 import { createStore } from "./createStore";
 
+import { type TrackingLevel } from "@/utils/analytics";
+
 export const INTENTS = ["hiring", "engineering", "looking"] as const;
 
 export type Intent = (typeof INTENTS)[number];
@@ -11,6 +13,7 @@ type SavedVisitor = {
   intent: Intent | null;
   toldOnVisit: number;
   asked: string[];
+  tracking: TrackingLevel | null;
 };
 
 export const visitorStore = createStore<SavedVisitor>({
@@ -21,6 +24,7 @@ export const visitorStore = createStore<SavedVisitor>({
     intent: null,
     toldOnVisit: 0,
     asked: [],
+    tracking: null,
   },
   storageKey: "visitor",
 });

@@ -8,6 +8,7 @@ import { type Visitor } from "@/provider/src/VisitorProvider";
 import { useStore } from "@/stores/createStore";
 import { huntStore } from "@/stores/hunt";
 import { visitorStore } from "@/stores/visitor";
+import { canAskToTrack, TRACKING_LEVELS } from "@/utils/analytics";
 
 const zoneName = ({ zone, locale }: { zone: string; locale: string }) =>
   new Intl.DateTimeFormat(locale, {
@@ -21,9 +22,10 @@ type SeeHowProps = { visitor: Visitor; onBack: () => void };
 
 export const SeeHow = ({ visitor, onBack }: SeeHowProps) => {
   const t = useTranslations("cria.see-how");
+  const tTracking = useTranslations("cria.tracking");
   const tAnswers = useTranslations("cria.intents");
   const locale = useLocale();
-  const { visits, intent } = useStore(visitorStore);
+  const { visits, intent, tracking } = useStore(visitorStore);
   const { isPlaying, pieces } = useStore(huntStore);
 
   const facts = [
@@ -35,6 +37,11 @@ export const SeeHow = ({ visitor, onBack }: SeeHowProps) => {
     ...(isPlaying
       ? [{ id: "hunt", value: t("hunt.progress", { pieces }) }]
       : []),
+    ...(canAskToTrack
+      ? [{ id: "usage", value: t(`usage.${tracking ?? "unanswered"}`) }]
+      : []),
+    { id: "counts", value: t("counts.value") },
+    { id: "errors", value: t("errors.value") },
   ];
 
   return (
@@ -56,6 +63,25 @@ export const SeeHow = ({ visitor, onBack }: SeeHowProps) => {
           </div>
         ))}
       </dl>
+      {canAskToTrack && (
+        <div
+          role="group"
+          aria-label={t("usage.label")}
+          className="flex flex-wrap gap-x-4 border-t border-balloon-line"
+        >
+          {TRACKING_LEVELS.map((level) => (
+            <QuietButton
+              key={level}
+              data-testid={`tracking-${level}`}
+              aria-pressed={tracking === level}
+              onClick={() => visitorStore.set({ tracking: level })}
+              className="aria-pressed:font-semibold aria-pressed:text-balloon-link aria-pressed:no-underline"
+            >
+              {tTracking(level)}
+            </QuietButton>
+          ))}
+        </div>
+      )}
       <QuietButton onClick={onBack} className="self-start">
         {t("back")}
       </QuietButton>

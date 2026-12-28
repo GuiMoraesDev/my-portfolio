@@ -328,7 +328,32 @@
         "label": "Plum Hunt",
         "progress": "{pieces} of 3 pieces",
         "how": "Your progress in the game, saved in this browser."
+      },
+      "usage": {
+        "label": "Analytics",
+        "all": "All allowed",
+        "anonymous": "Anonymous only",
+        "off": "Off",
+        "unanswered": "Not answered yet",
+        "how": "“Allow all” records your clicks, scrolling, reading time, answers to me, game progress, right and wrong console answers, hints and terminal command names, plus a replay of your visit with the messages in the browser console, and saves an ID in this browser. “Anonymous only” collects the same without the replay or the ID: a code made from your connection counts you instead. An analytics service keeps it in the EU. What you type is never sent."
+      },
+      "counts": {
+        "label": "Visit counts",
+        "how": "Counts every visit without cookies: page, country, device and the site that sent you here.",
+        "value": "Every visit, anonymously"
+      },
+      "errors": {
+        "label": "Errors and speed",
+        "how": "Receives errors and loading times, with your browser and device type, so Guilherme can fix problems.",
+        "value": "Sent automatically"
       }
+    },
+    "tracking": {
+      "ask": "Allow analytics?",
+      "details": "This website uses analytics to improve. You can change this any time in “See how”.",
+      "all": "Allow all",
+      "anonymous": "Anonymous only",
+      "off": "Turn off"
     }
   },
   "hunt": {

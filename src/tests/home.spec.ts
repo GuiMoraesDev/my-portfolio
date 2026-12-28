@@ -248,9 +248,13 @@ test.describe("Cria", () => {
     return balloon;
   };
 
+  const chooseAnonymous = (page: Page) =>
+    page.getByText(enTranslations.cria.tracking.anonymous).click();
+
   test("greets by source and answers a hiring question", async ({ page }) => {
     await page.goto("/?from=linkedin");
     const balloon = await openBalloon(page);
+    await chooseAnonymous(page);
     await expect(balloon).toContainText("LinkedIn");
 
     await balloon.getByText(enTranslations.cria.intents.hiring).click();
@@ -262,9 +266,38 @@ test.describe("Cria", () => {
     await expect(balloon.locator('a[href^="mailto:"]')).toBeVisible();
   });
 
+  test("asks before tracking and lets visitors change their mind", async ({
+    page,
+  }) => {
+    const { tracking, "see-how": seeHow } = enTranslations.cria;
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+
+    await expect(balloon).toContainText(tracking.ask);
+    await chooseAnonymous(page);
+    await expect(balloon).toBeFocused();
+    await expect(balloon).toContainText(enTranslations.cria["what-brings-you"]);
+
+    await page.reload();
+    await openBalloon(page);
+    await expect(balloon).not.toContainText(tracking.ask);
+
+    await balloon.getByText(seeHow.open, { exact: true }).click();
+    await expect(balloon).toContainText(seeHow.usage.anonymous);
+    await page.getByTestId("tracking-off").click();
+    await expect(page.getByTestId("tracking-off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(requests.filter((url) => url.includes("posthog"))).toEqual([]);
+  });
+
   test("hides everything custom in the standard version", async ({ page }) => {
     await page.goto("/?from=linkedin");
     await openBalloon(page);
+    await chooseAnonymous(page);
     await expect(page.getByTestId("visitor-scene")).toBeVisible();
 
     await page.getByTestId("toggle-standard").click();

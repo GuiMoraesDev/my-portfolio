@@ -328,7 +328,32 @@
         "label": "Plum Hunt",
         "progress": "{pieces} de 3 peças",
         "how": "Seu progresso no jogo, salvo neste navegador."
+      },
+      "usage": {
+        "label": "Análise de uso",
+        "all": "Tudo permitido",
+        "anonymous": "Só dados anônimos",
+        "off": "Desativada",
+        "unanswered": "Ainda sem resposta",
+        "how": "“Permitir tudo” registra seus cliques, a rolagem, o tempo de leitura, suas respostas para mim, o progresso no jogo, os acertos, erros e dicas no console e os nomes dos comandos do terminal, com uma gravação da sua visita e as mensagens do console do navegador, e salva um ID neste navegador. “Só dados anônimos” coleta o mesmo sem a gravação e sem o ID: um código criado a partir da sua conexão conta você. Um serviço de análise guarda tudo na União Europeia. O que você digita nunca é enviado."
+      },
+      "counts": {
+        "label": "Contagem de visitas",
+        "how": "Conta todas as visitas sem cookies: página, país, dispositivo e o site que trouxe você aqui.",
+        "value": "Todas as visitas, de forma anônima"
+      },
+      "errors": {
+        "label": "Erros e velocidade",
+        "how": "Recebe erros e tempos de carregamento, com o tipo de navegador e dispositivo, para Guilherme corrigir problemas.",
+        "value": "Enviados automaticamente"
       }
+    },
+    "tracking": {
+      "ask": "Permitir análise de uso?",
+      "details": "Este site usa análise de uso para melhorar. Você pode mudar isso quando quiser em “Ver como”.",
+      "all": "Permitir tudo",
+      "anonymous": "Só dados anônimos",
+      "off": "Desativar"
     }
   },
   "hunt": {

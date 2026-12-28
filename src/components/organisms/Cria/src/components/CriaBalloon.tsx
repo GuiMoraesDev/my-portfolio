@@ -9,6 +9,7 @@ import { IntentQuestion, Menu } from "./Menu";
 import { OverlapBars, OverlapText } from "./Overlap";
 import { Line, NextLink, Note, QuietButton } from "./parts";
 import { SeeHow } from "./SeeHow";
+import { TrackingQuestion } from "./TrackingQuestion";
 
 import { type Visitor } from "@/provider/src/VisitorProvider";
 import { useStore } from "@/stores/createStore";
@@ -20,6 +21,7 @@ import {
   tellIntent,
   visitorStore,
 } from "@/stores/visitor";
+import { canAskToTrack, track } from "@/utils/analytics";
 import { mailTo } from "@/utils/mailTo";
 
 const dividerClassName = "border-t border-balloon-line";
@@ -30,8 +32,10 @@ export const CriaBalloon = ({ visitor }: { visitor: Visitor }) => {
   return (
     <div className="relative">
       <div
+        data-balloon
         data-testid="cria-balloon"
-        className="balloon relative flex max-h-[calc(100dvh-160px)] w-[min(288px,calc(100vw-24px))] flex-col gap-1.5 overflow-y-auto rounded-xl bg-text-primary px-4 pt-3.5 pb-2.5 shadow-2xl"
+        tabIndex={-1}
+        className="balloon relative flex max-h-[calc(100dvh-160px)] w-[min(288px,calc(100vw-24px))] flex-col gap-1.5 overflow-y-auto rounded-xl bg-text-primary px-4 pt-3.5 pb-2.5 shadow-2xl outline-none"
       >
         <BalloonContent visitor={visitor} />
         <button
@@ -54,7 +58,7 @@ export const CriaBalloon = ({ visitor }: { visitor: Visitor }) => {
 const BalloonContent = ({ visitor }: { visitor: Visitor }) => {
   const t = useTranslations("cria");
   const { isPeeking, news } = useStore(stageStore);
-  const { intent } = useStore(visitorStore);
+  const { intent, tracking } = useStore(visitorStore);
   const { relics } = useStore(huntStore);
   const [questionId, setQuestionId] = useState<string | null>(null);
   const [isExplaining, setIsExplaining] = useState(false);
@@ -65,6 +69,7 @@ const BalloonContent = ({ visitor }: { visitor: Visitor }) => {
   const ask = (id: string) => {
     setQuestionId(id);
     markAsked(id);
+    track({ event: "cria_question_opened", properties: { question: id } });
     exciteCria({ duration: 1_200 });
   };
 
@@ -95,6 +100,10 @@ const BalloonContent = ({ visitor }: { visitor: Visitor }) => {
     return <SeeHow visitor={visitor} onBack={() => setIsExplaining(false)} />;
   }
 
+  if (canAskToTrack && tracking === null) {
+    return <TrackingQuestion onExplain={() => setIsExplaining(true)} />;
+  }
+
   if (intent && question) {
     return (
       <>
@@ -118,11 +127,9 @@ const BalloonContent = ({ visitor }: { visitor: Visitor }) => {
       )}
       {intent === "hiring" && <Invitation />}
       <div className={`flex flex-wrap gap-x-4 ${dividerClassName}`}>
-        {!visitor.isStandard && (
-          <QuietButton onClick={() => setIsExplaining(true)}>
-            {t("see-how.open")}
-          </QuietButton>
-        )}
+        <QuietButton onClick={() => setIsExplaining(true)}>
+          {t("see-how.open")}
+        </QuietButton>
         <QuietButton data-testid="toggle-standard" onClick={toggleStandard}>
           {t(visitor.isStandard ? "show-custom" : "show-standard")}
         </QuietButton>

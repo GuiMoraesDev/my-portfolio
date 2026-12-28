@@ -61,7 +61,7 @@ export const TerminalInput = (props: TerminalInputProps) => {
           value={input}
           onChange={onInputChange}
           onKeyDown={onKeyDown}
-          className="min-w-0 flex-1 bg-transparent text-base text-text-primary caret-plum-300 outline-none placeholder:text-text-muted"
+          className="ph-no-capture min-w-0 flex-1 bg-transparent text-base text-text-primary caret-plum-300 outline-none placeholder:text-text-muted"
           placeholder={t("input-placeholder")}
           aria-label={t("input-label")}
           autoComplete="off"

@@ -342,7 +342,7 @@
       "questions": "Cria: Piece 2 needs three answers. Reply with: answer [text]",
       "relics": "Cria: I have piece 3, and I’ll trade it for three 16-bit things I lost.",
       "look-around": "Cria: They just appeared in the background of this page. Close the terminal and look around.",
-      "done": "Cria: The plum is whole again: #CE8BB3. Type theme to switch the plum version on or off."
+      "done": "Cria: The plum is whole again: #CE8BB3. Type palette to see your prize, or theme to turn this site plum."
     },
     "files": {
       "readme": "A plum color code broke into three pieces. The first one is locked in gem.lock.",
@@ -382,11 +382,12 @@
       "cartridge": "Game cartridge"
     },
     "victory": {
-      "speech": "You did it! The 3 pieces are back together, and the plum is whole again. Thank you for playing! Your prize is a plum version of this site. Want to try it?",
-      "theme-on": "Turn the site plum",
-      "theme-off": "Back to the original",
-      "tell": "Tell Guilherme you won",
-      "email-subject": "I put the plum back together",
+      "speech": "You did it! The plum is whole again. Your prize is the color palette of this site, to use in your own apps. Copy it all, or pick a color.",
+      "copy-all": "Copy the palette",
+      "copy-color": "Copy {hex}",
+      "copied": "{hex} copied",
+      "copied-all": "Copied as CSS",
+      "copy-failed": "Couldn’t copy. Type palette in the terminal.",
       "close": "Close"
     },
     "counter": "{count} of 3 pieces"

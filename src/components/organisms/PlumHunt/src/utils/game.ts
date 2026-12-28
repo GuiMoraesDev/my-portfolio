@@ -1,5 +1,7 @@
 import { type useTranslations } from "next-intl";
 
+import { paletteLines } from "./palette";
+
 import { type Hunt, NEW_HUNT } from "@/stores/hunt";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -105,6 +107,7 @@ export const HUNT_COMMANDS = [
   "unlock",
   "answer",
   "hint",
+  "palette",
   "theme",
 ];
 
@@ -165,6 +168,9 @@ export const playHunt = ({
       return hunt.pieces === 1 && !canUseConsole
         ? say(questionHint({ hunt, t }))
         : say(...continueWith(hunt));
+
+    case "palette":
+      return hunt.pieces < PIECES.length ? null : say(...paletteLines());
 
     case "theme":
       return hunt.pieces < PIECES.length

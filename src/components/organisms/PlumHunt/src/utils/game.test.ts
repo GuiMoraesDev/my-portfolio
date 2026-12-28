@@ -23,6 +23,7 @@ describe("playHunt", () => {
   it("leaves other commands to the terminal", () => {
     expect(play({ text: "whoami" })).toBeNull();
     expect(play({ text: "theme" })).toBeNull();
+    expect(play({ text: "palette" })).toBeNull();
   });
 
   it("hides dot files unless asked", () => {
@@ -52,6 +53,13 @@ describe("playHunt", () => {
     const turn = play({ text: "answer object", hunt, canUseConsole: true });
     expect(turn?.hunt.question).toBe(0);
     expect(turn?.lines[0]).toContain("console");
+  });
+
+  it("prints the palette to winners", () => {
+    const hunt = { ...NEW_HUNT, pieces: 3 };
+    expect(play({ text: "palette", hunt })?.lines).toContain(
+      "  --color-plum: #ce8bb3;",
+    );
   });
 
   it("starts over with /plum reset", () => {

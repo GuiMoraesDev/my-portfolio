@@ -18,6 +18,7 @@
 .hunt-scene {
   --speech-start: 2.3s;
 
+  position: relative;
   display: flex;
   min-height: 100%;
   flex-direction: column;

@@ -292,8 +292,9 @@ test.describe("Plum Hunt", () => {
     }
 
     await expect(page.getByTestId("victory-dialog")).toBeVisible();
-    await page.getByTestId("victory-theme").click();
-    await expect(page.locator("html")).toHaveAttribute("data-plum", "");
+    await expect(page.getByTestId("fireworks")).toBeAttached();
+    await expect(page.getByTestId("palette-color")).toHaveCount(10);
+    await expect(page.getByTestId("copy-palette")).toBeVisible();
   });
 });
 

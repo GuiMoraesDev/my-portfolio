@@ -342,7 +342,7 @@
       "questions": "Cria: A peça 2 precisa de três respostas. Responda com: answer [texto]",
       "relics": "Cria: A peça 3 está comigo, e troco por três objetos de 16 bits que perdi.",
       "look-around": "Cria: Eles acabaram de aparecer no fundo desta página. Feche o terminal e procure.",
-      "done": "Cria: A ameixa está inteira de novo: #CE8BB3. Digite theme para ligar ou desligar a versão ameixa."
+      "done": "Cria: A ameixa está inteira de novo: #CE8BB3. Digite palette para ver seu prêmio, ou theme para deixar este site ameixa."
     },
     "files": {
       "readme": "Um código de cor ameixa quebrou em três peças. A primeira está trancada em gem.lock.",
@@ -382,11 +382,12 @@
       "cartridge": "Cartucho de jogo"
     },
     "victory": {
-      "speech": "Você conseguiu! As 3 peças estão juntas, e a ameixa está inteira de novo. Agradeço por jogar! Seu prêmio é uma versão ameixa deste site. Quer testar?",
-      "theme-on": "Deixar o site ameixa",
-      "theme-off": "Voltar ao original",
-      "tell": "Contar para Guilherme",
-      "email-subject": "Montei a ameixa de novo",
+      "speech": "Você conseguiu! A ameixa está inteira de novo. Seu prêmio é a paleta de cores deste site, para usar nos seus apps. Copie tudo ou escolha uma cor.",
+      "copy-all": "Copiar a paleta",
+      "copy-color": "Copiar {hex}",
+      "copied": "{hex} copiado",
+      "copied-all": "Copiado como CSS",
+      "copy-failed": "Não deu para copiar. Digite palette no terminal.",
       "close": "Fechar"
     },
     "counter": "{count} de 3 peças"

@@ -1,0 +1,46 @@
+.balloon {
+  transform-origin: 90% 100%;
+  animation: balloon-pop 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) 0.2s backwards;
+}
+
+.balloon-tail {
+  animation: veil 0.3s ease 0.25s backwards;
+}
+
+.cria {
+  transition: transform 0.2s ease;
+}
+
+.cria:hover {
+  transform: translateY(-4px);
+}
+
+.cria:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+.cria[data-dancing="true"] svg {
+  animation: cria-dance 0.8s steps(1) infinite;
+}
+
+@keyframes balloon-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+
+@keyframes cria-dance {
+  0% {
+    transform: translate(-6px, 0) rotate(-8deg);
+  }
+  25% {
+    transform: translate(0, -12px);
+  }
+  50% {
+    transform: translate(6px, 0) rotate(8deg);
+  }
+  75% {
+    transform: translate(0, -12px) scaleX(-1);
+  }
+}

@@ -332,14 +332,14 @@
       "continue": "Aperte uma tecla ou toque para continuar",
       "start": "Boas-vindas ao Plum Hunt! Há muito tempo, uma cor ameixa se quebrou em 3 peças, que se espalharam por este site. Encontre todas, e eu terei um prêmio para você. A primeira está trancada em um arquivo do terminal. Digite ls para começar a procurar.",
       "console": "Você encontrou a primeira peça! A segunda está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac. Deixei 3 perguntas para você lá.",
-      "questions": "Você encontrou a primeira peça! Para ganhar a segunda, responda às minhas 3 perguntas no terminal. Digite answer e depois a sua resposta.",
+      "questions": "Você encontrou a primeira peça! A segunda está no console do seu navegador... Ops, você está no celular! Vou mostrar as perguntas aqui no terminal. Digite answer e depois a sua resposta.",
       "relics": "Duas peças! A última está comigo, e troco por três objetos de 16 bits que perdi: uma caneca, um disquete e um cartucho de jogo. Feche o terminal e procure no fundo desta página."
     },
     "status": "Plum Hunt: {count} de 3 peças {pieces}",
     "next": {
       "terminal": "Cria: A peça 1 está trancada em um destes arquivos. Comece com ls.",
       "console": "Cria: A peça 2 está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac.",
-      "questions": "Cria: A peça 2 precisa de três respostas. Responda com: answer [texto]",
+      "questions": "Cria: Ops, você está no celular, então trouxe minhas 3 perguntas para cá. Responda com: answer [texto]",
       "relics": "Cria: A peça 3 está comigo, e troco por três objetos de 16 bits que perdi.",
       "look-around": "Cria: Eles acabaram de aparecer no fundo desta página. Feche o terminal e procure.",
       "done": "Cria: A ameixa está inteira de novo: #CE8BB3. Digite palette para ver seu prêmio, ou theme para deixar este site ameixa."

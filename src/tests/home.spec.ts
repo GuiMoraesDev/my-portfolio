@@ -276,6 +276,30 @@ test.describe("Plum Hunt", () => {
     await expect(scene).toBeVisible();
   });
 
+  test("brings the console questions to the terminal on phones", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "Desktop players answer in the browser console");
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "plum-hunt",
+        JSON.stringify({ isPlaying: true, pieces: 1 }),
+      ),
+    );
+    await page.goto("/");
+    await page.getByTestId("terminal-open-button").click();
+    await page.getByTestId("terminal-input").fill("/plum");
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByTestId("hunt-scene")).toContainText(
+      enTranslations.hunt.scene.questions,
+    );
+    await expect(page.getByTestId("terminal-dialog")).toContainText(
+      enTranslations.hunt.questions[0].ask,
+    );
+  });
+
   test("shows the hidden items and the prize once two pieces are found", async ({
     page,
   }) => {

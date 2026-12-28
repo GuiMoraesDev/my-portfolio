@@ -332,14 +332,14 @@
       "continue": "Press any key or tap to continue",
       "start": "Welcome to Plum Hunt! Long ago, a plum color broke into 3 pieces, and they scattered across this site. Find them all, and I’ll have a prize for you. The first one is locked in a terminal file. Type ls to look around.",
       "console": "You found the first piece! The second one is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac. I left 3 questions for you there.",
-      "questions": "You found the first piece! To get the second one, answer my 3 questions in the terminal. Type answer, then your reply.",
+      "questions": "You found the first piece! The second one is in your browser’s console... Oops, you’re on a smartphone! Let me show you the questions right in the terminal. Type answer, then your reply.",
       "relics": "Two pieces! I have the last one, and I’ll trade it for three 16-bit things I lost: a mug, a floppy disk and a game cartridge. Close the terminal and look for them in the background of this page."
     },
     "status": "Plum Hunt: {count} of 3 pieces {pieces}",
     "next": {
       "terminal": "Cria: Piece 1 is locked in one of these files. Start with ls.",
       "console": "Cria: Piece 2 is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac.",
-      "questions": "Cria: Piece 2 needs three answers. Reply with: answer [text]",
+      "questions": "Cria: Oops, you’re on a smartphone, so I brought my 3 questions here. Reply with: answer [text]",
       "relics": "Cria: I have piece 3, and I’ll trade it for three 16-bit things I lost.",
       "look-around": "Cria: They just appeared in the background of this page. Close the terminal and look around.",
       "done": "Cria: The plum is whole again: #CE8BB3. Type palette to see your prize, or theme to turn this site plum."

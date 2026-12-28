@@ -1,11 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
-import { usePathname, useRouter } from "@/i18n/navigation";
 import { useStore } from "@/stores/createStore";
 import { stageStore } from "@/stores/stage";
 
@@ -67,19 +67,25 @@ export const Header = () => {
   );
 };
 
+let scrollBeforeSwitch: number | null = null;
+
 const LanguageSwitcher = ({ className }: { className?: string }) => {
   const locale = useLocale();
   const router = useRouter();
-  const pathname = usePathname();
 
   const [isPending, startTransition] = useTransition();
 
-  const handleLanguageChange = () => {
-    const finalLocale = locale === "en" ? "pt" : "en";
+  useEffect(() => {
+    if (scrollBeforeSwitch === null) return;
+    window.scrollTo({ top: scrollBeforeSwitch, behavior: "instant" });
+    scrollBeforeSwitch = null;
+  }, [locale]);
 
-    startTransition(() => {
-      router.replace(pathname, { locale: finalLocale, scroll: false });
-    });
+  const handleLanguageChange = () => {
+    const nextLocale = locale === "en" ? "pt" : "en";
+    scrollBeforeSwitch = window.scrollY;
+    document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; SameSite=Lax`;
+    startTransition(() => router.refresh());
   };
 
   return (

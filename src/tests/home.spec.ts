@@ -268,6 +268,10 @@ test.describe("Plum Hunt", () => {
 
     await expect(intro).toHaveCount(0);
     await expect(page.getByTestId("terminal-input")).toBeFocused();
+
+    await page.getByTestId("terminal-input").fill("/plum reset");
+    await page.keyboard.press("Enter");
+    await expect(intro).toBeVisible();
   });
 
   test("shows the hidden items and the prize once two pieces are found", async ({

@@ -1,6 +1,7 @@
 import { playFanfare, unlockAudio } from "./fanfare";
+import { type Turn } from "./game";
 
-import { type Hunt, huntStore, type Relic, RELICS } from "@/stores/hunt";
+import { huntStore, type Relic, RELICS } from "@/stores/hunt";
 import {
   announce,
   exciteCria,
@@ -10,12 +11,14 @@ import {
 
 const DANCE_DURATION = 3_400;
 
-export const advanceHunt = (hunt: Hunt) => {
+export const advanceHunt = ({
+  hunt,
+  isStarting = false,
+}: Pick<Turn, "hunt" | "isStarting">) => {
   const before = huntStore.get();
-  const hasStarted = hunt.isPlaying && !before.isPlaying;
   huntStore.set(hunt);
 
-  if (hasStarted || hunt.pieces !== before.pieces) {
+  if (isStarting || hunt.pieces !== before.pieces) {
     showHuntProgress(hunt.pieces);
   }
   if (hunt.pieces === 2 && before.pieces === 1) announce("two-pieces");

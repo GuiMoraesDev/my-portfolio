@@ -98,7 +98,7 @@ export const useControlCommandLine = () => {
     });
 
     if (turn) {
-      advanceHunt(turn.hunt);
+      advanceHunt(turn);
       return {
         lines: turn.lines.map((text) => ({ type: "output", text })),
       };

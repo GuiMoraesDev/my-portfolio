@@ -56,9 +56,9 @@ describe("playHunt", () => {
 
   it("starts over with /plum reset", () => {
     const hunt = { ...NEW_HUNT, pieces: 3, isPlum: true };
-    expect(play({ text: "/plum reset", hunt })?.hunt).toEqual({
-      ...NEW_HUNT,
-      isPlaying: true,
+    expect(play({ text: "/plum reset", hunt })).toMatchObject({
+      hunt: { ...NEW_HUNT, isPlaying: true },
+      isStarting: true,
     });
   });
 });

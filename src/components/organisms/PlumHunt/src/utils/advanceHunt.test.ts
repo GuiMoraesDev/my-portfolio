@@ -15,15 +15,15 @@ describe("advanceHunt", () => {
   });
 
   it("keeps the empty gem on screen when the game starts", () => {
-    advanceHunt(started);
+    advanceHunt({ hunt: started, isStarting: true });
     jest.runAllTimers();
     expect(stageStore.get().shownPieces).toBe(0);
   });
 
   it("shows the gem again for each new piece", () => {
-    advanceHunt({ ...started, pieces: 1 });
+    advanceHunt({ hunt: { ...started, pieces: 1 } });
     expect(stageStore.get().shownPieces).toBe(1);
-    advanceHunt({ ...started, pieces: 2 });
+    advanceHunt({ hunt: { ...started, pieces: 2 } });
     expect(stageStore.get().shownPieces).toBe(2);
     jest.runAllTimers();
     expect(stageStore.get().shownPieces).toBeNull();
@@ -31,13 +31,13 @@ describe("advanceHunt", () => {
 
   it("stays hidden when nothing was found", () => {
     huntStore.set({ ...started, pieces: 1 });
-    advanceHunt({ ...started, pieces: 1, question: 1 });
+    advanceHunt({ hunt: { ...started, pieces: 1, question: 1 } });
     expect(stageStore.get().shownPieces).toBeNull();
   });
 
-  it("shows the empty gem after a reset", () => {
-    huntStore.set({ ...started, pieces: 3 });
-    advanceHunt(started);
+  it("shows the empty gem after a reset before any piece was found", () => {
+    huntStore.set(started);
+    advanceHunt({ hunt: started, isStarting: true });
     expect(stageStore.get().shownPieces).toBe(0);
   });
 });

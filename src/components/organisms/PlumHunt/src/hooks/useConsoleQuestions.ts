@@ -35,7 +35,7 @@ export const useConsoleQuestions = () => {
         whileAsking(() => {
           const turn = checkAnswer({ value, hunt: huntStore.get(), t });
           tellConsole(...turn.lines);
-          advanceHunt(turn.hunt);
+          advanceHunt(turn);
         }),
       hint: () =>
         whileAsking(() =>

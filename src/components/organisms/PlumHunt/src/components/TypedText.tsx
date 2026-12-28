@@ -1,5 +1,4 @@
-const TYPING_START = 1.8;
-const LETTER_TIME = 0.025;
+import { LETTER_TIME, TYPING_START } from "../utils/typing";
 
 export const TypedText = ({ text }: { text: string }) => (
   <>

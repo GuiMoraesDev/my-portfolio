@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { type KeyboardEvent, useRef } from "react";
 
+import { BalloonTail } from "./BalloonTail";
+import { CriaPortrait } from "./CriaPortrait";
 import { Gem } from "./Gem";
 import { TypedText } from "./TypedText";
 
@@ -49,19 +51,25 @@ export const HuntIntro = () => {
           onCloseAutoFocus={returnFocus}
           onKeyDown={startOnKey}
           onClick={hideHuntProgress}
-          className="veil fixed inset-0 z-110 flex cursor-pointer flex-col items-center justify-center gap-10 overflow-hidden p-6 outline-none"
+          className="veil fixed inset-0 z-110 flex cursor-pointer flex-col overflow-hidden p-4 outline-none sm:p-8"
         >
-          <Gem pieces={0} />
-          <div className="story-box w-full max-w-130 bg-plum-900 px-5 py-4 font-mono text-text-primary">
-            <DialogTitle className="mb-2 text-sm text-plum-300">
-              {t("title")}
-            </DialogTitle>
-            <DialogDescription className="leading-relaxed">
-              <TypedText text={t("story")} />
-            </DialogDescription>
-            <p className="story-prompt mt-3 text-right text-sm text-plum-300">
-              {t("start")} <span aria-hidden>▼</span>
-            </p>
+          <div className="grid min-h-0 flex-1 place-items-center">
+            <Gem pieces={0} />
+          </div>
+          <div className="flex flex-col items-end gap-6 sm:flex-row sm:items-center sm:justify-end sm:gap-8">
+            <div className="story-balloon relative max-w-130 bg-text-primary px-5 py-4 font-mono text-plum-900">
+              <DialogTitle className="mb-1 text-sm text-balloon-link">
+                {t("speaker")}
+              </DialogTitle>
+              <DialogDescription className="text-sm leading-relaxed sm:text-base">
+                <TypedText text={t("story")} />
+              </DialogDescription>
+              <p className="story-prompt mt-2 text-right text-sm text-balloon-link">
+                {t("start")} <span aria-hidden>▼</span>
+              </p>
+              <BalloonTail />
+            </div>
+            <CriaPortrait speech={t("story")} />
           </div>
         </DialogContent>
       </DialogPortal>

@@ -126,7 +126,9 @@
   "footer": {
     "title": "Vamos construir algo confiável juntos.",
     "body": "Moro no Brasil e trabalho remotamente. O jeito mais rápido de falar comigo é por e-mail.",
-    "made-with-love": "Feito com café"
+    "made-with-love": "Feito com café",
+    "pause-motion": "Pausar animações",
+    "play-motion": "Retomar animações"
   },
   "terminal": {
     "close-label": "Fechar terminal",

@@ -9,6 +9,8 @@ import {
   type Sky,
 } from "../utils/fireworks";
 
+import { stageStore } from "@/stores/stage";
+
 const PIXEL_SIZE = 4;
 const FRAME_DURATION = 1000 / 30;
 const FRAMES_BETWEEN_ROCKETS = 14;
@@ -20,9 +22,9 @@ export const Fireworks = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
-    const prefersStill = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersStill =
+      stageStore.get().isMotionPaused ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!canvas || !context || prefersStill) return;
 
     let sky: Sky = { rockets: [], sparks: [] };

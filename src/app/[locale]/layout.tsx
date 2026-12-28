@@ -94,7 +94,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className={`${geist.variable} ${geistMono.variable} scroll-pt-20 scroll-smooth antialiased`}
+      className={`${geist.variable} ${geistMono.variable} scroll-pt-20 antialiased motion-safe:scroll-smooth`}
       data-scroll-behavior="smooth"
       lang={locale}
     >

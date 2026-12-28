@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { MotionToggle } from "@/components/molecules/MotionToggle";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 
 const linkClassName =
@@ -34,7 +35,10 @@ export const Footer = async () => {
             {t("footer.made-with-love")}
           </span>
 
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li className="motion-reduce:hidden">
+              <MotionToggle className={linkClassName} />
+            </li>
             <li>
               <a
                 href={GITHUB_URL}

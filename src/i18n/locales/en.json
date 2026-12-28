@@ -126,7 +126,9 @@
   "footer": {
     "title": "Let's build something reliable together.",
     "body": "Based in Brazil and working remotely. The fastest way to reach me is email.",
-    "made-with-love": "Made with coffee"
+    "made-with-love": "Made with coffee",
+    "pause-motion": "Pause animations",
+    "play-motion": "Play animations"
   },
   "terminal": {
     "close-label": "Close terminal",

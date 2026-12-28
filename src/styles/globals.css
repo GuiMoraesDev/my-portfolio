@@ -266,6 +266,20 @@
   }
 }
 
+:root:has([data-paused="true"]) {
+  .motion-flow,
+  .backdrop-glow {
+    animation-play-state: paused;
+  }
+
+  .animate-terminal-caret,
+  .portrait-blink,
+  .story-prompt,
+  .cria svg {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

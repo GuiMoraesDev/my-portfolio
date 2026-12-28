@@ -611,6 +611,44 @@ test.describe("Plum Hunt", () => {
   });
 });
 
+test.describe("Motion", () => {
+  const countEndless = (page: Page) =>
+    page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter(
+            ({ effect, playState }) =>
+              playState === "running" &&
+              effect?.getTiming().iterations === Infinity,
+          ).length,
+    );
+
+  test("pauses and plays every endless animation", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByTestId("motion-toggle");
+    expect(await countEndless(page)).toBeGreaterThan(0);
+
+    await toggle.click();
+    await expect(toggle).toHaveText(enTranslations.footer["play-motion"]);
+    await expect.poll(() => countEndless(page)).toBe(0);
+
+    await toggle.click();
+    await expect.poll(() => countEndless(page)).toBeGreaterThan(0);
+  });
+
+  test("scrolls instantly and needs no pause with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    await expect(page.getByTestId("motion-toggle")).toBeHidden();
+    expect(await countEndless(page)).toBe(0);
+  });
+});
+
 test.describe("Page elements", () => {
   test("if the page loads without errors or sideways scroll", async ({
     page,

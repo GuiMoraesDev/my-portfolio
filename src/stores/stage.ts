@@ -10,6 +10,7 @@ type Stage = {
   isDancing: boolean;
   isCelebrating: boolean;
   huntScene: { isOpen: boolean; pieces: number };
+  isMotionPaused: boolean;
   isStandard: boolean;
   isHour12: boolean | null;
   news: News | null;
@@ -24,6 +25,7 @@ export const stageStore = createStore<Stage>({
     isDancing: false,
     isCelebrating: false,
     huntScene: { isOpen: false, pieces: 0 },
+    isMotionPaused: false,
     isStandard: false,
     isHour12: null,
     news: null,

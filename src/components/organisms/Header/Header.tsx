@@ -33,7 +33,7 @@ export const Header = () => {
         isDocked && "bg-bg-canvas/88 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 md:px-8">
+      <div className="mx-auto flex min-h-16 w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 md:px-8">
         <a
           href="#top"
           className={twMerge("flex items-center gap-2.5 rounded-sm", focusRing)}
@@ -43,7 +43,7 @@ export const Header = () => {
           <span className="sr-only">{SITE_NAME}</span>
         </a>
 
-        <nav className="flex items-center gap-2 min-[380px]:gap-4">
+        <nav className="ml-auto flex flex-wrap items-center justify-end gap-x-2 min-[380px]:gap-x-4">
           <a
             href="#top"
             className={twMerge(

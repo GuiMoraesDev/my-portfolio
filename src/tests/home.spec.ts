@@ -276,6 +276,21 @@ test.describe("Terminal accessibility", () => {
       page.getByRole("log", { name: t["output-label"] }),
     ).toContainText(t.commands.whoami.line1);
   });
+
+  test("keeps the input visible while suggestions are open", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    const input = page.getByTestId("terminal-input");
+    await input.fill("/");
+    await input.press("ArrowUp");
+    for (let i = 0; i < 6; i++) await input.press("ArrowDown");
+
+    await expect(page.getByRole("option", { selected: true })).toBeInViewport({
+      ratio: 1,
+    });
+    await input.click();
+  });
 });
 
 test.describe("Cria", () => {
@@ -380,6 +395,23 @@ test.describe("Cria", () => {
 
     await page.keyboard.press("Escape");
     await expect(tooltip).toHaveCount(0);
+  });
+
+  test("folds at the contact links and opens again when asked", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+    const email = page.locator('footer a[href^="mailto:"]');
+
+    await email.scrollIntoViewIfNeeded();
+    await expect(balloon).toHaveCount(0);
+
+    await page.getByTestId("cria").click();
+    await expect(balloon).toBeVisible();
+
+    await email.focus();
+    await expect(balloon).toHaveCount(0);
   });
 
   test("hides everything custom in the standard version", async ({ page }) => {

@@ -7,6 +7,9 @@ import { twMerge } from "tailwind-merge";
 import type { SlashCommand } from "../hooks/useControlCommandLine";
 import { useTerminalInput } from "../hooks/useTerminalInput";
 
+const reveal = (option: HTMLElement | null) =>
+  option?.scrollIntoView({ block: "nearest" });
+
 type TerminalInputProps = {
   slashCommands: SlashCommand[];
   history: string[];
@@ -37,11 +40,12 @@ export const TerminalInput = (props: TerminalInputProps) => {
           id={listId}
           role="listbox"
           aria-label={t("suggestions-label")}
-          className="shrink-0 border-t border-border-subtle bg-terminal-surface font-mono"
+          className="min-h-0 overflow-y-auto border-t border-border-subtle bg-terminal-surface font-mono"
         >
           {filteredSuggestions.map((cmd, i) => (
             <button
               key={cmd.name}
+              ref={i === suggestionIndex ? reveal : undefined}
               id={optionId(i)}
               type="button"
               role="option"

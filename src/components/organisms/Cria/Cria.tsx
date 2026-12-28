@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 
 import { CriaBalloon } from "./src/components/CriaBalloon";
 import { CriaSprite } from "./src/components/CriaSprite";
+import { useFoldAtFooter } from "./src/hooks/useFoldAtFooter";
 
 import { useVisitor } from "@/provider/src/VisitorProvider";
 import { useStore } from "@/stores/createStore";
@@ -17,18 +18,25 @@ export const Cria = () => {
   const t = useTranslations("cria");
   const visitor = useVisitor();
   const criaRef = useRef<HTMLButtonElement>(null);
-  const { isTalking, isPeeking, isDancing } = useStore(stageStore);
+  const { isTalking, isPeeking, isDancing, news } = useStore(stageStore);
+  const { isFolded, unfold } = useFoldAtFooter({
+    isReady: !!visitor,
+    criaRef,
+  });
 
   useEffect(countVisit, []);
 
   if (!visitor) return null;
 
-  const isOpen = isPeeking || (isTalking ?? canGreetRightAway());
-  const isTeasing = !isOpen && isTalking === null && !visitor.isStandard;
+  const isGreeting = !isFolded && (isTalking ?? canGreetRightAway());
+  const isOpen = isPeeking || !!news || isGreeting;
+  const isTeasing =
+    !isOpen && !isFolded && isTalking === null && !visitor.isStandard;
 
   const toggle = () => {
-    if (isOpen) hushCria();
-    else stageStore.set({ isTalking: true });
+    if (isOpen) return hushCria();
+    unfold();
+    stageStore.set({ isTalking: true });
   };
 
   const close = () => {

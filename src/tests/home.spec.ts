@@ -411,6 +411,34 @@ test.describe("Plum Hunt", () => {
     await expect(page.getByTestId("palette-color")).toHaveCount(10);
     await expect(page.getByTestId("copy-palette")).toBeVisible();
   });
+
+  test("still shows the prize when the page reloads during the dance", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "plum-hunt",
+        JSON.stringify({ isPlaying: true, pieces: 2 }),
+      ),
+    );
+    await page.reload();
+
+    for (const relic of ["mug", "disk", "cartridge"]) {
+      await page.getByTestId(`relic-${relic}`).click();
+    }
+    await expect(page.locator("[data-dancing=true]")).toBeAttached();
+    await page.reload();
+
+    const prize = page.getByTestId("victory-dialog");
+    await expect(prize).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(prize).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByTestId("cria")).toBeVisible();
+    await expect(prize).toHaveCount(0);
+  });
 });
 
 test.describe("Page elements", () => {

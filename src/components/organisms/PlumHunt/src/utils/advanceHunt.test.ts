@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "@jest/globals";
 
-import { advanceHunt } from "./advanceHunt";
+import { advanceHunt, finishHunt } from "./advanceHunt";
 
-import { huntStore, NEW_HUNT } from "@/stores/hunt";
+import { huntStore, NEW_HUNT, RELICS } from "@/stores/hunt";
 import { hideHuntScene, stageStore } from "@/stores/stage";
 
 const started = { ...NEW_HUNT, isPlaying: true };
@@ -35,5 +35,27 @@ describe("advanceHunt", () => {
     huntStore.set(started);
     advanceHunt({ hunt: started, isRecap: true });
     expect(stageStore.get().huntScene).toEqual({ isOpen: true, pieces: 0 });
+  });
+});
+
+describe("finishHunt", () => {
+  beforeEach(() => stageStore.set({ isCelebrating: false }));
+
+  it("celebrates once when every item was found", () => {
+    huntStore.set({ ...started, pieces: 2, relics: [...RELICS] });
+    finishHunt();
+    expect(huntStore.get().pieces).toBe(3);
+    expect(stageStore.get().isCelebrating).toBe(true);
+
+    stageStore.set({ isCelebrating: false });
+    finishHunt();
+    expect(stageStore.get().isCelebrating).toBe(false);
+  });
+
+  it("does not celebrate a game that was reset during the dance", () => {
+    huntStore.set(started);
+    finishHunt();
+    expect(huntStore.get().pieces).toBe(0);
+    expect(stageStore.get().isCelebrating).toBe(false);
   });
 });

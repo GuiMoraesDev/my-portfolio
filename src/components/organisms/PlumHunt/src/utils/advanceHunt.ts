@@ -24,9 +24,13 @@ export const advanceHunt = ({
   if (hunt.pieces === 2 && before.pieces === 1) announce("two-pieces");
 };
 
-const celebrate = () => {
+export const finishHunt = () => {
+  const { pieces, relics } = huntStore.get();
+  stageStore.set({ isDancing: false });
+  if (pieces !== 2 || relics.length < RELICS.length) return;
+
+  huntStore.set({ pieces: 3 });
   stageStore.set({
-    isDancing: false,
     isTalking: false,
     news: null,
     isCelebrating: true,
@@ -45,9 +49,9 @@ export const findRelic = (relic: Relic) => {
     return;
   }
 
-  huntStore.set({ relics, pieces: 3 });
+  huntStore.set({ relics });
   announce("all-found");
   stageStore.set({ isDancing: true });
   exciteCria({ duration: DANCE_DURATION });
-  setTimeout(celebrate, DANCE_DURATION);
+  setTimeout(finishHunt, DANCE_DURATION);
 };

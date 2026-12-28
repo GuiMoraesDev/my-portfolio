@@ -1,8 +1,9 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import Error from "next/error";
 import { useEffect } from "react";
+
+import { isTrackingEnabled } from "@/utils/tracking";
 
 type Props = {
   error: Error & { digest?: string };
@@ -10,7 +11,10 @@ type Props = {
 
 export default function GlobalError({ error }: Props) {
   useEffect(() => {
-    Sentry.captureException(error);
+    if (!isTrackingEnabled()) return;
+    import("@/sentry.client")
+      .then(({ captureException }) => captureException(error))
+      .catch(() => null);
   }, [error]);
 
   return (

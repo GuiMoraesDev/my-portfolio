@@ -1,34 +1,18 @@
-// This file configures the initialization of Sentry on the client.
-// The added config here will be used whenever a user loads a page in their browser.
-// https://docs.sentry.io/platforms/javascript/guides/nextjs/
+import { isTrackingEnabled } from "@/utils/tracking";
 
-import * as Sentry from "@sentry/nextjs";
+const loadSentry = async () => {
+  const earlyErrors: unknown[] = [];
+  const keepError = ({ error }: ErrorEvent) => earlyErrors.push(error);
+  const keepRejection = ({ reason }: PromiseRejectionEvent) =>
+    earlyErrors.push(reason);
+  window.addEventListener("error", keepError);
+  window.addEventListener("unhandledrejection", keepRejection);
 
-import { isTrackingEnabled, SENTRY_DATA_COLLECTION } from "@/utils/tracking";
+  const { captureException } = await import("./sentry.client");
 
-Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  window.removeEventListener("error", keepError);
+  window.removeEventListener("unhandledrejection", keepRejection);
+  earlyErrors.forEach((error) => captureException(error));
+};
 
-  enabled: isTrackingEnabled(),
-
-  dataCollection: SENTRY_DATA_COLLECTION,
-
-  tracesSampleRate: 1,
-
-  // Setting this option to true will print useful information to the console while you're setting up Sentry.
-  debug: false,
-
-  // Drop Suspense Exception events
-  beforeSend(event) {
-    if (
-      event.exception?.values?.some((ex) =>
-        ex.value?.includes("Suspense Exception"),
-      )
-    ) {
-      return null;
-    }
-    return event;
-  },
-});
-
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+if (isTrackingEnabled()) loadSentry().catch(() => null);

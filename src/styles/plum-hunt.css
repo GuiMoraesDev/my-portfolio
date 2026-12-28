@@ -20,15 +20,28 @@
 }
 
 .shard {
-  animation: shard-lock 1.9s steps(24) backwards;
+  transform: translate(var(--shard-x), var(--shard-y));
+}
+
+.gem[data-complete="true"] .shard {
+  transform: none;
+  animation: shard-lock 2.6s steps(24) backwards;
+}
+
+.shard-row {
+  animation: row-fill 0.12s steps(2) backwards;
+}
+
+.piece-counter {
+  animation: fade-slide-up 0.4s ease 1.3s backwards;
 }
 
 .cheer {
-  animation: fade-slide-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s backwards;
+  animation: fade-slide-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 2.6s backwards;
 }
 
 .cheer + .cheer {
-  animation-delay: 2.1s;
+  animation-delay: 2.8s;
 }
 
 @keyframes gem-fall {
@@ -39,7 +52,13 @@
 
 @keyframes shard-lock {
   0%,
-  72% {
+  86% {
     transform: translate(var(--shard-x), var(--shard-y));
+  }
+}
+
+@keyframes row-fill {
+  from {
+    opacity: 0;
   }
 }

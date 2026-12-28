@@ -1,6 +1,6 @@
 type Note = { at: number; pitch: number; length: number };
 
-const LANDING_DELAY = 1.2;
+const LANDING_DELAY = 1.3;
 
 const MELODY: Note[] = [
   { at: 0, pitch: 392, length: 0.1 },

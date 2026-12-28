@@ -9,6 +9,7 @@ type Stage = {
   isExcited: boolean;
   isDancing: boolean;
   isCelebrating: boolean;
+  shownPieces: number | null;
   isStandard: boolean;
   isHour12: boolean | null;
   news: News | null;
@@ -22,6 +23,7 @@ export const stageStore = createStore<Stage>({
     isExcited: false,
     isDancing: false,
     isCelebrating: false,
+    shownPieces: null,
     isStandard: false,
     isHour12: null,
     news: null,
@@ -35,6 +37,19 @@ export const exciteCria = ({ duration }: { duration: number }) => {
   clearTimeout(calmDown);
   stageStore.set({ isExcited: true });
   calmDown = setTimeout(() => stageStore.set({ isExcited: false }), duration);
+};
+
+const PROGRESS_DURATION = 3_600;
+
+let hideProgress: ReturnType<typeof setTimeout>;
+
+export const showHuntProgress = (pieces: number) => {
+  clearTimeout(hideProgress);
+  stageStore.set({ shownPieces: pieces });
+  hideProgress = setTimeout(
+    () => stageStore.set({ shownPieces: null }),
+    PROGRESS_DURATION,
+  );
 };
 
 export const announce = (news: News) =>

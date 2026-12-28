@@ -381,6 +381,7 @@
       "tell": "Tell Guilherme you won",
       "email-subject": "I put the plum back together",
       "close": "Close"
-    }
+    },
+    "counter": "{count} of 3 pieces"
   }
 }

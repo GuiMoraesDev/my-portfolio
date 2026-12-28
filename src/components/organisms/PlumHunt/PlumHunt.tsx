@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { HuntProgress } from "./src/components/HuntProgress";
 import { VictoryDialog } from "./src/components/VictoryDialog";
 import { useConsoleQuestions } from "./src/hooks/useConsoleQuestions";
 
@@ -16,5 +17,10 @@ export const PlumHunt = () => {
     document.documentElement.toggleAttribute("data-plum", isPlum);
   }, [isPlum]);
 
-  return <VictoryDialog />;
+  return (
+    <>
+      <HuntProgress />
+      <VictoryDialog />
+    </>
+  );
 };

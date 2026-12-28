@@ -94,31 +94,38 @@ const GEM_ROWS = [
   "....................................",
 ];
 
-const onlyLetters = (letters: string) =>
-  GEM_ROWS.map((row) => row.replace(new RegExp(`[^${letters}]`, "g"), "."));
+const TONES_PER_SHARD = 4;
+const FIRST_LETTER = "a".charCodeAt(0);
+
+const rowsOfShard = (shard: number) =>
+  GEM_ROWS.map((row) =>
+    row.replace(/[a-l]/g, (letter) => {
+      const tone = letter.charCodeAt(0) - FIRST_LETTER;
+      return Math.floor(tone / TONES_PER_SHARD) === shard
+        ? String(tone % TONES_PER_SHARD)
+        : ".";
+    }),
+  );
+
+export const EMPTY_SHARD_COLORS = ["#7a4568", "#3f1c31", "#1f0a1b", "#1f0a1b"];
 
 export const GEM_SHARDS = [
   {
     offsetX: 0,
     offsetY: -9,
-    rows: onlyLetters("abcd"),
-    colors: { a: "#5c1f49", b: "#fbeaf4", c: "#f2c4e0", d: "#dfa3c9" },
+    rows: rowsOfShard(0),
+    colors: ["#5c1f49", "#fbeaf4", "#f2c4e0", "#dfa3c9"],
   },
   {
     offsetX: 9,
     offsetY: 6,
-    rows: onlyLetters("efgh"),
-    colors: { e: "#4d1a40", f: "#f2c4e0", g: "#ce8bb3", h: "#b56f9b" },
+    rows: rowsOfShard(1),
+    colors: ["#4d1a40", "#f2c4e0", "#ce8bb3", "#b56f9b"],
   },
   {
     offsetX: -9,
     offsetY: 6,
-    rows: onlyLetters("ijkl"),
-    colors: { i: "#35102b", j: "#ce8bb3", k: "#9a4f80", l: "#7a3a65" },
+    rows: rowsOfShard(2),
+    colors: ["#35102b", "#ce8bb3", "#9a4f80", "#7a3a65"],
   },
-] satisfies {
-  offsetX: number;
-  offsetY: number;
-  rows: string[];
-  colors: Record<string, string>;
-}[];
+];

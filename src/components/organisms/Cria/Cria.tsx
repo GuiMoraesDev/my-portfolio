@@ -1,0 +1,64 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+
+import { CriaBalloon } from "./src/components/CriaBalloon";
+import { CriaSprite } from "./src/components/CriaSprite";
+
+import { useVisitor } from "@/provider/src/VisitorProvider";
+import { useStore } from "@/stores/createStore";
+import { hushCria, stageStore } from "@/stores/stage";
+import { countVisit } from "@/stores/visitor";
+
+const canGreetRightAway = () => window.innerWidth > 700;
+
+export const Cria = () => {
+  const t = useTranslations("cria");
+  const visitor = useVisitor();
+  const { isTalking, isPeeking, isDancing } = useStore(stageStore);
+
+  useEffect(countVisit, []);
+
+  if (!visitor) return null;
+
+  const isOpen = isPeeking || (isTalking ?? canGreetRightAway());
+  const isTeasing = !isOpen && isTalking === null && !visitor.isStandard;
+
+  const toggle = () => {
+    if (isOpen) hushCria();
+    else stageStore.set({ isTalking: true });
+  };
+
+  return (
+    <aside
+      aria-label={t("label")}
+      className="fixed right-[clamp(12px,2.5vw,32px)] bottom-5 z-10 flex flex-col items-end gap-3"
+    >
+      {isOpen && <CriaBalloon visitor={visitor} />}
+
+      <button
+        type="button"
+        data-testid="cria"
+        data-dancing={isDancing}
+        aria-label={t("talk")}
+        aria-expanded={isOpen}
+        onClick={toggle}
+        className="cria relative cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+      >
+        <CriaSprite isAsking={isOpen && !isPeeking} />
+        {!isOpen && (
+          <span
+            aria-hidden
+            className="absolute -top-1 -right-1 size-2.5 rounded-full bg-accent-500"
+          />
+        )}
+        {isTeasing && (
+          <span className="absolute right-18.5 bottom-1 rounded-lg bg-text-primary px-2.5 py-1 text-[13px] font-medium whitespace-nowrap text-plum-900">
+            {t("tease")}
+          </span>
+        )}
+      </button>
+    </aside>
+  );
+};

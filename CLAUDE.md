@@ -27,7 +27,7 @@ npm run test:unit -- --testPathPattern=<filename>
 
 **Component organization follows Atomic Design:**
 
-- `src/components/atoms/` — primitive UI elements (Icon, Tag, Backdrop, Dialog — a thin re-export of Radix Dialog parts)
+- `src/components/atoms/` — primitive UI elements (Icon, Logo, Tag, Backdrop, Dialog — a thin re-export of Radix Dialog parts)
 - `src/components/molecules/` — composed atoms (SocialMedia, Section, BasedOn: the "Based on…" tooltip, VisitorPill)
 - `src/components/organisms/` — feature-level components (Header, Footer, Experience, Teammates, VisitorScene, Cria, PlumHunt, TerminalContact)
 
@@ -66,7 +66,7 @@ Each component folder uses an `index.ts` barrel re-export and keeps the implemen
 
 - Unit tests (Jest + jsdom + Testing Library) live alongside source files as `*.test.ts(x)`.
 - `next-intl` is mocked in `__mocks__/next-intl.ts` for unit tests. The mock resolves English strings from a namespace, so client components must call `useTranslations("namespace")`; a bare `useTranslations()` returns raw keys in tests.
-- E2E tests (Playwright) live in `src/tests/` and run on 5 projects (Chromium, Firefox, WebKit, mobile Chrome, mobile Safari). Install browsers locally with `npx playwright install`.
+- E2E tests (Playwright) live in `src/tests/` and run against a production build on port 4310, on 6 projects (Chromium, Firefox, WebKit, mobile Chrome, mobile Safari, iPad Safari). Install browsers locally with `npx playwright install`.
 - CI (`.github/workflows/ci.yaml`) runs type-check + lint, unit tests and e2e on every PR to `main`. The e2e job is pinned to `ubuntu-24.04` because the current Playwright can't install browsers on `ubuntu-latest` (26.04).
 - `modulePathIgnorePatterns` excludes `src/tests/` from Jest.
 

@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const PORT = 4310;
+const BASE_URL = `http://localhost:${PORT}`;
+
 export default defineConfig({
   testDir: "./src/tests",
   fullyParallel: true,
@@ -9,7 +12,7 @@ export default defineConfig({
   reporter: "html",
   use: {
     trace: "on-first-retry",
-    baseURL: "http://localhost:3000",
+    baseURL: BASE_URL,
   },
   projects: [
     {
@@ -32,10 +35,15 @@ export default defineConfig({
       name: "mobile_safari",
       use: { ...devices["iPhone 14"] },
     },
+    {
+      name: "tablet_safari",
+      use: { ...devices["iPad Pro 11 landscape"] },
+    },
   ],
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    command: `npm run build && npm run start -- -p ${PORT}`,
+    url: BASE_URL,
+    timeout: 180_000,
+    env: { NEXT_PUBLIC_VERCEL_ENV: "preview", SENTRY_AUTH_TOKEN: "" },
   },
 });

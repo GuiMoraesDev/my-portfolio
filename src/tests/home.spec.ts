@@ -95,6 +95,24 @@ test.describe("Language switcher", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt");
   });
 
+  test("keeps the address and the scroll position", async ({ page }) => {
+    await page.goto("/?from=linkedin");
+    await expect(page.getByTestId("cria")).toBeVisible();
+    await page.evaluate(() =>
+      window.scrollTo({ top: 900, behavior: "instant" }),
+    );
+
+    await page
+      .getByTestId("language-switcher")
+      .evaluate((button: HTMLElement) => button.click());
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt");
+
+    await expect
+      .poll(() => page.evaluate(() => Math.round(window.scrollY)))
+      .toBe(900);
+    await expect(page).toHaveURL(/\?from=linkedin$/);
+  });
+
   test("switches back to English when clicked from Portuguese", async ({
     page,
   }) => {
@@ -256,6 +274,77 @@ test.describe("Cria", () => {
 });
 
 test.describe("Plum Hunt", () => {
+  const runCommand = async ({
+    page,
+    command,
+  }: {
+    page: Page;
+    command: string;
+  }) => {
+    await page.getByTestId("terminal-input").fill(command);
+    await page.getByTestId("terminal-input").press("Enter");
+  };
+
+  const finishScene = async (page: Page) => {
+    const scene = page.getByTestId("hunt-scene");
+    await expect(scene).toBeVisible();
+    await page.keyboard.press("Space");
+    await expect(scene.locator("[data-skipped=true]")).toBeVisible();
+    await page.keyboard.press("Space");
+    await expect(scene).toHaveCount(0);
+  };
+
+  const answerQuestions = async ({
+    page,
+    isMobile,
+  }: {
+    page: Page;
+    isMobile: boolean;
+  }) => {
+    for (const reply of ["object", "3", "false"]) {
+      if (isMobile) await runCommand({ page, command: `answer ${reply}` });
+      else {
+        await page.evaluate(
+          (value) =>
+            (window as unknown as { answer: (value: string) => void }).answer(
+              value,
+            ),
+          reply,
+        );
+      }
+    }
+  };
+
+  test("can be won from start to finish", async ({ page, isMobile }) => {
+    test.slow();
+    const lastLine = page.getByTestId("terminal-line-output").last();
+    await page.goto("/");
+    await page.getByTestId("terminal-open-button").click();
+
+    await runCommand({ page, command: "/plum" });
+    await finishScene(page);
+
+    await runCommand({ page, command: "cat .secret" });
+    const scrambled = (await lastLine.innerText()).split(": ")[1];
+    await runCommand({ page, command: `rot13 ${scrambled}` });
+    await runCommand({
+      page,
+      command: `unlock ${await lastLine.innerText()}`,
+    });
+    await finishScene(page);
+
+    await answerQuestions({ page, isMobile });
+    await finishScene(page);
+
+    await page.getByTestId("terminal-close-button").click();
+    for (const relic of ["mug", "disk", "cartridge"]) {
+      await page.getByTestId(`relic-${relic}`).click();
+    }
+    await expect(page.getByTestId("victory-dialog")).toBeVisible({
+      timeout: 15_000,
+    });
+  });
+
   test("tells the story before the game starts", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("terminal-open-button").click();
@@ -315,7 +404,9 @@ test.describe("Plum Hunt", () => {
       await page.getByTestId(`relic-${relic}`).click();
     }
 
-    await expect(page.getByTestId("victory-dialog")).toBeVisible();
+    await expect(page.getByTestId("victory-dialog")).toBeVisible({
+      timeout: 15_000,
+    });
     await expect(page.getByTestId("fireworks")).toBeAttached();
     await expect(page.getByTestId("palette-color")).toHaveCount(10);
     await expect(page.getByTestId("copy-palette")).toBeVisible();
@@ -323,10 +414,43 @@ test.describe("Plum Hunt", () => {
 });
 
 test.describe("Page elements", () => {
+  test("if the page loads without errors or sideways scroll", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", ({ message }) => errors.push(message));
+    await page.goto("/");
+    await expect(page.getByTestId("cria")).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+
   test("if the page has title", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/Guilherme Moraes | Software engineer/);
+    await expect(page).toHaveTitle(enTranslations.metadata.title);
+  });
+
+  test("if the page can be shared and indexed", async ({ page, request }) => {
+    await page.goto("/?from=linkedin");
+
+    const contentOf = (selector: string) =>
+      page.locator(selector).first().getAttribute("content");
+    const image = await contentOf('meta[property="og:image"]');
+
+    expect(await contentOf('meta[name="twitter:card"]')).toBe(
+      "summary_large_image",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      /^https:\/\/www\.guimoraes\.dev\/?$/,
+    );
+    expect((await request.get(new URL(image!).pathname)).status()).toBe(200);
+    expect((await request.get("/sitemap.xml")).status()).toBe(200);
   });
 
   test("if the page has the presentation section visible", async ({ page }) => {

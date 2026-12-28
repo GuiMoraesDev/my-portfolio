@@ -11,7 +11,7 @@
 
 ## About 📖
 
-My personal portfolio: an SSR Next.js site in English and Portuguese with a hero, focus areas, stack, side projects, a contact modal and an interactive terminal you can open from the footer.
+My personal portfolio: an SSR Next.js site in English and Portuguese with experience, teammate quotes, side projects, an interactive terminal, a mascot that adapts the page to each visitor, and a small hidden game.
 
 ## Project Links
 
@@ -67,7 +67,9 @@ src/
 ├── constants/           # Contact links and resume path
 ├── i18n/                # Routing config and en/pt translations
 ├── posts/               # Markdown drafts and templates (not rendered yet)
-├── provider/            # next-intl provider and Vercel Analytics
+├── hooks/               # Shared hooks
+├── provider/            # next-intl, visitor data and Vercel Analytics
+├── stores/              # Shared client state
 ├── styles/              # Tailwind v4 theme tokens and global styles
 ├── tests/               # Playwright e2e tests
 └── utils/               # Shared helpers

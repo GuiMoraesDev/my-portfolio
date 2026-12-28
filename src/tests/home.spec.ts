@@ -256,6 +256,20 @@ test.describe("Cria", () => {
 });
 
 test.describe("Plum Hunt", () => {
+  test("tells the story before the game starts", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("terminal-open-button").click();
+    await page.getByTestId("terminal-input").fill("/plum");
+    await page.keyboard.press("Enter");
+
+    const intro = page.getByTestId("hunt-intro");
+    await expect(intro).toContainText(enTranslations.hunt.intro.story);
+    await page.keyboard.press("Space");
+
+    await expect(intro).toHaveCount(0);
+    await expect(page.getByTestId("terminal-input")).toBeFocused();
+  });
+
   test("shows the hidden items and the prize once two pieces are found", async ({
     page,
   }) => {

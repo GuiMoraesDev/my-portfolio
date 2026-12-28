@@ -15,8 +15,34 @@
   transform: scale(1.15);
 }
 
-.gem {
+.gem[data-empty="false"] {
   animation: gem-fall 1.3s steps(16) backwards;
+}
+
+.gem[data-empty="true"] .shard-line {
+  animation: appear 0.01s backwards;
+}
+
+.gem[data-empty="true"] .shard-inside {
+  animation: appear 0.4s steps(4) 1.6s backwards;
+}
+
+.story-box {
+  margin: 4px;
+  box-shadow:
+    0 -4px var(--color-plum-300),
+    0 4px var(--color-plum-300),
+    -4px 0 var(--color-plum-300),
+    4px 0 var(--color-plum-300);
+  animation: appear 0.3s steps(3) 1.5s backwards;
+}
+
+.typed-letter {
+  animation: appear 0.01s backwards;
+}
+
+.story-prompt {
+  animation: prompt-blink 1.2s steps(1) infinite;
 }
 
 .shard {
@@ -29,7 +55,7 @@
 }
 
 .shard-row {
-  animation: row-fill 0.12s steps(2) backwards;
+  animation: appear 0.12s steps(2) backwards;
 }
 
 .piece-counter {
@@ -57,8 +83,14 @@
   }
 }
 
-@keyframes row-fill {
+@keyframes appear {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes prompt-blink {
+  50% {
     opacity: 0;
   }
 }

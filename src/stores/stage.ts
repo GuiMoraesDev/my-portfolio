@@ -41,15 +41,16 @@ export const exciteCria = ({ duration }: { duration: number }) => {
 
 const PROGRESS_DURATION = 3_600;
 
-let hideProgress: ReturnType<typeof setTimeout>;
+let progressTimer: ReturnType<typeof setTimeout>;
+
+export const hideHuntProgress = () => stageStore.set({ shownPieces: null });
 
 export const showHuntProgress = (pieces: number) => {
-  clearTimeout(hideProgress);
+  clearTimeout(progressTimer);
   stageStore.set({ shownPieces: pieces });
-  hideProgress = setTimeout(
-    () => stageStore.set({ shownPieces: null }),
-    PROGRESS_DURATION,
-  );
+  if (pieces > 0) {
+    progressTimer = setTimeout(hideHuntProgress, PROGRESS_DURATION);
+  }
 };
 
 export const announce = (news: News) =>

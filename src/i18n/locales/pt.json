@@ -327,6 +327,11 @@
     }
   },
   "hunt": {
+    "intro": {
+      "title": "Plum Hunt",
+      "story": "Há muito tempo, uma cor ameixa se quebrou em 3 peças, que se espalharam por este site. Encontre todas para montar a cor de novo e ganhar um prêmio.",
+      "start": "Aperte uma tecla ou toque para começar"
+    },
     "status": "Plum Hunt: {count} de 3 peças {pieces}",
     "next": {
       "terminal": "A peça 1 está trancada em um destes arquivos. Comece com ls.",

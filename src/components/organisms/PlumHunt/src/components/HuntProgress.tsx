@@ -9,7 +9,7 @@ import { stageStore } from "@/stores/stage";
 export const HuntProgress = () => {
   const { shownPieces } = useStore(stageStore);
 
-  if (shownPieces === null) return null;
+  if (!shownPieces) return null;
 
   return (
     <div

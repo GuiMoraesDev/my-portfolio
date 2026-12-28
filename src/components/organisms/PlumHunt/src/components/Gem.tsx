@@ -1,9 +1,11 @@
 import { type CSSProperties } from "react";
 
-import { EMPTY_SHARD_COLORS, GEM_SHARDS } from "../utils/pixelArt";
+import { GEM_SHARDS, outlineOf } from "../utils/pixelArt";
 
 import { pixelPaths } from "@/utils/pixels";
 
+const EMPTY_COLORS = Array<string>(4).fill("#1f0a1b");
+const DRAWING_TIME = 1.6;
 const LANDING_TIME = 1.3;
 const FILLING_TIME = 0.9;
 
@@ -13,6 +15,7 @@ export const Gem = ({ pieces }: GemProps) => (
   <svg
     aria-hidden
     data-testid="gem"
+    data-empty={pieces === 0}
     data-complete={pieces === GEM_SHARDS.length}
     viewBox="-10 -10 56 60"
     shapeRendering="crispEdges"
@@ -29,13 +32,38 @@ export const Gem = ({ pieces }: GemProps) => (
           } as CSSProperties
         }
       >
-        <Pixels rows={rows} colors={EMPTY_SHARD_COLORS} />
+        <EmptyShard rows={rows} />
         {index < pieces - 1 && <Pixels rows={rows} colors={colors} />}
         {index === pieces - 1 && <FillingPixels rows={rows} colors={colors} />}
       </g>
     ))}
   </svg>
 );
+
+const EmptyShard = ({ rows }: { rows: string[] }) => {
+  const outline = outlineOf(rows);
+
+  return (
+    <>
+      <g className="shard-inside">
+        <Pixels rows={rows} colors={EMPTY_COLORS} />
+      </g>
+      {outline.map(({ x, y }, index) => (
+        <rect
+          key={`${x},${y}`}
+          x={x}
+          y={y}
+          width={1.02}
+          height={1.02}
+          className="shard-line fill-border-strong"
+          style={{
+            animationDelay: `${(index / outline.length) * DRAWING_TIME}s`,
+          }}
+        />
+      ))}
+    </>
+  );
+};
 
 type PixelsProps = { rows: string[]; colors: string[] };
 

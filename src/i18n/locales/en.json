@@ -327,6 +327,11 @@
     }
   },
   "hunt": {
+    "intro": {
+      "title": "Plum Hunt",
+      "story": "Long ago, a plum color broke into 3 pieces, and they scattered across this site. Find them all to make it whole again and win a prize.",
+      "start": "Press any key or tap to start"
+    },
     "status": "Plum Hunt: {count} of 3 pieces {pieces}",
     "next": {
       "terminal": "Piece 1 is locked in one of these files. Start with ls.",

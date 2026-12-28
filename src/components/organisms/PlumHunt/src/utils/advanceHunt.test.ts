@@ -14,11 +14,10 @@ describe("advanceHunt", () => {
     stageStore.set({ shownPieces: null });
   });
 
-  it("shows the empty gem when the game starts, then hides it", () => {
+  it("keeps the empty gem on screen when the game starts", () => {
     advanceHunt(started);
-    expect(stageStore.get().shownPieces).toBe(0);
     jest.runAllTimers();
-    expect(stageStore.get().shownPieces).toBeNull();
+    expect(stageStore.get().shownPieces).toBe(0);
   });
 
   it("shows the gem again for each new piece", () => {
@@ -26,6 +25,8 @@ describe("advanceHunt", () => {
     expect(stageStore.get().shownPieces).toBe(1);
     advanceHunt({ ...started, pieces: 2 });
     expect(stageStore.get().shownPieces).toBe(2);
+    jest.runAllTimers();
+    expect(stageStore.get().shownPieces).toBeNull();
   });
 
   it("stays hidden when nothing was found", () => {

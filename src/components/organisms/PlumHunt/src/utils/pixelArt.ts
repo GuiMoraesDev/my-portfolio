@@ -107,7 +107,27 @@ const rowsOfShard = (shard: number) =>
     }),
   );
 
-export const EMPTY_SHARD_COLORS = ["#7a4568", "#3f1c31", "#1f0a1b", "#1f0a1b"];
+const isFilled = (pixel?: string) => /\d/.test(pixel ?? "");
+
+export const outlineOf = (rows: string[]) => {
+  const pixels = rows.flatMap((row, y) =>
+    [...row].flatMap((pixel, x) => (isFilled(pixel) ? [{ x, y }] : [])),
+  );
+  const centerX = pixels.reduce((sum, { x }) => sum + x, 0) / pixels.length;
+  const centerY = pixels.reduce((sum, { y }) => sum + y, 0) / pixels.length;
+  const angleOf = ({ x, y }: { x: number; y: number }) =>
+    Math.atan2(y - centerY, x - centerX);
+
+  return pixels
+    .filter(
+      ({ x, y }) =>
+        !isFilled(rows[y][x - 1]) ||
+        !isFilled(rows[y][x + 1]) ||
+        !isFilled(rows[y - 1]?.[x]) ||
+        !isFilled(rows[y + 1]?.[x]),
+    )
+    .sort((a, b) => angleOf(a) - angleOf(b));
+};
 
 export const GEM_SHARDS = [
   {

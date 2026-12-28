@@ -56,11 +56,11 @@ export const Cria = () => {
         type="button"
         data-testid="cria"
         data-dancing={isDancing}
-        aria-label={t("talk")}
         aria-expanded={isOpen}
         onClick={toggle}
         className="cria relative cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
       >
+        <span className="sr-only">{t("talk")}</span>
         <CriaSprite isAsking={isOpen && !isPeeking} />
         {!isOpen && (
           <span

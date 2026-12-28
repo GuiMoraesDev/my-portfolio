@@ -71,6 +71,7 @@ export const Header = () => {
 let scrollBeforeSwitch: number | null = null;
 
 const LanguageSwitcher = ({ className }: { className?: string }) => {
+  const t = useTranslations("links");
   const locale = useLocale();
   const router = useRouter();
 
@@ -94,11 +95,6 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
       disabled={isPending}
       type="button"
       data-testid="language-switcher"
-      aria-label={
-        locale === "en"
-          ? "Switch language to Portuguese"
-          : "Switch language to English"
-      }
       onClick={handleLanguageChange}
       className={twMerge(
         "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-[11px] tracking-wide uppercase transition disabled:cursor-wait disabled:opacity-60",
@@ -119,6 +115,7 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
           {option === "pt" ? "PT-BR" : "EN"}
         </span>
       ))}
+      <span className="sr-only">{t("switch-language")}</span>
     </button>
   );
 };

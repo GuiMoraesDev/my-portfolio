@@ -95,6 +95,23 @@ test.describe("Language switcher", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt");
   });
 
+  test("has a name in the page's language that includes its visible text", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const name = (translations: typeof enTranslations) =>
+      `PT-BR EN ${translations.links["switch-language"]}`;
+    const switcher = page.getByTestId("language-switcher");
+    await expect(switcher).toHaveAccessibleName(name(enTranslations), {
+      ignoreCase: true,
+    });
+
+    await clickLanguageSwitcher(page);
+    await expect(switcher).toHaveAccessibleName(name(ptTranslations), {
+      ignoreCase: true,
+    });
+  });
+
   test("keeps the address and the scroll position", async ({ page }) => {
     await page.goto("/?from=linkedin");
     await expect(page.getByTestId("cria")).toBeVisible();

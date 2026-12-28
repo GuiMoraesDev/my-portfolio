@@ -6,7 +6,8 @@
   },
   "links": {
     "home": "Home",
-    "contact": "Contact"
+    "contact": "Contact",
+    "switch-language": "Switch to Portuguese"
   },
   "presentation": {
     "title": "Senior Software Engineer",
@@ -128,7 +129,6 @@
     "made-with-love": "Made with coffee"
   },
   "terminal": {
-    "open-label": "Open terminal",
     "close-label": "Close terminal",
     "description": "Interactive terminal to explore my portfolio and get in touch.",
     "input-placeholder": "type a command...",
@@ -180,7 +180,7 @@
       "not-found": "command not found: {prefix}{cmd}",
       "not-found-suggestion": "command not found: {prefix}{cmd}. Do you mean {prefix}{suggestion}?",
       "try-help": "type '/help' for available commands",
-      "unknown-target": "unknown target: {target}"
+      "unknown-target": "/open works with github or linkedin"
     },
     "preview": "Open the terminal to try it"
   },
@@ -210,7 +210,7 @@
   "cria": {
     "label": "Cria, the site’s guide",
     "talk": "Talk to Cria",
-    "close": "Close tip",
+    "close": "Close Cria’s message",
     "tease": "Made for your visit",
     "legend": "Hover or tap anything in <mark>teal</mark> to see why.",
     "standard-greeting": "This is the standard version.",
@@ -337,7 +337,7 @@
         "anonymous": "Anonymous only",
         "off": "Off",
         "unanswered": "Not answered yet",
-        "how": "“Allow all” records your clicks, scrolling, reading time, answers to me, game progress, right and wrong console answers, hints and terminal command names, plus a replay of your visit with the messages in the browser console, and saves an ID in this browser. “Anonymous only” collects the same without the replay or the ID: a code made from your connection counts you instead. An analytics service keeps it in the EU. What you type is never sent."
+        "how": "“Allow all” records your clicks, scrolling, reading time, answers to me, game progress, right and wrong console answers, hints and terminal command names, plus a replay of your visit with the messages in the browser console, and saves an ID in this browser. “Anonymous only” collects the same without the replay or the ID: a code made from your connection counts you instead. An analytics service keeps it in the EU. Any other text you type in the terminal, or as a game answer, is never sent."
       },
       "counts": {
         "label": "Visit counts",

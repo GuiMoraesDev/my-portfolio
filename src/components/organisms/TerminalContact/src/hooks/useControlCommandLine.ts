@@ -174,9 +174,7 @@ export const useControlCommandLine = () => {
                 lines: [
                   {
                     type: "error",
-                    text: t("errors.unknown-target", {
-                      target: args[0] ?? "",
-                    }),
+                    text: t("errors.unknown-target"),
                   },
                 ],
               };

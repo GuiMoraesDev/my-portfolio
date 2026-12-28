@@ -26,7 +26,7 @@ export const TerminalTrigger = () => {
       <button
         type="button"
         data-testid="terminal-open-button"
-        aria-label={t("open-label")}
+        aria-label={t("preview")}
         data-docked={isDocked}
         data-open={!!terminal?.isOpen}
         onClick={({ currentTarget }) => openTerminal({ from: currentTarget })}

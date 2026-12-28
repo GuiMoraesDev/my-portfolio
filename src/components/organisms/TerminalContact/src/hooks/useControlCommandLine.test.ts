@@ -175,7 +175,7 @@ describe("useControlCommandLine", () => {
       );
     });
 
-    it("'/open <unknown>' appends an error line", () => {
+    it("'/open <unknown>' says which targets work", () => {
       const { result } = renderHook(() => useControlCommandLine());
 
       act(() => {
@@ -183,7 +183,9 @@ describe("useControlCommandLine", () => {
       });
 
       const errorLines = result.current.lines.filter((l) => l.type === "error");
-      expect(errorLines.some((l) => l.text.includes("foobar"))).toBe(true);
+      expect(
+        errorLines.some((l) => l.text.includes("github or linkedin")),
+      ).toBe(true);
     });
 
     it("unknown slash command appends a 'command not found' error", () => {

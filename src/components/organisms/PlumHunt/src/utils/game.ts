@@ -38,7 +38,7 @@ export const questionText = ({ hunt, t }: HuntContext) =>
 export const questionHint = ({ hunt, t }: HuntContext) =>
   t(`questions.${hunt.question}.hint`);
 
-export type Turn = { hunt: Hunt; lines: string[]; isStarting?: boolean };
+export type Turn = { hunt: Hunt; lines: string[]; isRecap?: boolean };
 
 const nextStep = ({
   hunt,
@@ -127,7 +127,7 @@ export const playHunt = ({
       const pieces = PIECES.slice(0, next.pieces).join(" ");
       return {
         hunt: next,
-        isStarting: next.pieces === 0,
+        isRecap: next.pieces < PIECES.length,
         lines: [
           t("status", { count: next.pieces, pieces }).trim(),
           ...continueWith(next),

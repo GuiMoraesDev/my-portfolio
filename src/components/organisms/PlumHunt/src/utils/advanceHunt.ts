@@ -5,7 +5,7 @@ import { huntStore, type Relic, RELICS } from "@/stores/hunt";
 import {
   announce,
   exciteCria,
-  showHuntProgress,
+  showHuntScene,
   stageStore,
 } from "@/stores/stage";
 
@@ -13,13 +13,13 @@ const DANCE_DURATION = 3_400;
 
 export const advanceHunt = ({
   hunt,
-  isStarting = false,
-}: Pick<Turn, "hunt" | "isStarting">) => {
+  isRecap = false,
+}: Pick<Turn, "hunt" | "isRecap">) => {
   const before = huntStore.get();
   huntStore.set(hunt);
 
-  if (isStarting || hunt.pieces !== before.pieces) {
-    showHuntProgress(hunt.pieces);
+  if (isRecap || hunt.pieces !== before.pieces) {
+    showHuntScene(hunt.pieces);
   }
   if (hunt.pieces === 2 && before.pieces === 1) announce("two-pieces");
 };

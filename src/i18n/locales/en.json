@@ -284,9 +284,9 @@
     "news": {
       "two-pieces": "Two pieces found! The third one is mine, and I’ll trade it for three 16-bit things. They’re hiding in the background of this page.",
       "all-found": "You found them all! As promised, here’s piece 3: B3",
-      "found-mug": "Coffee mug found! {left} to go.",
-      "found-disk": "Floppy disk found! {left} to go.",
-      "found-cartridge": "Game cartridge found! {left} to go."
+      "found-mug": "Coffee mug found! {left} to go. Keep looking around the page.",
+      "found-disk": "Floppy disk found! {left} to go. Keep looking around the page.",
+      "found-cartridge": "Game cartridge found! {left} to go. Keep looking around the page."
     },
     "other-questions": "Other questions",
     "show-standard": "Show the standard version",
@@ -327,19 +327,22 @@
     }
   },
   "hunt": {
-    "intro": {
+    "scene": {
       "speaker": "Cria",
-      "story": "Welcome to Plum Hunt! Long ago, a plum color broke into 3 pieces, and they scattered across this site. Find them all, and I’ll have a prize for you.",
-      "start": "Press any key or tap to start"
+      "continue": "Press any key or tap to continue",
+      "start": "Welcome to Plum Hunt! Long ago, a plum color broke into 3 pieces, and they scattered across this site. Find them all, and I’ll have a prize for you. The first one is locked in a terminal file. Type ls to look around.",
+      "console": "You found the first piece! The second one is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac. I left 3 questions for you there.",
+      "questions": "You found the first piece! To get the second one, answer my 3 questions in the terminal. Type answer, then your reply.",
+      "relics": "Two pieces! I have the last one, and I’ll trade it for three 16-bit things I lost: a mug, a floppy disk and a game cartridge. Close the terminal and look for them in the background of this page."
     },
     "status": "Plum Hunt: {count} of 3 pieces {pieces}",
     "next": {
-      "terminal": "Piece 1 is locked in one of these files. Start with ls.",
-      "console": "Piece 2 is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac.",
-      "questions": "Piece 2 needs three answers. Reply with: answer [text]",
-      "relics": "Piece 3 belongs to Cria, who wants three 16-bit things back.",
-      "look-around": "They just appeared in the background of this page. Close the terminal and look around.",
-      "done": "The plum is whole again: #CE8BB3. Type theme to switch the plum version on or off."
+      "terminal": "Cria: Piece 1 is locked in one of these files. Start with ls.",
+      "console": "Cria: Piece 2 is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac.",
+      "questions": "Cria: Piece 2 needs three answers. Reply with: answer [text]",
+      "relics": "Cria: I have piece 3, and I’ll trade it for three 16-bit things I lost.",
+      "look-around": "Cria: They just appeared in the background of this page. Close the terminal and look around.",
+      "done": "Cria: The plum is whole again: #CE8BB3. Type theme to switch the plum version on or off."
     },
     "files": {
       "readme": "A plum color code broke into three pieces. The first one is locked in gem.lock.",
@@ -348,17 +351,17 @@
     },
     "no-file": "cat: {name}: no such file",
     "rot13-empty": "rot13 needs some text",
-    "already-open": "Already open.",
-    "wrong-password": "Wrong password. Type hint for a clue.",
-    "found-first": "Unlocked! Piece 1 of 3: {piece}",
-    "found-second": "Correct! Piece 2 of 3: {piece}",
-    "correct": "Correct!",
-    "wrong": "Not quite. {hint}",
+    "already-open": "Cria: Already open.",
+    "wrong-password": "Cria: Wrong password. Type hint for a clue.",
+    "found-first": "Cria: Unlocked! Piece 1 of 3: {piece}",
+    "found-second": "Cria: Correct! Piece 2 of 3: {piece}",
+    "correct": "Cria: Correct!",
+    "wrong": "Cria: Not quite. {hint}",
     "question": "Question {number} of {total}: {question}",
-    "no-question": "There’s no question right now. Type /plum in the site’s terminal to see what’s next.",
-    "hint-files": "Some files start with a dot, and plain ls skips them. Try ls -a, then rot13 on what you find.",
-    "theme": "Theme switched. Type theme again to go back.",
-    "console-intro": "Plum Hunt, piece 2 of 3. Reply with answer(\"your answer\"), or type hint() for a clue.",
+    "no-question": "Cria: There’s no question right now. Type /plum in the site’s terminal to see what’s next.",
+    "hint-files": "Cria: Some files start with a dot, and plain ls skips them. Try ls -a, then rot13 on what you find.",
+    "theme": "Cria: Theme switched. Type theme again to go back.",
+    "console-intro": "Cria: Plum Hunt, piece 2 of 3. Reply with answer(\"your answer\"), or type hint() for a clue.",
     "questions": {
       "0": {
         "ask": "What does typeof null return?",
@@ -379,8 +382,7 @@
       "cartridge": "Game cartridge"
     },
     "victory": {
-      "title": "You put the plum back together!",
-      "body": "Congratulations, and thank you for playing. Your prize is a plum version of this site.",
+      "speech": "You did it! The 3 pieces are back together, and the plum is whole again. Thank you for playing! Your prize is a plum version of this site. Want to try it?",
       "theme-on": "Turn the site plum",
       "theme-off": "Back to the original",
       "tell": "Tell Guilherme you won",

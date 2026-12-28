@@ -1,4 +1,4 @@
-import { LETTER_TIME, TYPING_START } from "../utils/typing";
+export const LETTER_TIME = 0.025;
 
 export const TypedText = ({ text }: { text: string }) => (
   <>
@@ -8,7 +8,9 @@ export const TypedText = ({ text }: { text: string }) => (
         <span
           key={index}
           className="typed-letter"
-          style={{ animationDelay: `${TYPING_START + index * LETTER_TIME}s` }}
+          style={{
+            animationDelay: `calc(var(--speech-start) + ${index * LETTER_TIME}s)`,
+          }}
         >
           {letter}
         </span>

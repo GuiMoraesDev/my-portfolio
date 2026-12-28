@@ -284,9 +284,9 @@
     "news": {
       "two-pieces": "Duas peças encontradas! A terceira está comigo, e troco por três objetos de 16 bits. Eles estão escondidos no fundo desta página.",
       "all-found": "Você encontrou tudo! Como prometido, aqui está a peça 3: B3",
-      "found-mug": "Caneca de café encontrada! {left, plural, one {Falta #} other {Faltam #}}.",
-      "found-disk": "Disquete encontrado! {left, plural, one {Falta #} other {Faltam #}}.",
-      "found-cartridge": "Cartucho encontrado! {left, plural, one {Falta #} other {Faltam #}}."
+      "found-mug": "Caneca de café encontrada! {left, plural, one {Falta #} other {Faltam #}}. Continue procurando pela página.",
+      "found-disk": "Disquete encontrado! {left, plural, one {Falta #} other {Faltam #}}. Continue procurando pela página.",
+      "found-cartridge": "Cartucho encontrado! {left, plural, one {Falta #} other {Faltam #}}. Continue procurando pela página."
     },
     "other-questions": "Outras perguntas",
     "show-standard": "Mostrar a versão padrão",
@@ -327,19 +327,22 @@
     }
   },
   "hunt": {
-    "intro": {
+    "scene": {
       "speaker": "Cria",
-      "story": "Boas-vindas ao Plum Hunt! Há muito tempo, uma cor ameixa se quebrou em 3 peças, que se espalharam por este site. Encontre todas, e eu terei um prêmio para você.",
-      "start": "Aperte uma tecla ou toque para começar"
+      "continue": "Aperte uma tecla ou toque para continuar",
+      "start": "Boas-vindas ao Plum Hunt! Há muito tempo, uma cor ameixa se quebrou em 3 peças, que se espalharam por este site. Encontre todas, e eu terei um prêmio para você. A primeira está trancada em um arquivo do terminal. Digite ls para começar a procurar.",
+      "console": "Você encontrou a primeira peça! A segunda está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac. Deixei 3 perguntas para você lá.",
+      "questions": "Você encontrou a primeira peça! Para ganhar a segunda, responda às minhas 3 perguntas no terminal. Digite answer e depois a sua resposta.",
+      "relics": "Duas peças! A última está comigo, e troco por três objetos de 16 bits que perdi: uma caneca, um disquete e um cartucho de jogo. Feche o terminal e procure no fundo desta página."
     },
     "status": "Plum Hunt: {count} de 3 peças {pieces}",
     "next": {
-      "terminal": "A peça 1 está trancada em um destes arquivos. Comece com ls.",
-      "console": "A peça 2 está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac.",
-      "questions": "A peça 2 precisa de três respostas. Responda com: answer [texto]",
-      "relics": "A peça 3 está com a Cria, que quer três objetos de 16 bits de volta.",
-      "look-around": "Eles acabaram de aparecer no fundo desta página. Feche o terminal e procure.",
-      "done": "A ameixa está inteira de novo: #CE8BB3. Digite theme para ligar ou desligar a versão ameixa."
+      "terminal": "Cria: A peça 1 está trancada em um destes arquivos. Comece com ls.",
+      "console": "Cria: A peça 2 está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac.",
+      "questions": "Cria: A peça 2 precisa de três respostas. Responda com: answer [texto]",
+      "relics": "Cria: A peça 3 está comigo, e troco por três objetos de 16 bits que perdi.",
+      "look-around": "Cria: Eles acabaram de aparecer no fundo desta página. Feche o terminal e procure.",
+      "done": "Cria: A ameixa está inteira de novo: #CE8BB3. Digite theme para ligar ou desligar a versão ameixa."
     },
     "files": {
       "readme": "Um código de cor ameixa quebrou em três peças. A primeira está trancada em gem.lock.",
@@ -348,17 +351,17 @@
     },
     "no-file": "cat: {name}: arquivo não encontrado",
     "rot13-empty": "rot13 precisa de um texto",
-    "already-open": "Já está aberto.",
-    "wrong-password": "Senha errada. Digite hint para uma dica.",
-    "found-first": "Destrancado! Peça 1 de 3: {piece}",
-    "found-second": "Certo! Peça 2 de 3: {piece}",
-    "correct": "Certo!",
-    "wrong": "Ainda não. {hint}",
+    "already-open": "Cria: Já está aberto.",
+    "wrong-password": "Cria: Senha errada. Digite hint para uma dica.",
+    "found-first": "Cria: Destrancado! Peça 1 de 3: {piece}",
+    "found-second": "Cria: Certo! Peça 2 de 3: {piece}",
+    "correct": "Cria: Certo!",
+    "wrong": "Cria: Ainda não. {hint}",
     "question": "Pergunta {number} de {total}: {question}",
-    "no-question": "Não há pergunta agora. Digite /plum no terminal do site para ver o próximo passo.",
-    "hint-files": "Alguns arquivos começam com ponto, e o ls sozinho não mostra. Tente ls -a e depois rot13 no que encontrar.",
-    "theme": "Tema trocado. Digite theme de novo para voltar.",
-    "console-intro": "Plum Hunt, peça 2 de 3. Responda com answer(\"sua resposta\"), ou digite hint() para uma dica.",
+    "no-question": "Cria: Não há pergunta agora. Digite /plum no terminal do site para ver o próximo passo.",
+    "hint-files": "Cria: Alguns arquivos começam com ponto, e o ls sozinho não mostra. Tente ls -a e depois rot13 no que encontrar.",
+    "theme": "Cria: Tema trocado. Digite theme de novo para voltar.",
+    "console-intro": "Cria: Plum Hunt, peça 2 de 3. Responda com answer(\"sua resposta\"), ou digite hint() para uma dica.",
     "questions": {
       "0": {
         "ask": "O que typeof null retorna?",
@@ -379,8 +382,7 @@
       "cartridge": "Cartucho de jogo"
     },
     "victory": {
-      "title": "Você montou a ameixa de novo!",
-      "body": "Parabéns, e obrigado por jogar. Seu prêmio é uma versão ameixa deste site.",
+      "speech": "Você conseguiu! As 3 peças estão juntas, e a ameixa está inteira de novo. Agradeço por jogar! Seu prêmio é uma versão ameixa deste site. Quer testar?",
       "theme-on": "Deixar o site ameixa",
       "theme-off": "Voltar ao original",
       "tell": "Contar para Guilherme",

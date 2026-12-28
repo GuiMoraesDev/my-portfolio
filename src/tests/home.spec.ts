@@ -262,16 +262,18 @@ test.describe("Plum Hunt", () => {
     await page.getByTestId("terminal-input").fill("/plum");
     await page.keyboard.press("Enter");
 
-    const intro = page.getByTestId("hunt-intro");
-    await expect(intro).toContainText(enTranslations.hunt.intro.story);
+    const scene = page.getByTestId("hunt-scene");
+    await expect(scene).toContainText(enTranslations.hunt.scene.start);
+    await page.keyboard.press("Space");
+    await expect(scene.locator("[data-skipped=true]")).toBeVisible();
     await page.keyboard.press("Space");
 
-    await expect(intro).toHaveCount(0);
+    await expect(scene).toHaveCount(0);
     await expect(page.getByTestId("terminal-input")).toBeFocused();
 
     await page.getByTestId("terminal-input").fill("/plum reset");
     await page.keyboard.press("Enter");
-    await expect(intro).toBeVisible();
+    await expect(scene).toBeVisible();
   });
 
   test("shows the hidden items and the prize once two pieces are found", async ({

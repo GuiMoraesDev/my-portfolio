@@ -19,7 +19,7 @@ export const Gem = ({ pieces }: GemProps) => (
     data-complete={pieces === GEM_SHARDS.length}
     viewBox="-10 -10 56 60"
     shapeRendering="crispEdges"
-    className="gem h-auto w-[min(56vw,280px)] overflow-visible"
+    className="gem h-auto max-h-[24dvh] w-[min(56vw,280px)] overflow-visible sm:max-h-[34dvh]"
   >
     {GEM_SHARDS.map(({ offsetX, offsetY, rows, colors }, index) => (
       <g

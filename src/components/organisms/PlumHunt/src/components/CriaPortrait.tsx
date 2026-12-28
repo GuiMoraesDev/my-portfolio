@@ -4,7 +4,8 @@ import {
   OPEN_MOUTH,
   PORTRAIT_COLORS,
 } from "../utils/criaPortrait";
-import { LETTER_TIME, TYPING_START } from "../utils/typing";
+
+import { LETTER_TIME } from "./TypedText";
 
 import { pixelPaths } from "@/utils/pixels";
 
@@ -27,7 +28,6 @@ export const CriaPortrait = ({ speech }: { speech: string }) => (
       className="portrait-talk"
       style={{
         animationDuration: `${MOUTH_CYCLE}s`,
-        animationDelay: `${TYPING_START}s`,
         animationIterationCount: Math.ceil(
           (speech.length * LETTER_TIME) / MOUTH_CYCLE,
         ),

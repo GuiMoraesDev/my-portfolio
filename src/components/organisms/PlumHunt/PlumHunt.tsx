@@ -2,8 +2,7 @@
 
 import { useEffect } from "react";
 
-import { HuntIntro } from "./src/components/HuntIntro";
-import { HuntProgress } from "./src/components/HuntProgress";
+import { HuntScene } from "./src/components/HuntScene";
 import { VictoryDialog } from "./src/components/VictoryDialog";
 import { useConsoleQuestions } from "./src/hooks/useConsoleQuestions";
 
@@ -20,8 +19,7 @@ export const PlumHunt = () => {
 
   return (
     <>
-      <HuntIntro />
-      <HuntProgress />
+      <HuntScene />
       <VictoryDialog />
     </>
   );

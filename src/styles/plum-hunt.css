@@ -15,6 +15,28 @@
   transform: scale(1.15);
 }
 
+.hunt-scene {
+  --speech-start: 2.3s;
+
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 32px);
+}
+
+.hunt-scene[data-start="true"] {
+  --speech-start: 1.8s;
+}
+
+.hunt-scene[data-win] {
+  --speech-start: 2.9s;
+}
+
+.hunt-scene[data-skipped="true"] :not(.portrait-blink) {
+  animation: none !important;
+}
+
 .gem[data-empty="false"] {
   animation: gem-fall 1.3s steps(16) backwards;
 }
@@ -28,7 +50,7 @@
 }
 
 .portrait {
-  animation: portrait-enter 0.6s steps(8) 1s backwards;
+  animation: portrait-enter 0.6s steps(8) calc(var(--speech-start) - 0.8s) backwards;
 }
 
 .story-balloon {
@@ -38,7 +60,7 @@
     0 4px var(--color-plum-300),
     -4px 0 var(--color-plum-300),
     4px 0 var(--color-plum-300);
-  animation: appear 0.3s steps(3) 1.5s backwards;
+  animation: appear 0.3s steps(3) calc(var(--speech-start) - 0.3s) backwards;
 }
 
 .typed-letter {
@@ -52,6 +74,7 @@
 
 .portrait-talk {
   animation-name: portrait-talk;
+  animation-delay: var(--speech-start);
   animation-timing-function: steps(1);
 }
 
@@ -78,14 +101,6 @@
 
 .piece-counter {
   animation: fade-slide-up 0.4s ease 1.3s backwards;
-}
-
-.cheer {
-  animation: fade-slide-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 2.6s backwards;
-}
-
-.cheer + .cheer {
-  animation-delay: 2.8s;
 }
 
 @keyframes gem-fall {

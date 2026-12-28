@@ -5,55 +5,121 @@
   },
   "presentation": {
     "title": "Senior Software Engineer",
-    "subtitle": "{years} years across early-stage startups and companies with millions in ARR, working in multidisciplinary teams from different cultures and countries.",
-    "stack": "React · Next.js · TypeScript · Playwright · Jest · Node.js · Express · MongoDB · PostgreSQL",
+    "subtitle": "{years} years in frontend architecture, quality and AI-assisted development. Working remotely since 2020 with product teams in the United States and Switzerland.",
     "my-resume": "My resume",
     "headline": "I build frontend systems that stay reliable as products and teams grow.",
-    "email-me": "Email me"
+    "based-in": "I’m in Brazil, where it’s",
+    "availability": "Remote · English and Portuguese",
+    "my-github": "My GitHub",
+    "my-linkedin": "My LinkedIn"
   },
   "home": {
+    "experience": {
+      "label": "Experience",
+      "places": {
+        "US": "United States, remote",
+        "CH": "Switzerland, remote"
+      },
+      "resquared": {
+        "period": "2024 to now",
+        "title": "Senior Software Engineer, Resquared",
+        "body": "I own the frontend architecture and quality platform, and work across backend, infrastructure and AI features when the problem needs it."
+      },
+      "achievements": {
+        "title": "Achievements",
+        "tests": {
+          "label": "Unit test suite, same 532 tests",
+          "before": "225 s",
+          "after": "6.7 s"
+        },
+        "clicks": {
+          "label": "Click handling in long lists",
+          "before": "111 ms",
+          "after": "under 40 ms"
+        },
+        "cpu": {
+          "label": "Extension CPU while typing",
+          "before": "90%+",
+          "after": "about 5%"
+        }
+      },
+      "globalpassport": {
+        "period": "2024",
+        "title": "Tech Lead, GlobalPassport",
+        "body": "Joined as a senior engineer and became tech lead within three months. Led the development team, took part in feature design, and drove the creation of an AI-powered chatbot."
+      },
+      "blissbook": {
+        "period": "2023 to 2024",
+        "title": "Senior Frontend Developer, Blissbook",
+        "body": "Led the UI for new projects, added tested features to the existing product, and helped shape the team’s workflow and code review process."
+      },
+      "media-contactless": {
+        "period": "2020 to 2023",
+        "title": "Senior Software Engineer, Media Contactless",
+        "body": "Built a global platform and its design system, plus the tools customers used to run campaigns and to buy, connect and configure NFC chips and QR codes. Mentored new team members."
+      }
+    },
+    "teammates": {
+      "title": "What teammates say",
+      "read-more": "Read the full recommendations on LinkedIn",
+      "pierre-alexandre": {
+        "role": "Tech Lead, Blissbook",
+        "quote": "“always making sure he understands where we are going with the projects and really open to feedback”"
+      },
+      "emanoel-faria": {
+        "role": "Backend Engineer, Media Contactless",
+        "quote": "“very helpful and available, engaged in solving the proposed problems and always questioning, trying to find the real impact”"
+      },
+      "antoine-meunier": {
+        "role": "Product Manager and Designer, Blissbook",
+        "quote": "“His knack for crafting engaging and intuitive user experiences stands out”"
+      }
+    },
     "focus": {
       "label": "What I do",
-      "design-systems": {
-        "title": "Design systems",
-        "body": "Component libraries and tokens that keep product teams consistent without slowing them down."
+      "architecture": {
+        "title": "Frontend architecture",
+        "body": "Clear component boundaries and design systems, so a change reaches only what it should."
       },
-      "web-apps": {
-        "title": "Web apps",
-        "body": "Fast, accessible React and Next.js applications, covered by tests that catch what matters."
+      "quality": {
+        "title": "Quality and CI/CD",
+        "body": "Tests, git hooks and staged pipelines that catch problems early and keep releases calm."
       },
-      "product": {
-        "title": "Full product lifecycle",
-        "body": "From the first question about the user's problem to shipping, measuring, and iterating."
+      "ai": {
+        "title": "AI-assisted development",
+        "body": "Plans, standards and quality gates that keep AI-written code reviewable."
       }
     },
     "stack": {
       "label": "Tools I work with"
     },
+    "writing": {
+      "label": "Writing",
+      "cta": "Read",
+      "atomic-design": {
+        "title": "How Atomic Design keeps an app organized",
+        "body": "A shared map of where components belong, for the team and for AI assistants."
+      },
+      "composition": {
+        "title": "How composition keeps components from collecting props",
+        "body": "Let the caller build the layout, and the component stops growing."
+      },
+      "pipeline": {
+        "title": "How I split my GitHub Actions pipeline to fail fast",
+        "body": "Order checks by what they cost and how likely they are to fail."
+      }
+    },
     "projects": {
       "label": "Side projects",
       "cta": "Play it",
       "cta-code": "View code",
-      "taskflow": {
-        "title": "taskflow",
-        "description": "Claude Code plugin for a plan-first workflow: PR-sized plans, acceptance criteria up front, tests red before green, one task per commit, quality gates, and docs kept in sync."
-      },
-      "cria-virtual": {
-        "title": "cria-virtual",
-        "description": "Claude Code mod: a floating pixel mascot above the prompt that reacts to what Claude is doing and shows session info."
-      }
+      "taskflow": "Claude Code plugin for a plan-first workflow: PR-sized plans, acceptance criteria up front, tests red before green, and docs kept in sync.",
+      "cria-virtual": "Claude Code mod: a floating pixel mascot above the prompt that reacts to what Claude is doing and shows session info."
     }
-  },
-  "contact": {
-    "title": "Get in touch",
-    "description": "The fastest way to reach me is email. I usually reply within a day or two.",
-    "copy": "Copy email",
-    "copied": "Copied",
-    "close-label": "Close contact dialog"
   },
   "footer": {
     "title": "Let's build something reliable together.",
-    "body": "Open to senior frontend and full-stack roles. The fastest way to reach me is email.",
+    "body": "Based in Brazil and working remotely. The fastest way to reach me is email.",
     "made-with-love": "Made with coffee"
   },
   "terminal": {
@@ -75,7 +141,8 @@
           "contact": "  /contact        ->   show contact links",
           "games": "  /games          ->   show games I've built",
           "open-github": "  /open github    ->   open GitHub profile",
-          "open-linkedin": "  /open linkedin  ->   open LinkedIn profile"
+          "open-linkedin": "  /open linkedin  ->   open LinkedIn profile",
+          "plum": "  /plum           ->   play Plum Hunt"
         }
       },
       "contact": {
@@ -84,8 +151,9 @@
       },
       "games": {
         "description": "show games I've built",
-        "rps-title": "Rock Paper Scissors",
-        "rps-description": "The classic game of rock, paper, treasure, with real-time multiplayer options or against AI that learns from you."
+        "rps-description": "The classic game, with real-time multiplayer or an AI opponent that learns from you.",
+        "plum": "Plum Hunt: type /plum to play it right here.",
+        "rps-title": "Rock Paper Scissors"
       },
       "open": {
         "github-description": "open GitHub profile",
@@ -95,9 +163,10 @@
       },
       "whoami": {
         "line1": "Guilherme Moraes, Senior Software Engineer",
-        "line2": "{years} years building reliable frontend systems across projects at different stages.",
-        "line3": "From early-stage startups to multi-million dollar ARR companies. Design systems, web apps, and full product cycles.",
-        "line4": "I'm experienced with multiple tools like React, Next.js, TypeScript, playwright and more."
+        "line2": "{years} years in frontend architecture, quality and AI-assisted development."
+      },
+      "plum": {
+        "description": "play Plum Hunt"
       }
     },
     "errors": {
@@ -106,6 +175,212 @@
       "try-help": "type '/help' for available commands",
       "unknown-target": "unknown target: {target}"
     },
-    "hint": "Prefer the command line?"
+    "preview": "Open the terminal to try it"
+  },
+  "visitor": {
+    "because": {
+      "zone": "Based on your browser’s time zone",
+      "country": "Based on the country you’re connecting from",
+      "source": "Based on the site or link that brought you here",
+      "visits": "Based on your last visit, saved in this browser",
+      "told": "Based on what you told Cria",
+      "told-before": "Based on what you told Cria on your last visit",
+      "unread": "Based on the questions you opened last time, saved in this browser",
+      "format": "Based on the time format used in your country",
+      "format-picked": "Based on the time format you picked"
+    },
+    "flag": "Flag: {country}",
+    "clock-to-24": "Your time is {time}. Switch to 24-hour format",
+    "clock-to-12": "Your time is {time}. Switch to 12-hour format",
+    "nearby": {
+      "same-country": "Same country as you",
+      "same-zone": "Same time zone as you",
+      "one-hour": "One hour from you"
+    },
+    "new-post": "New since your last visit",
+    "start-here": "Start here"
+  },
+  "cria": {
+    "label": "Cria, the site’s guide",
+    "talk": "Talk to Cria",
+    "close": "Close tip",
+    "tease": "Made for your visit",
+    "legend": "Hover or tap anything in <mark>teal</mark> to see why.",
+    "standard-greeting": "This is the standard version.",
+    "made-for-you": "This version was made for your visit.",
+    "greeting": {
+      "new": "Good <zone>{period, select, morning {morning} afternoon {afternoon} other {evening}}</zone>, and welcome.",
+      "back": "Good <zone>{period, select, morning {morning} afternoon {afternoon} other {evening}}</zone>, and welcome <visits>back</visits>.",
+      "source": "Good <zone>{period, select, morning {morning} afternoon {afternoon} other {evening}}</zone>, and welcome from <source>{name}</source>."
+    },
+    "what-brings-you": "What brings you here?",
+    "intents": {
+      "hiring": "I’m hiring",
+      "engineering": "I’m an engineer",
+      "looking": "Just looking"
+    },
+    "openers": {
+      "hiring": "You’re <told>hiring</told>, so here’s what people usually ask:",
+      "engineering": "For <told>engineers</told>, here’s how it was done:",
+      "looking": "<told>Just looking</told>? Then here’s something to play with:"
+    },
+    "new-posts": "There’s <visits>{count, plural, one {one new post} other {# new posts}}</visits>.",
+    "unread": "There {count, plural, one {is <unread>one question</unread>} other {are <unread># questions</unread>}} you haven’t opened.",
+    "read-new-post": "Read the new post",
+    "opened": "Already opened",
+    "questions": {
+      "overlap": {
+        "label": "How much would our days overlap?",
+        "answer": "Guilherme works from Brazil, at UTC−3. That covers most of the US workday and the afternoon in Europe."
+      },
+      "led": {
+        "label": "Has Guilherme led projects?",
+        "answer": "Yes. Guilherme was tech lead at GlobalPassport, and led the rebuild of Resquared’s web app, which shipped on time in about two months.",
+        "link": "See the experience"
+      },
+      "abroad": {
+        "label": "Has Guilherme worked with teams abroad?",
+        "answer": "Yes. Guilherme has worked remotely since 2020, with product teams in the United States and Switzerland.",
+        "link": "Read what teammates say"
+      },
+      "tests": {
+        "label": "How did the tests go from 225 s to 6.7 s?",
+        "answer": "A function inside a dependency was calling itself. Fixing that sped up the same 532 tests.",
+        "link": "See the numbers"
+      },
+      "lists": {
+        "label": "How did long lists get faster?",
+        "answer": "By rendering only the visible rows, avoiding repeated work, and loading modals only when needed. Clicks went from 111 ms to under 40 ms.",
+        "link": "See the numbers"
+      },
+      "ai": {
+        "label": "How does Guilherme use AI to write code?",
+        "answer": "With taskflow, Guilherme’s own Claude Code plugin. It plans first, and makes sure each test fails before the fix.",
+        "link": "Open taskflow on GitHub"
+      }
+    },
+    "play": {
+      "hunt": "Plum Hunt: find the 3 pieces",
+      "terminal": "Explore the terminal"
+    },
+    "invitation": {
+      "open": "Could this be a fit? A short message is the best way to find out.",
+      "finished": "That’s what people usually ask. For anything else, just write.",
+      "send": "Send Guilherme a message",
+      "email-subject": "A role for Guilherme",
+      "email-body": "Hi Guilherme,\n\nI saw your portfolio and would like to talk about a role.\n\n"
+    },
+    "overlap": {
+      "same": "You and Guilherme share the same time.",
+      "ahead": "Guilherme is <zone>{hours, plural, one {# hour} other {# hours}} ahead</zone> of you.",
+      "behind": "Guilherme is <zone>{hours, plural, one {# hour} other {# hours}} behind</zone> you.",
+      "shared": "In a normal workday, you’d share <zone>{hours, plural, one {# hour} other {# hours}}</zone> to talk and work together.",
+      "none": "Your workdays don’t overlap, so email works best.",
+      "hours": "That’s with both working 9:00 to 18:00.",
+      "you": "You"
+    },
+    "click-for-24": "Click the clock for 24-hour time.",
+    "click-for-12": "Click the clock for 12-hour time.",
+    "news": {
+      "two-pieces": "Two pieces found! The third one is mine, and I’ll trade it for three 16-bit things. They’re hiding in the background of this page.",
+      "all-found": "You found them all! As promised, here’s piece 3: B3",
+      "found-mug": "Coffee mug found! {left} to go.",
+      "found-disk": "Floppy disk found! {left} to go.",
+      "found-cartridge": "Game cartridge found! {left} to go."
+    },
+    "other-questions": "Other questions",
+    "show-standard": "Show the standard version",
+    "show-custom": "Show the one made for me",
+    "change-answer": "Change my answer",
+    "see-how": {
+      "open": "See how",
+      "back": "Back",
+      "title": "What I know about your visit, and how I found out:",
+      "zone": {
+        "label": "Time zone",
+        "how": "Read from your browser’s time zone setting."
+      },
+      "country": {
+        "label": "Country",
+        "unknown": "Unknown",
+        "how": "Estimated from your connection by the site’s host. A VPN can change it."
+      },
+      "source": {
+        "label": "Came from",
+        "direct": "A direct link",
+        "how": "Read from the link you followed, or the site that sent you here."
+      },
+      "visits": {
+        "label": "Visits",
+        "how": "Counted with a small note saved in this browser."
+      },
+      "told": {
+        "label": "You told me",
+        "nothing": "Nothing yet",
+        "how": "Your own answer and the questions you opened, saved in this browser."
+      },
+      "hunt": {
+        "label": "Plum Hunt",
+        "progress": "{pieces} of 3 pieces",
+        "how": "Your progress in the game, saved in this browser."
+      }
+    }
+  },
+  "hunt": {
+    "status": "Plum Hunt: {count} of 3 pieces {pieces}",
+    "next": {
+      "terminal": "Piece 1 is locked in one of these files. Start with ls.",
+      "console": "Piece 2 is in your browser’s console. Press F12, or ⌥⌘J in Chrome on a Mac.",
+      "questions": "Piece 2 needs three answers. Reply with: answer [text]",
+      "relics": "Piece 3 belongs to Cria, who wants three 16-bit things back.",
+      "look-around": "They just appeared in the background of this page. Close the terminal and look around.",
+      "done": "The plum is whole again: #CE8BB3. Type theme to switch the plum version on or off."
+    },
+    "files": {
+      "readme": "A plum color code broke into three pieces. The first one is locked in gem.lock.",
+      "lock": "Locked. Use: unlock [password]. The password is in a file that prefers not to be seen.",
+      "secret": "Scrambled on purpose: {scrambled}"
+    },
+    "no-file": "cat: {name}: no such file",
+    "rot13-empty": "rot13 needs some text",
+    "already-open": "Already open.",
+    "wrong-password": "Wrong password. Type hint for a clue.",
+    "found-first": "Unlocked! Piece 1 of 3: {piece}",
+    "found-second": "Correct! Piece 2 of 3: {piece}",
+    "correct": "Correct!",
+    "wrong": "Not quite. {hint}",
+    "question": "Question {number} of {total}: {question}",
+    "no-question": "There’s no question right now. Type /plum in the site’s terminal to see what’s next.",
+    "hint-files": "Some files start with a dot, and plain ls skips them. Try ls -a, then rot13 on what you find.",
+    "theme": "Theme switched. Type theme again to go back.",
+    "console-intro": "Plum Hunt, piece 2 of 3. Reply with answer(\"your answer\"), or type hint() for a clue.",
+    "questions": {
+      "0": {
+        "ask": "What does typeof null return?",
+        "hint": "It’s a famous mistake that JavaScript has kept since its first version."
+      },
+      "1": {
+        "ask": "What does [1, 2, 3].at(-1) return?",
+        "hint": "Negative positions count from the end."
+      },
+      "2": {
+        "ask": "True or false: 0.1 + 0.2 === 0.3",
+        "hint": "Decimals are stored in binary, so some of them are slightly off."
+      }
+    },
+    "relics": {
+      "mug": "Coffee mug",
+      "disk": "Floppy disk",
+      "cartridge": "Game cartridge"
+    },
+    "victory": {
+      "title": "You put the plum back together!",
+      "body": "Congratulations, and thank you for playing. Your prize is a plum version of this site.",
+      "theme-on": "Turn the site plum",
+      "theme-off": "Back to the original",
+      "tell": "Tell Guilherme you won",
+      "email-subject": "I put the plum back together",
+      "close": "Close"
+    }
   }
 }

@@ -1,42 +1,24 @@
 "use client";
 
-import { DialogOverlay } from "@radix-ui/react-dialog";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import loadDynamic from "next/dynamic";
 
-import {
-  TerminalTriggerLabel,
-  terminalTriggerClassName,
-} from "../components/TerminalTrigger";
-import { TerminalWindow } from "../components/TerminalWindow";
+import { TerminalTrigger } from "../components/TerminalTrigger";
 
-import {
-  DialogContent,
-  DialogPortal,
-  DialogRoot,
-  DialogTrigger,
-} from "@/components/atoms/Dialog";
+import { useStore } from "@/stores/createStore";
+import { stageStore } from "@/stores/stage";
+
+const TerminalDialog = loadDynamic(
+  () => import("./TerminalDialog").then((module) => module.TerminalDialog),
+  { ssr: false },
+);
 
 export const TerminalContact = () => {
-  const t = useTranslations("terminal");
-  const [isOpen, setIsOpen] = useState(false);
+  const { terminal } = useStore(stageStore);
 
   return (
-    <DialogRoot open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger
-        data-testid="terminal-open-button"
-        className={terminalTriggerClassName}
-      >
-        <TerminalTriggerLabel label={t("open-label")} />
-      </DialogTrigger>
-
-      <DialogPortal>
-        <DialogOverlay className="fixed inset-0 top-0 left-0 z-100 flex h-dvh w-dvw items-center justify-center bg-ink-900/50">
-          <DialogContent data-testid="terminal-dialog">
-            <TerminalWindow />
-          </DialogContent>
-        </DialogOverlay>
-      </DialogPortal>
-    </DialogRoot>
+    <>
+      <TerminalTrigger />
+      {terminal && <TerminalDialog />}
+    </>
   );
 };

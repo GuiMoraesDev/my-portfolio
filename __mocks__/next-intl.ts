@@ -13,8 +13,13 @@ function resolveKey(obj: AnyObj, key: string): string {
 }
 
 export const useTranslations = (namespace: string) => {
-  const ns = ((enMessages as AnyObj)[namespace] as AnyObj) ?? {};
-  return (key: string, params?: Record<string, string | number>) => {
+  const ns = namespace
+    .split(".")
+    .reduce(
+      (messages, part) => (messages[part] as AnyObj) ?? {},
+      enMessages as AnyObj,
+    );
+  const translate = (key: string, params?: Record<string, unknown>) => {
     let value = resolveKey(ns, key);
     if (params) {
       for (const [k, v] of Object.entries(params)) {
@@ -23,4 +28,11 @@ export const useTranslations = (namespace: string) => {
     }
     return value;
   };
+
+  return Object.assign(translate, {
+    rich: (key: string, params?: Record<string, unknown>) =>
+      translate(key, params).replace(/<\/?[a-z-]+>/g, ""),
+  });
 };
+
+export const useLocale = () => "en";

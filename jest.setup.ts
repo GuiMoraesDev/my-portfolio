@@ -12,6 +12,8 @@ global.TextDecoder = TextDecoder;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 (global.SVGElement.prototype as any).getTotalLength = () => 0;
 
+window.matchMedia = () => ({ matches: false }) as MediaQueryList;
+
 // jsdom does not implement IntersectionObserver (used by framer-motion useInView)
 global.IntersectionObserver = class {
   observe() {}

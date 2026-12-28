@@ -17,7 +17,6 @@ const renderWithCommandLine = () =>
       currentHistoryIndex: cl.currentHistoryIndex,
       onSubmitCommand: cl.onSubmitCommand,
       onUpdateCurrentHistoryIndex: cl.onUpdateCurrentHistoryIndex,
-      scrollToBottom: jest.fn(),
     });
     return { ...input, lines: cl.lines };
   });

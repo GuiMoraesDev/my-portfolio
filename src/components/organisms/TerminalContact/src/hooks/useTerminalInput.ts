@@ -8,7 +8,6 @@ type UseTerminalInputArgs = {
   currentHistoryIndex: number;
   onSubmitCommand: (cmd: string) => void;
   onUpdateCurrentHistoryIndex: (index: number) => void;
-  scrollToBottom: () => void;
 };
 
 export const useTerminalInput = ({
@@ -17,7 +16,6 @@ export const useTerminalInput = ({
   currentHistoryIndex,
   onSubmitCommand,
   onUpdateCurrentHistoryIndex,
-  scrollToBottom,
 }: UseTerminalInputArgs) => {
   const [input, setInput] = useState("");
   const [suggestionIndex, setSuggestionIndex] = useState(-1);
@@ -42,7 +40,6 @@ export const useTerminalInput = ({
       return;
     }
     onSubmitCommand(input);
-    scrollToBottom();
     setInput("");
     setSuggestionIndex(-1);
   };

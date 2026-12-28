@@ -3,7 +3,15 @@ import { useMemo, useState } from "react";
 
 import { findSuggestion } from "../utils/suggestion";
 
+import {
+  advanceHunt,
+  hasConsole,
+  HUNT_COMMANDS,
+  playHunt,
+} from "@/components/organisms/PlumHunt/game";
+import { RPS_URL } from "@/constants/projects";
 import { GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
+import { huntStore } from "@/stores/hunt";
 import { getYearsOfExperience } from "@/utils/yearsOfExperience";
 
 export type TerminalLine = {
@@ -17,18 +25,20 @@ export type SlashCommand = {
   description: string;
 };
 
-const PLAIN_COMMAND_NAMES = ["whoami", "echo", "clear"];
+const PLAIN_COMMAND_NAMES = ["whoami", "echo", "clear", ...HUNT_COMMANDS];
 
 type RunCommandResult = { lines: TerminalLine[]; clear?: boolean };
 
 export const useControlCommandLine = () => {
   const t = useTranslations("terminal");
+  const tHunt = useTranslations("hunt");
 
   const slashCommands = useMemo<SlashCommand[]>(
     () => [
       { name: "/help", description: t("commands.help.description") },
       { name: "/contact", description: t("commands.contact.description") },
       { name: "/games", description: t("commands.games.description") },
+      { name: "/plum", description: t("commands.plum.description") },
       {
         name: "/open github",
         description: t("commands.open.github-description"),
@@ -80,6 +90,20 @@ export const useControlCommandLine = () => {
 
     if (!trimmed) return { lines: [] };
 
+    const turn = playHunt({
+      text: trimmed,
+      hunt: huntStore.get(),
+      t: tHunt,
+      canUseConsole: hasConsole(),
+    });
+
+    if (turn) {
+      advanceHunt(turn.hunt);
+      return {
+        lines: turn.lines.map((text) => ({ type: "output", text })),
+      };
+    }
+
     if (trimmed.startsWith("/")) {
       const [cmd, ...args] = trimmed.slice(1).toLowerCase().split(/\s+/);
 
@@ -93,6 +117,7 @@ export const useControlCommandLine = () => {
               { type: "output", text: t("commands.help.lines.help") },
               { type: "output", text: t("commands.help.lines.contact") },
               { type: "output", text: t("commands.help.lines.games") },
+              { type: "output", text: t("commands.help.lines.plum") },
               { type: "output", text: t("commands.help.lines.open-github") },
               {
                 type: "output",
@@ -116,9 +141,10 @@ export const useControlCommandLine = () => {
               {
                 type: "link",
                 text: t("commands.games.rps-title"),
-                href: "https://rock-paper-scissor.guimoraes.dev/",
+                href: RPS_URL,
               },
               { type: "output", text: t("commands.games.rps-description") },
+              { type: "output", text: t("commands.games.plum") },
             ],
           };
 
@@ -171,8 +197,6 @@ export const useControlCommandLine = () => {
           lines: [
             { type: "output", text: t("commands.whoami.line1") },
             { type: "output", text: t("commands.whoami.line2", { years }) },
-            { type: "output", text: t("commands.whoami.line3") },
-            { type: "output", text: t("commands.whoami.line4") },
             { type: "link", text: "Github", href: GITHUB_URL },
             { type: "link", text: "LinkedIn", href: LINKEDIN_URL },
           ],

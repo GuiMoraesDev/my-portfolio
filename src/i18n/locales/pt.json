@@ -5,55 +5,121 @@
   },
   "presentation": {
     "title": "Engenheiro de Software Sênior",
-    "subtitle": "{years} anos entre startups em fase inicial e empresas com milhões em ARR, em times multidisciplinares de diferentes culturas e países.",
-    "stack": "React · Next.js · TypeScript · Playwright · Jest · Node.js · Express · MongoDB · PostgreSQL",
+    "subtitle": "{years} anos em arquitetura de frontend, qualidade e desenvolvimento com IA. Trabalho remoto desde 2020 com times de produto nos Estados Unidos e na Suíça.",
     "my-resume": "Meu currículo",
     "headline": "Construo sistemas de frontend que continuam confiáveis enquanto produtos e times crescem.",
-    "email-me": "Me mande um e-mail"
+    "based-in": "Estou no Brasil, onde são",
+    "availability": "Remoto · Inglês e português",
+    "my-github": "Meu GitHub",
+    "my-linkedin": "Meu LinkedIn"
   },
   "home": {
+    "experience": {
+      "label": "Experiência",
+      "places": {
+        "US": "Estados Unidos, remoto",
+        "CH": "Suíça, remoto"
+      },
+      "resquared": {
+        "period": "2024 até hoje",
+        "title": "Engenheiro de Software Sênior, Resquared",
+        "body": "Sou responsável pela arquitetura de frontend e pela plataforma de qualidade, e atuo em backend, infraestrutura e recursos de IA quando o problema pede."
+      },
+      "achievements": {
+        "title": "Conquistas",
+        "tests": {
+          "label": "Testes unitários, os mesmos 532",
+          "before": "225 s",
+          "after": "6,7 s"
+        },
+        "clicks": {
+          "label": "Resposta ao clique em listas longas",
+          "before": "111 ms",
+          "after": "menos de 40 ms"
+        },
+        "cpu": {
+          "label": "CPU da extensão ao digitar",
+          "before": "mais de 90%",
+          "after": "cerca de 5%"
+        }
+      },
+      "globalpassport": {
+        "period": "2024",
+        "title": "Tech Lead, GlobalPassport",
+        "body": "Entrei como engenheiro sênior e virei tech lead em até três meses. Liderei o time de desenvolvimento, participei do design das funcionalidades e conduzi a criação de um chatbot com IA."
+      },
+      "blissbook": {
+        "period": "2023 a 2024",
+        "title": "Desenvolvedor Frontend Sênior, Blissbook",
+        "body": "Liderei a interface de novos projetos, adicionei funcionalidades testadas ao produto existente e ajudei a definir o fluxo de trabalho e a revisão de código do time."
+      },
+      "media-contactless": {
+        "period": "2020 a 2023",
+        "title": "Engenheiro de Software Sênior, Media Contactless",
+        "body": "Construí uma plataforma global e seu design system, além das ferramentas que os clientes usavam para criar campanhas e para comprar, conectar e configurar chips NFC e QR codes. Fui mentor de novas pessoas no time."
+      }
+    },
+    "teammates": {
+      "title": "O que colegas de time dizem",
+      "read-more": "Leia as recomendações completas no LinkedIn",
+      "pierre-alexandre": {
+        "role": "Tech Lead, Blissbook",
+        "quote": "“always making sure he understands where we are going with the projects and really open to feedback”"
+      },
+      "emanoel-faria": {
+        "role": "Engenheiro Backend, Media Contactless",
+        "quote": "“very helpful and available, engaged in solving the proposed problems and always questioning, trying to find the real impact”"
+      },
+      "antoine-meunier": {
+        "role": "Product Manager e Designer, Blissbook",
+        "quote": "“His knack for crafting engaging and intuitive user experiences stands out”"
+      }
+    },
     "focus": {
       "label": "O que eu faço",
-      "design-systems": {
-        "title": "Design systems",
-        "body": "Bibliotecas de componentes e tokens que mantêm os times de produto consistentes sem desacelerá-los."
+      "architecture": {
+        "title": "Arquitetura de frontend",
+        "body": "Limites claros entre componentes e design systems, para que uma mudança afete só o que deveria."
       },
-      "web-apps": {
-        "title": "Web apps",
-        "body": "Aplicações React e Next.js rápidas e acessíveis, cobertas por testes que pegam o que importa."
+      "quality": {
+        "title": "Qualidade e CI/CD",
+        "body": "Testes, git hooks e pipelines em etapas que pegam problemas cedo e mantêm as entregas tranquilas."
       },
-      "product": {
-        "title": "Ciclo completo de produto",
-        "body": "Da primeira pergunta sobre o problema do usuário até a entrega, a medição e a iteração."
+      "ai": {
+        "title": "Desenvolvimento com IA",
+        "body": "Planos, padrões e quality gates que mantêm o código escrito com IA fácil de revisar."
       }
     },
     "stack": {
       "label": "Ferramentas que uso"
     },
+    "writing": {
+      "label": "Artigos",
+      "cta": "Ler",
+      "atomic-design": {
+        "title": "Como o Atomic Design mantém um app organizado",
+        "body": "Um mapa comum de onde cada componente fica, para o time e para assistentes de IA."
+      },
+      "composition": {
+        "title": "Como a composição evita componentes cheios de props",
+        "body": "Deixe quem usa montar o layout, e o componente para de crescer."
+      },
+      "pipeline": {
+        "title": "Como dividi meu pipeline do GitHub Actions para falhar rápido",
+        "body": "Ordene as verificações pelo custo e pela chance de falharem."
+      }
+    },
     "projects": {
       "label": "Projetos pessoais",
       "cta": "Jogar",
       "cta-code": "Ver código",
-      "taskflow": {
-        "title": "taskflow",
-        "description": "Plugin para Claude Code com um fluxo orientado a planejamento: planos do tamanho de um PR, critérios de aceite definidos antes, testes vermelhos antes de verdes, uma tarefa por commit, quality gates e documentação sempre sincronizada."
-      },
-      "cria-virtual": {
-        "title": "cria-virtual",
-        "description": "Mod para Claude Code: um mascote pixelado flutuando acima do prompt que reage ao que o Claude está fazendo e mostra informações da sessão."
-      }
+      "taskflow": "Plugin para Claude Code que começa pelo plano: planos do tamanho de um PR, critérios de aceite definidos antes, testes vermelhos antes de verdes e documentação sincronizada.",
+      "cria-virtual": "Mod para Claude Code: um mascote pixelado flutuando acima do prompt que reage ao que o Claude está fazendo e mostra informações da sessão."
     }
-  },
-  "contact": {
-    "title": "Fale comigo",
-    "description": "O jeito mais rápido de falar comigo é por e-mail. Costumo responder em um ou dois dias.",
-    "copy": "Copiar e-mail",
-    "copied": "Copiado",
-    "close-label": "Fechar janela de contato"
   },
   "footer": {
     "title": "Vamos construir algo confiável juntos.",
-    "body": "Aberto a posições sênior de frontend e full-stack. O jeito mais rápido de falar comigo é por e-mail.",
+    "body": "Moro no Brasil e trabalho remotamente. O jeito mais rápido de falar comigo é por e-mail.",
     "made-with-love": "Feito com café"
   },
   "terminal": {
@@ -63,7 +129,7 @@
     "input-placeholder": "digite um comando...",
     "input-label": "Entrada do terminal",
     "tagline": "Engenheiro de Software Sênior · React · Next.js · TypeScript",
-    "welcome": "Bem-vindo. Digite '/help' para ver os comandos.",
+    "welcome": "Boas-vindas. Digite '/help' para ver os comandos.",
     "commands": {
       "help": {
         "description": "mostrar comandos disponíveis",
@@ -75,7 +141,8 @@
           "contact": "  /contact        ->   mostrar links de contato",
           "games": "  /games          ->   mostrar jogos que criei",
           "open-github": "  /open github    ->   abrir perfil do GitHub",
-          "open-linkedin": "  /open linkedin  ->   abrir perfil do LinkedIn"
+          "open-linkedin": "  /open linkedin  ->   abrir perfil do LinkedIn",
+          "plum": "  /plum           ->   jogar Plum Hunt"
         }
       },
       "contact": {
@@ -84,8 +151,9 @@
       },
       "games": {
         "description": "mostrar jogos que criei",
-        "rps-title": "Rock Paper Scissors",
-        "rps-description": "O jogo clássico de pedra, papel e tesoure, com opções multi jogador em tempo real ou contra a IA que aprende com você."
+        "rps-description": "O jogo clássico de pedra, papel e tesoura, com multijogador em tempo real ou contra uma IA que aprende com você.",
+        "plum": "Plum Hunt: digite /plum para jogar aqui mesmo.",
+        "rps-title": "Rock Paper Scissors"
       },
       "open": {
         "github-description": "abrir perfil do GitHub",
@@ -94,10 +162,11 @@
         "opening-linkedin": "Abrindo LinkedIn..."
       },
       "whoami": {
-        "line1": "Guilherme Moraes — Engenheiro de Software Sênior",
-        "line2": "{years}anos construindo sistemas front-end confiáveis ​​em projetos em diferentes estágios.",
-        "line3": "Desde startups em estágio inicial até empresas com faturamento anual recorrente multimilionário. Projetamos sistemas, aplicativos web e ciclos de produto completos.",
-        "line4": "Tenho experiência com diversas ferramentas como React, Next.js, TypeScript, Playwright e outras."
+        "line1": "Guilherme Moraes, Engenheiro de Software Sênior",
+        "line2": "{years} anos em arquitetura de frontend, qualidade e desenvolvimento com IA."
+      },
+      "plum": {
+        "description": "jogar Plum Hunt"
       }
     },
     "errors": {
@@ -106,6 +175,212 @@
       "try-help": "digite '/help' para ver os comandos disponíveis",
       "unknown-target": "destino desconhecido: {target}"
     },
-    "hint": "Prefere a linha de comando?"
+    "preview": "Abra o terminal para testar"
+  },
+  "visitor": {
+    "because": {
+      "zone": "Com base no fuso horário do seu navegador",
+      "country": "Com base no país da sua conexão",
+      "source": "Com base no site ou link que trouxe você aqui",
+      "visits": "Com base na sua última visita, salva neste navegador",
+      "told": "Com base no que você contou à Cria",
+      "told-before": "Com base no que você contou à Cria na última visita",
+      "unread": "Com base nas perguntas que você abriu da última vez, salvas neste navegador",
+      "format": "Com base no formato de hora do seu país",
+      "format-picked": "Com base no formato de hora que você escolheu"
+    },
+    "flag": "Bandeira: {country}",
+    "clock-to-24": "No seu relógio são {time}. Mudar para o formato de 24 horas",
+    "clock-to-12": "No seu relógio são {time}. Mudar para o formato de 12 horas",
+    "nearby": {
+      "same-country": "Mesmo país que você",
+      "same-zone": "Mesmo fuso que você",
+      "one-hour": "A uma hora de você"
+    },
+    "new-post": "Novo desde a sua última visita",
+    "start-here": "Comece aqui"
+  },
+  "cria": {
+    "label": "Cria, guia do site",
+    "talk": "Falar com a Cria",
+    "close": "Fechar dica",
+    "tease": "Feito para a sua visita",
+    "legend": "Passe o mouse ou toque no que está em <mark>verde-água</mark> para ver o motivo.",
+    "standard-greeting": "Esta é a versão padrão.",
+    "made-for-you": "Esta versão foi feita para a sua visita.",
+    "greeting": {
+      "new": "<zone>{period, select, morning {Bom dia} afternoon {Boa tarde} other {Boa noite}}</zone> e boas-vindas.",
+      "back": "<zone>{period, select, morning {Bom dia} afternoon {Boa tarde} other {Boa noite}}</zone> e que bom ter você <visits>de volta</visits>.",
+      "source": "<zone>{period, select, morning {Bom dia} afternoon {Boa tarde} other {Boa noite}}</zone>! Você chegou pelo <source>{name}</source>, boas-vindas."
+    },
+    "what-brings-you": "O que traz você aqui?",
+    "intents": {
+      "hiring": "Estou contratando",
+      "engineering": "Trabalho com engenharia",
+      "looking": "Só olhando"
+    },
+    "openers": {
+      "hiring": "Você está <told>contratando</told>, então aqui está o que costumam perguntar:",
+      "engineering": "Para quem é de <told>engenharia</told>, veja como foi feito:",
+      "looking": "<told>Só olhando</told>? Então aqui tem algo para brincar:"
+    },
+    "new-posts": "Tem <visits>{count, plural, one {um post novo} other {# posts novos}}</visits>.",
+    "unread": "Você ainda não abriu <unread>{count, plural, one {uma pergunta} other {# perguntas}}</unread>.",
+    "read-new-post": "Ler o post novo",
+    "opened": "Já aberta",
+    "questions": {
+      "overlap": {
+        "label": "Quanto nossos horários coincidem?",
+        "answer": "Guilherme trabalha do Brasil, em UTC−3. Isso cobre a maior parte do expediente nos EUA e a tarde na Europa."
+      },
+      "led": {
+        "label": "Guilherme já liderou projetos?",
+        "answer": "Sim. Guilherme foi tech lead na GlobalPassport e liderou a reconstrução do app web da Resquared, entregue no prazo em cerca de dois meses.",
+        "link": "Ver a experiência"
+      },
+      "abroad": {
+        "label": "Guilherme já trabalhou com times de fora?",
+        "answer": "Sim. Guilherme trabalha remotamente desde 2020, com times de produto nos Estados Unidos e na Suíça.",
+        "link": "Ler o que colegas dizem"
+      },
+      "tests": {
+        "label": "Como os testes foram de 225 s para 6,7 s?",
+        "answer": "Uma função dentro de uma dependência chamava a si mesma. Corrigir isso acelerou os mesmos 532 testes.",
+        "link": "Ver os números"
+      },
+      "lists": {
+        "label": "Como as listas longas ficaram mais rápidas?",
+        "answer": "Renderizando só as linhas visíveis, evitando trabalho repetido e carregando modais só quando necessário. Os cliques foram de 111 ms para menos de 40 ms.",
+        "link": "Ver os números"
+      },
+      "ai": {
+        "label": "Como Guilherme usa IA para escrever código?",
+        "answer": "Com o taskflow, plugin para Claude Code criado por Guilherme. Ele planeja primeiro e garante que cada teste falhe antes da correção.",
+        "link": "Abrir o taskflow no GitHub"
+      }
+    },
+    "play": {
+      "hunt": "Plum Hunt: encontre as 3 peças",
+      "terminal": "Explorar o terminal"
+    },
+    "invitation": {
+      "open": "Será que combina? Uma mensagem curta é o melhor jeito de descobrir.",
+      "finished": "É isso que costumam perguntar. Para qualquer outra coisa, é só escrever.",
+      "send": "Enviar mensagem para Guilherme",
+      "email-subject": "Uma vaga para Guilherme",
+      "email-body": "Oi, Guilherme!\n\nVi seu portfólio e gostaria de conversar sobre uma vaga.\n\n"
+    },
+    "overlap": {
+      "same": "Você e Guilherme estão no mesmo horário.",
+      "ahead": "Guilherme está <zone>{hours, plural, one {# hora} other {# horas}} à frente</zone> de você.",
+      "behind": "Guilherme está <zone>{hours, plural, one {# hora} other {# horas}} atrás</zone> de você.",
+      "shared": "Em um dia normal de trabalho, vocês teriam <zone>{hours, plural, one {# hora} other {# horas}}</zone> em comum para conversar e trabalhar.",
+      "none": "Os expedientes não coincidem, então e-mail funciona melhor.",
+      "hours": "Isso com os dois trabalhando das 9:00 às 18:00.",
+      "you": "Você"
+    },
+    "click-for-24": "Clique no relógio para o formato de 24 horas.",
+    "click-for-12": "Clique no relógio para o formato de 12 horas.",
+    "news": {
+      "two-pieces": "Duas peças encontradas! A terceira está comigo, e troco por três objetos de 16 bits. Eles estão escondidos no fundo desta página.",
+      "all-found": "Você encontrou tudo! Como prometido, aqui está a peça 3: B3",
+      "found-mug": "Caneca de café encontrada! {left, plural, one {Falta #} other {Faltam #}}.",
+      "found-disk": "Disquete encontrado! {left, plural, one {Falta #} other {Faltam #}}.",
+      "found-cartridge": "Cartucho encontrado! {left, plural, one {Falta #} other {Faltam #}}."
+    },
+    "other-questions": "Outras perguntas",
+    "show-standard": "Mostrar a versão padrão",
+    "show-custom": "Mostrar a feita para mim",
+    "change-answer": "Mudar minha resposta",
+    "see-how": {
+      "open": "Ver como",
+      "back": "Voltar",
+      "title": "O que sei sobre a sua visita, e como descobri:",
+      "zone": {
+        "label": "Fuso horário",
+        "how": "Lido da configuração de fuso do seu navegador."
+      },
+      "country": {
+        "label": "País",
+        "unknown": "Desconhecido",
+        "how": "Estimado a partir da sua conexão por quem hospeda o site. Uma VPN pode mudar isso."
+      },
+      "source": {
+        "label": "Veio de",
+        "direct": "Um link direto",
+        "how": "Lido do link que você seguiu, ou do site que trouxe você aqui."
+      },
+      "visits": {
+        "label": "Visitas",
+        "how": "Contadas com uma pequena anotação salva neste navegador."
+      },
+      "told": {
+        "label": "Você me contou",
+        "nothing": "Nada ainda",
+        "how": "Sua própria resposta e as perguntas que você abriu, salvas neste navegador."
+      },
+      "hunt": {
+        "label": "Plum Hunt",
+        "progress": "{pieces} de 3 peças",
+        "how": "Seu progresso no jogo, salvo neste navegador."
+      }
+    }
+  },
+  "hunt": {
+    "status": "Plum Hunt: {count} de 3 peças {pieces}",
+    "next": {
+      "terminal": "A peça 1 está trancada em um destes arquivos. Comece com ls.",
+      "console": "A peça 2 está no console do seu navegador. Aperte F12, ou ⌥⌘J no Chrome em um Mac.",
+      "questions": "A peça 2 precisa de três respostas. Responda com: answer [texto]",
+      "relics": "A peça 3 está com a Cria, que quer três objetos de 16 bits de volta.",
+      "look-around": "Eles acabaram de aparecer no fundo desta página. Feche o terminal e procure.",
+      "done": "A ameixa está inteira de novo: #CE8BB3. Digite theme para ligar ou desligar a versão ameixa."
+    },
+    "files": {
+      "readme": "Um código de cor ameixa quebrou em três peças. A primeira está trancada em gem.lock.",
+      "lock": "Trancado. Use: unlock [senha]. A senha está em um arquivo que prefere não ser visto.",
+      "secret": "Embaralhado de propósito: {scrambled}"
+    },
+    "no-file": "cat: {name}: arquivo não encontrado",
+    "rot13-empty": "rot13 precisa de um texto",
+    "already-open": "Já está aberto.",
+    "wrong-password": "Senha errada. Digite hint para uma dica.",
+    "found-first": "Destrancado! Peça 1 de 3: {piece}",
+    "found-second": "Certo! Peça 2 de 3: {piece}",
+    "correct": "Certo!",
+    "wrong": "Ainda não. {hint}",
+    "question": "Pergunta {number} de {total}: {question}",
+    "no-question": "Não há pergunta agora. Digite /plum no terminal do site para ver o próximo passo.",
+    "hint-files": "Alguns arquivos começam com ponto, e o ls sozinho não mostra. Tente ls -a e depois rot13 no que encontrar.",
+    "theme": "Tema trocado. Digite theme de novo para voltar.",
+    "console-intro": "Plum Hunt, peça 2 de 3. Responda com answer(\"sua resposta\"), ou digite hint() para uma dica.",
+    "questions": {
+      "0": {
+        "ask": "O que typeof null retorna?",
+        "hint": "É um erro famoso que o JavaScript mantém desde a primeira versão."
+      },
+      "1": {
+        "ask": "O que [1, 2, 3].at(-1) retorna?",
+        "hint": "Posições negativas contam a partir do fim."
+      },
+      "2": {
+        "ask": "Verdadeiro ou falso: 0.1 + 0.2 === 0.3",
+        "hint": "Decimais são guardados em binário, então alguns ficam levemente imprecisos."
+      }
+    },
+    "relics": {
+      "mug": "Caneca de café",
+      "disk": "Disquete",
+      "cartridge": "Cartucho de jogo"
+    },
+    "victory": {
+      "title": "Você montou a ameixa de novo!",
+      "body": "Parabéns, e obrigado por jogar. Seu prêmio é uma versão ameixa deste site.",
+      "theme-on": "Deixar o site ameixa",
+      "theme-off": "Voltar ao original",
+      "tell": "Contar para Guilherme",
+      "email-subject": "Montei a ameixa de novo",
+      "close": "Fechar"
+    }
   }
 }

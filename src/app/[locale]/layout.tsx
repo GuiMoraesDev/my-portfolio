@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { Backdrop } from "@/components/atoms/Backdrop";
 import { Footer } from "@/components/organisms/Footer";
 import { Header } from "@/components/organisms/Header";
 import { AppProvider } from "@/provider/AppProvider";
@@ -66,11 +67,15 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       lang={locale}
     >
-      <body className="flex min-h-dvh w-full flex-col overflow-x-hidden bg-bg-canvas font-body text-text-primary">
+      <body className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-bg-canvas font-body text-text-primary">
         <AppProvider>
+          <Backdrop />
           <Header />
 
-          <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 md:px-8">
+          <main
+            id="top"
+            className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 md:px-8"
+          >
             {children}
           </main>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { CriaBalloon } from "./src/components/CriaBalloon";
 import { CriaSprite } from "./src/components/CriaSprite";
@@ -16,6 +16,7 @@ const canGreetRightAway = () => window.innerWidth > 700;
 export const Cria = () => {
   const t = useTranslations("cria");
   const visitor = useVisitor();
+  const criaRef = useRef<HTMLButtonElement>(null);
   const { isTalking, isPeeking, isDancing } = useStore(stageStore);
 
   useEffect(countVisit, []);
@@ -30,14 +31,20 @@ export const Cria = () => {
     else stageStore.set({ isTalking: true });
   };
 
+  const close = () => {
+    hushCria();
+    criaRef.current?.focus();
+  };
+
   return (
     <aside
       aria-label={t("label")}
       className="fixed right-[clamp(12px,2.5vw,32px)] bottom-5 z-10 flex flex-col items-end gap-3"
     >
-      {isOpen && <CriaBalloon visitor={visitor} />}
+      {isOpen && <CriaBalloon visitor={visitor} onClose={close} />}
 
       <button
+        ref={criaRef}
         type="button"
         data-testid="cria"
         data-dancing={isDancing}

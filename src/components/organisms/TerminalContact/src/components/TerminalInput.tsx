@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { twMerge } from "tailwind-merge";
 
 import type { SlashCommand } from "../hooks/useControlCommandLine";
@@ -25,15 +26,27 @@ export const TerminalInput = (props: TerminalInputProps) => {
     onKeyDown,
     onInputChange,
   } = useTerminalInput(props);
+  const listId = useId();
+  const optionId = (index: number) => `${listId}-${index}`;
+  const hasSuggestions = filteredSuggestions.length > 0;
 
   return (
     <>
-      {filteredSuggestions.length > 0 && (
-        <div className="shrink-0 border-t border-border-subtle bg-terminal-surface font-mono">
+      {hasSuggestions && (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label={t("suggestions-label")}
+          className="shrink-0 border-t border-border-subtle bg-terminal-surface font-mono"
+        >
           {filteredSuggestions.map((cmd, i) => (
             <button
               key={cmd.name}
+              id={optionId(i)}
               type="button"
+              role="option"
+              aria-selected={i === suggestionIndex}
+              tabIndex={-1}
               onMouseDown={(e) => {
                 e.preventDefault();
                 onSelectSuggestion(cmd.name);
@@ -58,6 +71,13 @@ export const TerminalInput = (props: TerminalInputProps) => {
           data-testid="terminal-input"
           ref={inputRef}
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={hasSuggestions}
+          aria-controls={hasSuggestions ? listId : undefined}
+          aria-activedescendant={
+            suggestionIndex >= 0 ? optionId(suggestionIndex) : undefined
+          }
           value={input}
           onChange={onInputChange}
           onKeyDown={onKeyDown}

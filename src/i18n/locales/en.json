@@ -133,6 +133,8 @@
     "description": "Interactive terminal to explore my portfolio and get in touch.",
     "input-placeholder": "type a command...",
     "input-label": "Terminal input",
+    "output-label": "Terminal output",
+    "suggestions-label": "Command suggestions",
     "tagline": "Senior Software Engineer · React · Next.js · TypeScript",
     "welcome": "Welcome. Type '/help' for available commands.",
     "commands": {

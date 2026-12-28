@@ -238,6 +238,46 @@ test.describe("Terminal", () => {
   });
 });
 
+test.describe("Terminal accessibility", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("terminal-open-button").click();
+    await expect(page.getByTestId("terminal-input")).toBeFocused();
+  });
+
+  test("completes a command with Tab and lets the keyboard leave", async ({
+    page,
+  }) => {
+    const input = page.getByRole("combobox", { name: t["input-label"] });
+    await input.pressSequentially("/he");
+    await input.press("Tab");
+    await expect(input).toHaveValue("/help");
+    await expect(input).toBeFocused();
+
+    await input.press("Shift+Tab");
+    await expect(input).not.toBeFocused();
+  });
+
+  test("exposes the output and the selected suggestion", async ({ page }) => {
+    const input = page.getByRole("combobox", { name: t["input-label"] });
+    await expect(input).toHaveAttribute("aria-expanded", "false");
+    await input.pressSequentially("/");
+    await input.press("ArrowDown");
+    const selected = page.getByRole("option", { selected: true });
+    await expect(selected).toContainText("/help");
+    await expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      (await selected.getAttribute("id")) ?? "",
+    );
+
+    await input.fill("whoami");
+    await input.press("Enter");
+    await expect(
+      page.getByRole("log", { name: t["output-label"] }),
+    ).toContainText(t.commands.whoami.line1);
+  });
+});
+
 test.describe("Cria", () => {
   test.use({ locale: "en-US", timezoneId: "America/New_York" });
 
@@ -292,6 +332,54 @@ test.describe("Cria", () => {
       "true",
     );
     expect(requests.filter((url) => url.includes("posthog"))).toEqual([]);
+  });
+
+  test("keeps keyboard focus on every step and after closing", async ({
+    page,
+  }) => {
+    const { intents, questions, "see-how": seeHow } = enTranslations.cria;
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+    const choose = async (name: string) => {
+      await balloon.getByRole("button", { name, exact: true }).press("Enter");
+      await expect(balloon).toBeFocused();
+    };
+
+    await choose(seeHow.open);
+    await choose(seeHow.back);
+    await choose(enTranslations.cria.tracking.anonymous);
+    await choose(intents.hiring);
+    await choose(questions.led.label);
+    await choose(enTranslations.cria["other-questions"]);
+    await choose(enTranslations.cria["change-answer"]);
+
+    await balloon
+      .getByRole("button", { name: enTranslations.cria.close })
+      .press("Enter");
+    await expect(balloon).toHaveCount(0);
+    await expect(page.getByTestId("cria")).toBeFocused();
+  });
+
+  test("lets the pointer reach an explanation and Escape close it", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Phones have no hover");
+    await page.goto("/?from=linkedin");
+    await openBalloon(page);
+    await chooseAnonymous(page);
+    const tooltip = page.getByRole("tooltip");
+    const guess = page.getByRole("button", {
+      name: enTranslations.cria.intents.hiring,
+    });
+
+    await guess.hover();
+    await expect(tooltip).toBeVisible();
+    await tooltip.hover();
+    await expect(tooltip).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
   });
 
   test("hides everything custom in the standard version", async ({ page }) => {

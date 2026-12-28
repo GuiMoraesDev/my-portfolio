@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type MouseEvent } from "react";
 
 import { Line, Note, OptionButton, QuietButton } from "./parts";
 
@@ -14,12 +13,8 @@ export const TrackingQuestion = ({ onExplain }: TrackingQuestionProps) => {
   const t = useTranslations("cria.tracking");
   const tSeeHow = useTranslations("cria.see-how");
 
-  const answer =
-    (tracking: TrackingLevel) =>
-    ({ currentTarget }: MouseEvent<HTMLElement>) => {
-      currentTarget.closest<HTMLElement>("[data-balloon]")?.focus();
-      visitorStore.set({ tracking });
-    };
+  const answer = (tracking: TrackingLevel) => () =>
+    visitorStore.set({ tracking });
 
   return (
     <>

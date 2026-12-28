@@ -23,16 +23,19 @@ export type Reason =
   | "format-picked";
 
 const HALF_TOOLTIP_WIDTH = 126;
+const ROOM_BESIDE = 250;
 const ROOM_ABOVE = 90;
 
 type BasedOnProps = ComponentProps<"span"> & {
   reason: Reason;
   isFocusable?: boolean;
+  isBeside?: boolean;
 };
 
 export const BasedOn = ({
   reason,
   isFocusable = true,
+  isBeside = false,
   children,
   ...props
 }: BasedOnProps) => {
@@ -59,6 +62,7 @@ export const BasedOn = ({
           id={tooltipId}
           reason={reason}
           target={target}
+          isBeside={isBeside}
           onLeave={hide}
         />
       )}
@@ -84,10 +88,33 @@ type TooltipProps = {
   id: string;
   reason: Reason;
   target: HTMLElement;
+  isBeside: boolean;
   onLeave: () => void;
 };
 
-const Tooltip = ({ id, reason, target, onLeave }: TooltipProps) => {
+type PlaceOptions = { box: DOMRect; isBeside: boolean };
+
+const placeTooltip = ({ box, isBeside }: PlaceOptions) => {
+  if (isBeside && box.left > ROOM_BESIDE) {
+    return {
+      style: { left: box.left, top: box.top + box.height / 2 },
+      className: "-translate-x-full -translate-y-1/2 pr-2",
+    };
+  }
+
+  const left = Math.min(
+    Math.max(box.left + box.width / 2, HALF_TOOLTIP_WIDTH),
+    window.innerWidth - HALF_TOOLTIP_WIDTH,
+  );
+  return box.top < ROOM_ABOVE
+    ? { style: { left, top: box.bottom }, className: "-translate-x-1/2 pt-2" }
+    : {
+        style: { left, top: box.top },
+        className: "-translate-x-1/2 -translate-y-full pb-2",
+      };
+};
+
+const Tooltip = ({ id, reason, target, isBeside, onLeave }: TooltipProps) => {
   const t = useTranslations("visitor");
   const [box, setBox] = useState(() => target.getBoundingClientRect());
 
@@ -98,28 +125,27 @@ const Tooltip = ({ id, reason, target, onLeave }: TooltipProps) => {
       if (isVisible) setBox(next);
       else onLeave();
     };
+    const dismiss = ({ key }: KeyboardEvent) => key === "Escape" && onLeave();
     window.addEventListener("scroll", follow, { passive: true, capture: true });
-    return () =>
+    window.addEventListener("keydown", dismiss);
+    return () => {
       window.removeEventListener("scroll", follow, { capture: true });
+      window.removeEventListener("keydown", dismiss);
+    };
   }, [target, onLeave]);
 
-  const isBelow = box.top < ROOM_ABOVE;
-  const center = Math.min(
-    Math.max(box.left + box.width / 2, HALF_TOOLTIP_WIDTH),
-    window.innerWidth - HALF_TOOLTIP_WIDTH,
-  );
+  const { style, className } = placeTooltip({ box, isBeside });
 
   return createPortal(
     <span
       id={id}
       role="tooltip"
-      style={{ left: center, top: isBelow ? box.bottom + 8 : box.top - 8 }}
-      className={twMerge(
-        "pointer-events-none fixed z-50 w-max max-w-58 -translate-x-1/2 rounded-lg border border-visit-edge bg-visit-deep px-3 py-2 text-[13px] leading-snug text-visit-pale shadow-xl",
-        !isBelow && "-translate-y-full",
-      )}
+      style={style}
+      className={twMerge("fixed z-50 w-max max-w-58", className)}
     >
-      {t(`because.${reason}`)}
+      <span className="block rounded-lg border border-visit-edge bg-visit-deep px-3 py-2 text-[13px] leading-snug text-visit-pale shadow-xl">
+        {t(`because.${reason}`)}
+      </span>
     </span>,
     document.body,
   );

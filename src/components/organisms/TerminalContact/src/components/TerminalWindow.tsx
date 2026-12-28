@@ -83,51 +83,58 @@ export const TerminalWindow = ({
         {t("description")}
       </DialogDescription>
 
-      <ul className="flex flex-1 flex-col gap-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed">
-        {lines.map((line, index) => (
-          <li key={index} className="flex flex-col">
-            {line.type === "input" && (
-              <div
-                data-testid="terminal-line-input"
-                className="ph-no-capture flex gap-2"
-              >
-                <span className="text-plum-300 select-none">$</span>
-                <span className="text-text-primary">{line.text}</span>
-              </div>
-            )}
-            {line.type === "link" && (
-              <div className="pl-4">
-                <a
-                  data-testid="terminal-line-link"
-                  href={line.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-plum-300 underline hover:opacity-80"
+      <div
+        role="log"
+        aria-label={t("output-label")}
+        tabIndex={0}
+        className="flex-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed wrap-anywhere focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500"
+      >
+        <ul className="flex flex-col gap-1">
+          {lines.map((line, index) => (
+            <li key={index} className="flex flex-col">
+              {line.type === "input" && (
+                <div
+                  data-testid="terminal-line-input"
+                  className="ph-no-capture flex gap-2"
+                >
+                  <span className="text-plum-300 select-none">$</span>
+                  <span className="text-text-primary">{line.text}</span>
+                </div>
+              )}
+              {line.type === "link" && (
+                <div className="pl-4">
+                  <a
+                    data-testid="terminal-line-link"
+                    href={line.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-plum-300 underline hover:opacity-80"
+                  >
+                    {line.text}
+                  </a>
+                </div>
+              )}
+              {line.type === "error" && (
+                <div
+                  data-testid="terminal-line-error"
+                  className="ph-no-capture pl-4 text-red-400"
                 >
                   {line.text}
-                </a>
-              </div>
-            )}
-            {line.type === "error" && (
-              <div
-                data-testid="terminal-line-error"
-                className="ph-no-capture pl-4 text-red-400"
-              >
-                {line.text}
-              </div>
-            )}
-            {line.type === "output" && (
-              <div
-                data-testid="terminal-line-output"
-                className="ph-no-capture pl-4 wrap-anywhere whitespace-pre-wrap text-text-secondary"
-              >
-                {line.text}
-              </div>
-            )}
-          </li>
-        ))}
+                </div>
+              )}
+              {line.type === "output" && (
+                <div
+                  data-testid="terminal-line-output"
+                  className="ph-no-capture pl-4 whitespace-pre-wrap text-text-secondary"
+                >
+                  {line.text}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
         <div ref={bottomRef} />
-      </ul>
+      </div>
 
       <div className="flex shrink-0 flex-wrap gap-2 px-4 pb-3">
         {chips.map((chip) => (

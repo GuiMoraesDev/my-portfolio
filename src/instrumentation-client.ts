@@ -7,10 +7,22 @@ import * as Sentry from "@sentry/nextjs";
 
 import { isTrackingEnabled } from "@/utils/tracking";
 
+const NETWORK_IDENTIFIERS = {
+  deny: ["forwarded", "-ip", "remote-", "via", "-user"],
+};
+
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   enabled: isTrackingEnabled(),
+
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: NETWORK_IDENTIFIERS,
+    httpBodies: [],
+    urlQueryParams: NETWORK_IDENTIFIERS,
+  },
 
   // Add optional integrations for additional features
   integrations: [replayIntegration()],

@@ -32,7 +32,7 @@ describe("useTerminalInput", () => {
       const { result } = renderWithCommandLine();
       expect(
         result.current.lines.some((l) =>
-          l.text.includes("Welcome. Type '/help' for available commands."),
+          l.text.includes("Welcome. Pick a command below, or type one:"),
         ),
       ).toBe(true);
     });

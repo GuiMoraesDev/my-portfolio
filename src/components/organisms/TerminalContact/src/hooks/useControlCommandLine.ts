@@ -29,6 +29,13 @@ export type SlashCommand = {
 
 const PLAIN_COMMAND_NAMES = ["whoami", "echo", "clear", ...HUNT_COMMANDS];
 
+const STARTERS = [
+  { id: "whoami", command: "whoami" },
+  { id: "contact", command: "/contact" },
+  { id: "games", command: "/games" },
+  { id: "plum", command: "/plum" },
+] as const;
+
 type RunCommandResult = { lines: TerminalLine[]; clear?: boolean };
 
 export const useControlCommandLine = () => {
@@ -57,7 +64,13 @@ export const useControlCommandLine = () => {
     ...new Set(slashCommands.map((c) => c.name.slice(1).split(" ")[0])),
   ];
 
-  const initialLines: TerminalLine[] = [{ type: "output", text: t("welcome") }];
+  const initialLines: TerminalLine[] = [
+    { type: "output", text: t("welcome") },
+    ...STARTERS.map(({ id, command }) => ({
+      type: "output" as const,
+      text: `${command.padEnd(10)}${t(`commands.${id}.description`)}`,
+    })),
+  ];
 
   const [lines, setLines] = useState<TerminalLine[]>(initialLines);
   const [history, setHistory] = useState<string[]>([]);

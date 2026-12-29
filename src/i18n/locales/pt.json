@@ -139,7 +139,7 @@
     "output-label": "Saída do terminal",
     "suggestions-label": "Sugestões de comandos",
     "tagline": "Engenheiro de Software Sênior · React · Next.js · TypeScript",
-    "welcome": "Boas-vindas. Digite '/help' para ver os comandos.",
+    "welcome": "Boas-vindas. Escolha um comando abaixo ou digite:",
     "commands": {
       "help": {
         "description": "mostrar comandos disponíveis",
@@ -172,6 +172,7 @@
         "opening-linkedin": "Abrindo LinkedIn..."
       },
       "whoami": {
+        "description": "quem é essa pessoa",
         "line1": "Guilherme Moraes, Engenheiro de Software Sênior",
         "line2": "{years} anos em arquitetura de frontend, qualidade e desenvolvimento com IA."
       },

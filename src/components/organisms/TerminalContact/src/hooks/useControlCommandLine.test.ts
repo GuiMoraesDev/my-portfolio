@@ -13,11 +13,16 @@ describe("useControlCommandLine", () => {
     });
   });
 
-  it("initializes with the welcome message and empty history", () => {
+  it("initializes with the welcome, what to try and empty history", () => {
     const { result } = renderHook(() => useControlCommandLine());
 
-    expect(result.current.lines).toEqual([
-      { type: "output", text: "Welcome. Type '/help' for available commands." },
+    const [welcome, ...starters] = result.current.lines;
+    expect(welcome.text).toBe("Welcome. Pick a command below, or type one:");
+    expect(starters.map(({ text }) => text.split(" ")[0])).toEqual([
+      "whoami",
+      "/contact",
+      "/games",
+      "/plum",
     ]);
     expect(result.current.history).toEqual([]);
     expect(result.current.currentHistoryIndex).toBe(-1);
@@ -143,7 +148,7 @@ describe("useControlCommandLine", () => {
         result.current.onSubmitCommand("clear");
       });
 
-      expect(result.current.lines).toHaveLength(1);
+      expect(result.current.lines).toHaveLength(5);
       expect(result.current.lines[0].text).toContain("Welcome");
     });
 

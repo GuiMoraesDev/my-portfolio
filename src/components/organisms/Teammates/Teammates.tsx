@@ -14,9 +14,7 @@ export const Teammates = async () => {
 
   return (
     <section id="teammates" className="flex flex-col gap-7">
-      <h2 className="text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
-        {t("title")}
-      </h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{t("title")}</h2>
       <ul className="grid gap-4 md:grid-cols-3">
         {TEAMMATES.map(({ id, name }) => (
           <li
@@ -34,7 +32,7 @@ export const Teammates = async () => {
                 />
                 <span className="flex flex-col">
                   <span className="font-medium">{name}</span>
-                  <span className="text-[13px] text-plum-200">
+                  <span className="text-sm text-plum-200">
                     {t(`${id}.role`)}
                   </span>
                 </span>

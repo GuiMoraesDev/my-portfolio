@@ -41,7 +41,7 @@ export const Experience = async () => {
           id={id}
           className="motion-rise group grid gap-x-8 gap-y-2 border-t border-border-subtle py-7 sm:grid-cols-[8.125rem_1fr]"
         >
-          <p className="pt-0.75 font-mono text-[13px] text-text-muted transition group-hover:text-accent-500">
+          <p className="pt-0.75 font-mono text-sm text-text-muted transition group-hover:text-accent-500">
             {t(`${id}.period`)}
           </p>
           <div className="flex min-w-0 flex-col gap-3">
@@ -52,7 +52,7 @@ export const Experience = async () => {
                 <NearbyPill country={country} />
               </p>
             </div>
-            <p className="max-w-[62ch] text-[15px] leading-relaxed text-text-secondary">
+            <p className="max-w-[62ch] leading-relaxed text-text-secondary">
               {t(`${id}.body`)}
             </p>
             {id === "resquared" && <Achievements />}
@@ -73,15 +73,13 @@ const Achievements = async () => {
 
   return (
     <>
-      <h4 className="mt-3 text-[15px] font-medium text-accent-500">
-        {t("title")}
-      </h4>
+      <h4 className="mt-3 font-medium text-accent-500">{t("title")}</h4>
       <ul className="mt-1 mb-2 flex flex-col gap-4.5">
         {ACHIEVEMENTS.map(({ id, remaining }) => (
           <li key={id} className="flex flex-col gap-2">
             <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 text-sm">
               <span className="text-text-secondary">{t(`${id}.label`)}</span>
-              <span className="font-mono text-[13px] text-text-muted">
+              <span className="font-mono text-text-muted">
                 {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
                 <span className="font-medium text-accent-500">
                   {t(`${id}.after`)}

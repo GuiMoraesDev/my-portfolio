@@ -52,7 +52,7 @@ export default async function Home() {
             {t("presentation.title")}
           </p>
 
-          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
+          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl">
             {t("presentation.headline")}
           </h1>
 
@@ -60,7 +60,7 @@ export default async function Home() {
             {t("presentation.subtitle", { years: getYearsOfExperience() })}
           </p>
 
-          <p className="motion-enter motion-enter-delay-3 text-[15px] text-text-secondary">
+          <p className="motion-enter motion-enter-delay-3 text-text-secondary">
             {t("presentation.based-in")} <HomeTime /> ·{" "}
             {t("presentation.availability")}
           </p>
@@ -87,8 +87,10 @@ export default async function Home() {
                 key={area}
                 className="flex flex-col gap-2 bg-bg-canvas p-6 transition hover:bg-bg-elevated"
               >
-                <h3 className="font-medium">{t(`home.focus.${area}.title`)}</h3>
-                <p className="text-sm leading-relaxed text-text-secondary">
+                <h3 className="text-lg font-medium">
+                  {t(`home.focus.${area}.title`)}
+                </h3>
+                <p className="leading-relaxed text-text-secondary">
                   {t(`home.focus.${area}.body`)}
                 </p>
               </li>
@@ -117,15 +119,15 @@ export default async function Home() {
                 rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-6 py-5 focus-ring"
               >
-                <span className="flex flex-col gap-1">
-                  <span className="font-medium">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg font-medium">
                     {t(`home.writing.${id}.title`)}
                     <NewPostPill publishedAt={publishedAt} />
-                  </span>
-                  <span className="text-sm leading-relaxed text-text-secondary">
+                  </h3>
+                  <p className="leading-relaxed text-text-secondary">
                     {t(`home.writing.${id}.body`)}
-                  </span>
-                </span>
+                  </p>
+                </div>
                 <CallToAction>{t("home.writing.cta")}</CallToAction>
               </a>
             </li>
@@ -205,11 +207,11 @@ const ProjectCard = ({
       className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 focus-ring hover:border-border-strong has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
     >
       <div className="flex flex-col gap-2">
-        <h3 className="font-medium">
+        <h3 className="text-lg font-medium">
           {title}
           {pill}
         </h3>
-        <p className="max-w-[60ch] text-sm leading-relaxed text-text-secondary">
+        <p className="max-w-[60ch] leading-relaxed text-text-secondary">
           {description}
         </p>
       </div>

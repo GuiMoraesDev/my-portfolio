@@ -92,7 +92,7 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
       data-testid="language-switcher"
       onClick={handleLanguageChange}
       className={twMerge(
-        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-[11px] tracking-wide uppercase focus-ring transition disabled:cursor-wait disabled:opacity-60",
+        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-xs uppercase focus-ring transition disabled:cursor-wait disabled:opacity-60",
         className,
       )}
     >

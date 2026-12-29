@@ -611,6 +611,24 @@ test.describe("Plum Hunt", () => {
   });
 });
 
+test("Nothing but Cria floats over the text on narrow screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByTestId("cria")).toHaveText(
+    new RegExp(enTranslations.cria.tease),
+  );
+
+  await page.locator("#experience").scrollIntoViewIfNeeded();
+  await page.locator("#teammates").scrollIntoViewIfNeeded();
+
+  await expect(page.getByTestId("terminal-open-button")).not.toBeInViewport();
+  await expect(page.getByTestId("cria")).not.toHaveText(
+    new RegExp(enTranslations.cria.tease),
+  );
+});
+
 test.describe("Motion", () => {
   const countEndless = (page: Page) =>
     page.evaluate(

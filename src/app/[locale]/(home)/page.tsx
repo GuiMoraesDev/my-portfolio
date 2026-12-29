@@ -79,29 +79,31 @@ export default async function Home() {
 
       <Teammates />
 
-      <Section id="what-i-do" label={t("home.focus.label")}>
-        <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
-          {FOCUS_AREAS.map((area) => (
-            <li
-              key={area}
-              className="flex flex-col gap-2 bg-bg-canvas p-6 transition hover:bg-bg-elevated"
-            >
-              <h3 className="font-medium">{t(`home.focus.${area}.title`)}</h3>
-              <p className="text-sm leading-relaxed text-text-secondary">
-                {t(`home.focus.${area}.body`)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <SectionPair>
+        <Section id="what-i-do" label={t("home.focus.label")}>
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
+            {FOCUS_AREAS.map((area) => (
+              <li
+                key={area}
+                className="flex flex-col gap-2 bg-bg-canvas p-6 transition hover:bg-bg-elevated"
+              >
+                <h3 className="font-medium">{t(`home.focus.${area}.title`)}</h3>
+                <p className="text-sm leading-relaxed text-text-secondary">
+                  {t(`home.focus.${area}.body`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section id="tools" label={t("home.stack.label")}>
-        <ul className="flex flex-wrap gap-2">
-          {TOOLS.map((tool) => (
-            <Tag key={tool}>{tool}</Tag>
-          ))}
-        </ul>
-      </Section>
+        <Section id="tools" label={t("home.stack.label")}>
+          <ul className="flex flex-wrap gap-2">
+            {TOOLS.map((tool) => (
+              <Tag key={tool}>{tool}</Tag>
+            ))}
+          </ul>
+        </Section>
+      </SectionPair>
 
       <Relic name="disk" className="left-[38%]" />
 
@@ -163,6 +165,10 @@ export default async function Home() {
     </div>
   );
 }
+
+const SectionPair = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex flex-col gap-14">{children}</div>
+);
 
 const CallToAction = ({ children }: { children: React.ReactNode }) => (
   <span className="font-mono text-sm whitespace-nowrap text-accent-500">

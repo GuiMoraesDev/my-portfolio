@@ -3,7 +3,12 @@ import { type ComponentProps } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Icon } from "@/components/atoms/Icon";
-import { GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/constants/socialMedia";
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  RESUME_PATH,
+} from "@/constants/socialMedia";
 
 const PROFILES = [
   { id: "github", href: GITHUB_URL },
@@ -41,20 +46,32 @@ export const SocialMedia = async ({
         {t("my-resume")}
       </a>
 
-      {PROFILES.map(({ id, href }) => (
-        <a
-          key={id}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={twMerge(
-            baseLink,
-            "px-2.5 text-text-secondary hover:text-text-primary",
-          )}
-        >
-          {t(`my-${id}`)}
-        </a>
-      ))}
+      <a
+        href={`mailto:${EMAIL}`}
+        className={twMerge(
+          baseLink,
+          "border border-border-strong px-4 hover:bg-bg-elevated",
+        )}
+      >
+        {t("email-me")}
+      </a>
+
+      <div className="flex gap-3 max-sm:-ml-2.5">
+        {PROFILES.map(({ id, href }) => (
+          <a
+            key={id}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={twMerge(
+              baseLink,
+              "px-2.5 text-text-secondary hover:text-text-primary",
+            )}
+          >
+            {t(`my-${id}`)}
+          </a>
+        ))}
+      </div>
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { CriaBalloon } from "./src/components/CriaBalloon";
 import { CriaSprite } from "./src/components/CriaSprite";
 import { useFoldAtFooter } from "./src/hooks/useFoldAtFooter";
 
+import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useVisitor } from "@/provider/src/VisitorProvider";
 import { useStore } from "@/stores/createStore";
 import { hushCria, stageStore } from "@/stores/stage";
@@ -24,6 +25,8 @@ export const Cria = () => {
     criaRef,
   });
 
+  const isScrolled = useScrollCheck(isPageScrolled);
+
   useEffect(countVisit, []);
 
   if (!visitor) return null;
@@ -31,7 +34,7 @@ export const Cria = () => {
   const isGreeting = !isFolded && (isTalking ?? canGreetRightAway());
   const isOpen = isPeeking || !!news || isGreeting;
   const isTeasing =
-    !isOpen && !isFolded && isTalking === null && !visitor.isStandard;
+    !isOpen && !isScrolled && isTalking === null && !visitor.isStandard;
 
   const toggle = () => {
     if (isOpen) return hushCria();

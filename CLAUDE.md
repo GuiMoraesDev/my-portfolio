@@ -45,7 +45,7 @@ Each component folder uses an `index.ts` barrel re-export and keeps the implemen
 
 - `views/TerminalContact.tsx` — the trigger, plus the dialog loaded client-only on first open
 - `views/TerminalDialog.tsx` — owns the Radix dialog and the command line state
-- `components/TerminalTrigger.tsx` — the tilted preview in the hero that docks to the left on scroll
+- `components/TerminalTrigger.tsx` — the tilted preview in the hero that docks to the left on scroll from 1200 px up
 - `components/TerminalWindow.tsx` — renders terminal lines, command chips and the `motion` drag wrapper
 - `components/TerminalInput.tsx` — input field and autocomplete suggestions
 - `hooks/useControlCommandLine.ts` — all command dispatch logic (slash commands + plain commands, history)

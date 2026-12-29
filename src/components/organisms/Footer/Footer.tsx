@@ -15,7 +15,7 @@ export const Footer = async () => {
       data-testid="footer"
       className="relative mt-24 border-t border-border-subtle"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 pt-16 pb-24 md:px-8 xl:pb-16">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 py-16 md:px-8">
         <div className="flex flex-col gap-4">
           <h2 className="motion-flow max-w-[20ch] pb-1 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
             {t("footer.title")}

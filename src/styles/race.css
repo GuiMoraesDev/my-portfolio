@@ -1,0 +1,33 @@
+.race-lane {
+  height: 6px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+
+.race[data-lap] .race-lane {
+  animation: race-run calc(var(--share) * 5s) linear backwards;
+}
+
+.race[data-lap="0"] .race-lane {
+  animation-play-state: paused;
+}
+
+:root:has([data-paused="true"]) .race-lane {
+  animation: none;
+}
+
+:root:has([data-paused="true"]) .race-note {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .race-note {
+    display: none;
+  }
+}
+
+@keyframes race-run {
+  from {
+    transform: scaleX(0);
+  }
+}

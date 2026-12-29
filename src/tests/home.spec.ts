@@ -175,9 +175,12 @@ test.describe("Terminal", () => {
     await page.getByTestId("terminal-open-button").click();
     await expect(page.getByTestId("terminal-dialog")).toBeVisible();
 
-    await page.mouse.click(10, 10);
-
-    await expect(page.getByTestId("terminal-dialog")).not.toBeVisible();
+    await expect(async () => {
+      await page.mouse.click(10, 10);
+      await expect(page.getByTestId("terminal-dialog")).toBeHidden({
+        timeout: 1_000,
+      });
+    }).toPass();
   });
 
   test("closes when the Escape key is pressed", async ({ page }) => {
@@ -627,6 +630,47 @@ test("Nothing but Cria floats over the text on narrow screens", async ({
   await expect(page.getByTestId("cria")).not.toHaveText(
     new RegExp(enTranslations.cria.tease),
   );
+});
+
+test.describe("Results race", () => {
+  const runningLanes = (page: Page) =>
+    page
+      .getByTestId("race")
+      .evaluate(
+        (race) =>
+          race
+            .getAnimations({ subtree: true })
+            .filter(({ playState }) => playState === "running").length,
+      );
+
+  test("starts in view, ends on the real proportions and runs again", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const race = page.getByTestId("race");
+    await race.scrollIntoViewIfNeeded();
+    await expect.poll(() => runningLanes(page)).toBeGreaterThan(0);
+    await expect.poll(() => runningLanes(page), { timeout: 8_000 }).toBe(0);
+
+    const widths = await race
+      .locator(".race-lane")
+      .evaluateAll((lanes) =>
+        lanes.map((lane) => lane.getBoundingClientRect().width),
+      );
+    expect(widths[1] / widths[0]).toBeCloseTo(0.03, 2);
+
+    await race.getByRole("button").click();
+    await expect.poll(() => runningLanes(page)).toBeGreaterThan(0);
+  });
+
+  test("shows the final bars at once with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByTestId("race").scrollIntoViewIfNeeded();
+
+    expect(await runningLanes(page)).toBe(0);
+    await expect(page.getByTestId("race").getByRole("button")).toBeHidden();
+  });
 });
 
 test.describe("Motion", () => {

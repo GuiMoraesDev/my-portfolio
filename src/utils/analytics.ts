@@ -11,6 +11,7 @@ export const TRACKING_LEVELS = ["all", "anonymous", "off"] as const;
 export type TrackingLevel = (typeof TRACKING_LEVELS)[number];
 
 let level: TrackingLevel = "off";
+let visitorProperties: TrackingOptions["visitor"] = {};
 let client: Promise<PostHog | null> | null = null;
 
 const load = async (projectKey: string) => {
@@ -20,7 +21,13 @@ const load = async (projectKey: string) => {
     defaults: "2026-08-30",
     persistence: "localStorage",
     cookieless_mode: "on_reject",
-    before_send: (event) => (level === "off" ? null : event),
+    before_send: (event) =>
+      event && level !== "off"
+        ? {
+            ...event,
+            properties: { ...event.properties, ...visitorProperties },
+          }
+        : null,
     disable_surveys: true,
   });
   return posthog;
@@ -37,12 +44,12 @@ export const applyTracking = ({
 }: TrackingOptions) => {
   if (!PROJECT_KEY || !isTrackingEnabled()) return;
   level = nextLevel;
+  visitorProperties = visitor;
   if (level !== "off") client ??= load(PROJECT_KEY).catch(() => null);
   client?.then((posthog) => {
     if (nextLevel === "all") {
       posthog?.opt_in_capturing({ captureEventName: false });
     } else posthog?.opt_out_capturing();
-    posthog?.register(visitor);
   });
 };
 

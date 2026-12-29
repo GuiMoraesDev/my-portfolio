@@ -47,7 +47,7 @@ export default async function Home() {
         <div className="flex flex-col gap-5">
           <p
             data-testid="my-title"
-            className="motion-enter font-mono text-sm text-accent-500"
+            className="motion-enter font-mono text-sm text-plum-200"
           >
             {t("presentation.title")}
           </p>
@@ -83,10 +83,7 @@ export default async function Home() {
         <Section id="what-i-do" label={t("home.focus.label")}>
           <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
             {FOCUS_AREAS.map((area) => (
-              <li
-                key={area}
-                className="flex flex-col gap-2 bg-bg-canvas p-6 transition hover:bg-bg-elevated"
-              >
+              <li key={area} className="flex flex-col gap-2 bg-bg-canvas p-6">
                 <h3 className="text-lg font-medium">
                   {t(`home.focus.${area}.title`)}
                 </h3>

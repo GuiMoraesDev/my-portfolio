@@ -39,9 +39,9 @@ export const Experience = async () => {
         <li
           key={id}
           id={id}
-          className="motion-rise group grid gap-x-8 gap-y-2 border-t border-border-subtle py-7 sm:grid-cols-[8.125rem_1fr]"
+          className="motion-rise grid gap-x-8 gap-y-2 border-t border-border-subtle py-7 sm:grid-cols-[8.125rem_1fr]"
         >
-          <p className="pt-0.75 font-mono text-sm text-text-muted transition group-hover:text-accent-500">
+          <p className="pt-0.75 font-mono text-sm text-text-muted">
             {t(`${id}.period`)}
           </p>
           <div className="flex min-w-0 flex-col gap-3">
@@ -73,7 +73,7 @@ const Achievements = async () => {
 
   return (
     <>
-      <h4 className="mt-3 font-medium text-accent-500">{t("title")}</h4>
+      <h4 className="mt-3 font-medium">{t("title")}</h4>
       <ul className="mt-1 mb-2 flex flex-col gap-4.5">
         {ACHIEVEMENTS.map(({ id, remaining }) => (
           <li key={id} className="flex flex-col gap-2">
@@ -92,7 +92,7 @@ const Achievements = async () => {
             >
               <div
                 style={{ width: remaining }}
-                className="motion-shrink h-full rounded-xs bg-linear-to-r from-plum-300 to-accent-500"
+                className="motion-shrink h-full rounded-xs bg-accent-500"
               />
             </div>
           </li>

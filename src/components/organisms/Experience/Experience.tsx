@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 
-import { Tag } from "@/components/atoms/Tag";
 import { NearbyPill } from "@/components/molecules/VisitorPill";
 
 type Job = { id: string; country: "US" | "CH"; tools: string[] };
@@ -30,6 +29,9 @@ const ACHIEVEMENTS = [
   { id: "cpu", remaining: "5.5%" },
 ];
 
+const latestIn = (country: Job["country"]) =>
+  JOBS.find((job) => job.country === country)?.id;
+
 export const Experience = async () => {
   const t = await getTranslations("home.experience");
 
@@ -49,18 +51,16 @@ export const Experience = async () => {
               <h3 className="text-lg font-medium">{t(`${id}.title`)}</h3>
               <p className="mt-0.5 text-sm text-text-muted">
                 {t(`places.${country}`)}
-                <NearbyPill country={country} />
+                {id === latestIn(country) && <NearbyPill country={country} />}
               </p>
             </div>
             <p className="max-w-[62ch] leading-relaxed text-text-secondary">
               {t(`${id}.body`)}
             </p>
             {id === "resquared" && <Achievements />}
-            <ul className="flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <Tag key={tool}>{tool}</Tag>
-              ))}
-            </ul>
+            <p className="font-mono text-sm text-text-muted">
+              {tools.join(" · ")}
+            </p>
           </div>
         </li>
       ))}

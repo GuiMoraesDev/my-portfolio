@@ -26,9 +26,6 @@
   --color-plum-300: #ce8bb3;
   --color-plum-350: #6e1858;
   --color-plum-400: #57123f;
-  --color-plum-500: #49213b;
-  --color-plum-600: #421138;
-  --color-plum-700: #351726;
   --color-plum-900: #0d020d;
   --color-cyan-400: #1ff1da;
   --color-rose-400: #a47972;
@@ -74,29 +71,14 @@
   --color-border-strong: #7a4568;
   --color-border-card: #5c2c4b;
 
-  --breakpoint-ultra: 2000px;
-
   --animate-tail: tail 1s forwards;
   --animate-fill-dash: dash 1s linear forwards, fill 0.4s 0.6s linear forwards;
   --animate-download: download 650ms linear infinite;
-  --animate-gradient-x: gradient-x 3s ease infinite;
   --animate-terminal-caret: caret 1s steps(1) infinite;
 
   @keyframes caret {
     50% {
       opacity: 0;
-    }
-  }
-
-  @keyframes gradient-x {
-    0%,
-    100% {
-      background-size: 200% 200%;
-      background-position: left center;
-    }
-    50% {
-      background-size: 200% 200%;
-      background-position: right center;
     }
   }
 

@@ -48,7 +48,7 @@ export const Teammates = async () => {
         href={`${LINKEDIN_URL}/details/recommendations/`}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-fit text-sm text-accent-500 underline-offset-4 focus-ring hover:underline"
+        className="w-fit py-0.5 text-sm text-accent-500 underline-offset-4 focus-ring hover:underline"
       >
         {t("read-more")}
       </a>

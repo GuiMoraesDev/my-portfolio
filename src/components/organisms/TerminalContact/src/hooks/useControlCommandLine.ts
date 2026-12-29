@@ -219,7 +219,7 @@ export const useControlCommandLine = () => {
           lines: [
             { type: "output", text: t("commands.whoami.line1") },
             { type: "output", text: t("commands.whoami.line2", { years }) },
-            { type: "link", text: "Github", href: GITHUB_URL },
+            { type: "link", text: "GitHub", href: GITHUB_URL },
             { type: "link", text: "LinkedIn", href: LINKEDIN_URL },
           ],
         };

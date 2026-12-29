@@ -139,7 +139,7 @@
     "output-label": "Terminal output",
     "suggestions-label": "Command suggestions",
     "tagline": "Senior Software Engineer · React · Next.js · TypeScript",
-    "welcome": "Welcome. Type '/help' for available commands.",
+    "welcome": "Welcome. Pick a command below, or type one:",
     "commands": {
       "help": {
         "description": "show available commands",
@@ -172,6 +172,7 @@
         "opening-linkedin": "Opening LinkedIn..."
       },
       "whoami": {
+        "description": "who is this person",
         "line1": "Guilherme Moraes, Senior Software Engineer",
         "line2": "{years} years in frontend architecture, quality and AI-assisted development."
       },

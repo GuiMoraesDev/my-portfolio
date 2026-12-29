@@ -42,7 +42,7 @@ describe("TerminalDialog", () => {
       expect(
         outputLines.some((el) =>
           el.textContent?.includes(
-            "Welcome. Type '/help' for available commands.",
+            "Welcome. Pick a command below, or type one:",
           ),
         ),
       ).toBe(true);

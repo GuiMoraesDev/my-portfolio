@@ -38,7 +38,7 @@ export const Race = ({ title, again, children }: RaceProps) => {
           {again}
         </button>
       </div>
-      <ul key={lap} className="flex flex-col gap-7">
+      <ul key={lap} className="flex flex-col gap-6">
         {children}
       </ul>
     </div>

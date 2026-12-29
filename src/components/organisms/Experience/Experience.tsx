@@ -74,21 +74,21 @@ const Achievements = async () => {
   return (
     <>
       <h4 className="mt-3 font-medium">{t("title")}</h4>
-      <ul className="mt-1 mb-2 flex flex-col gap-4.5">
+      <ul className="mt-1 mb-4 flex flex-col gap-7">
         {ACHIEVEMENTS.map(({ id, remaining }) => (
-          <li key={id} className="flex flex-col gap-2">
-            <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 text-sm">
+          <li key={id} className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <span className="text-text-secondary">{t(`${id}.label`)}</span>
               <span className="font-mono text-text-muted">
                 {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
-                <span className="font-medium text-accent-500">
+                <span className="font-body text-3xl font-semibold tracking-tight text-accent-500 sm:text-4xl">
                   {t(`${id}.after`)}
                 </span>
               </span>
             </div>
             <div
               aria-hidden
-              className="h-1 overflow-clip rounded-xs bg-border-subtle"
+              className="h-1.5 overflow-clip rounded-xs bg-border-subtle"
             >
               <div
                 style={{ width: remaining }}

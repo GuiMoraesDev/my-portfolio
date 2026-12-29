@@ -6,3 +6,15 @@ export const isTrackingEnabled = ({
 }: { nodeEnv?: string; vercelEnv?: string } = {}) =>
   nodeEnv === "production" &&
   (vercelEnv === undefined || vercelEnv === "production");
+
+const NETWORK_IDENTIFIERS = {
+  deny: ["forwarded", "-ip", "remote-", "via", "-user"],
+};
+
+export const SENTRY_DATA_COLLECTION = {
+  userInfo: false,
+  cookies: false,
+  httpHeaders: NETWORK_IDENTIFIERS,
+  httpBodies: [],
+  urlQueryParams: NETWORK_IDENTIFIERS,
+};

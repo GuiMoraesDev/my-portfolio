@@ -13,11 +13,16 @@ describe("useControlCommandLine", () => {
     });
   });
 
-  it("initializes with the welcome message and empty history", () => {
+  it("initializes with the welcome, what to try and empty history", () => {
     const { result } = renderHook(() => useControlCommandLine());
 
-    expect(result.current.lines).toEqual([
-      { type: "output", text: "Welcome. Type '/help' for available commands." },
+    const [welcome, ...starters] = result.current.lines;
+    expect(welcome.text).toBe("Welcome. Pick a command below, or type one:");
+    expect(starters.map(({ text }) => text.split(" ")[0])).toEqual([
+      "whoami",
+      "/contact",
+      "/games",
+      "/plum",
     ]);
     expect(result.current.history).toEqual([]);
     expect(result.current.currentHistoryIndex).toBe(-1);
@@ -143,8 +148,19 @@ describe("useControlCommandLine", () => {
         result.current.onSubmitCommand("clear");
       });
 
-      expect(result.current.lines).toHaveLength(1);
+      expect(result.current.lines).toHaveLength(5);
       expect(result.current.lines[0].text).toContain("Welcome");
+    });
+
+    it("'sudo' answers with an email link, whatever follows it", () => {
+      const { result } = renderHook(() => useControlCommandLine());
+
+      act(() => {
+        result.current.onSubmitCommand("sudo hire guilherme");
+      });
+
+      const link = result.current.lines.find((l) => l.type === "link");
+      expect(link?.href).toMatch(/^mailto:/);
     });
 
     it("'/open github' calls window.open with the GitHub URL", () => {
@@ -175,7 +191,7 @@ describe("useControlCommandLine", () => {
       );
     });
 
-    it("'/open <unknown>' appends an error line", () => {
+    it("'/open <unknown>' says which targets work", () => {
       const { result } = renderHook(() => useControlCommandLine());
 
       act(() => {
@@ -183,7 +199,9 @@ describe("useControlCommandLine", () => {
       });
 
       const errorLines = result.current.lines.filter((l) => l.type === "error");
-      expect(errorLines.some((l) => l.text.includes("foobar"))).toBe(true);
+      expect(
+        errorLines.some((l) => l.text.includes("github or linkedin")),
+      ).toBe(true);
     });
 
     it("unknown slash command appends a 'command not found' error", () => {

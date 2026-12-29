@@ -1,10 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { twMerge } from "tailwind-merge";
 
 import type { SlashCommand } from "../hooks/useControlCommandLine";
 import { useTerminalInput } from "../hooks/useTerminalInput";
+
+const reveal = (option: HTMLElement | null) =>
+  option?.scrollIntoView({ block: "nearest" });
 
 type TerminalInputProps = {
   slashCommands: SlashCommand[];
@@ -12,7 +16,6 @@ type TerminalInputProps = {
   currentHistoryIndex: number;
   onSubmitCommand: (cmd: string) => void;
   onUpdateCurrentHistoryIndex: (index: number) => void;
-  scrollToBottom: () => void;
 };
 
 export const TerminalInput = (props: TerminalInputProps) => {
@@ -26,15 +29,28 @@ export const TerminalInput = (props: TerminalInputProps) => {
     onKeyDown,
     onInputChange,
   } = useTerminalInput(props);
+  const listId = useId();
+  const optionId = (index: number) => `${listId}-${index}`;
+  const hasSuggestions = filteredSuggestions.length > 0;
 
   return (
     <>
-      {filteredSuggestions.length > 0 && (
-        <div className="shrink-0 border-t border-border-subtle bg-terminal-surface font-mono">
+      {hasSuggestions && (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label={t("suggestions-label")}
+          className="min-h-0 overflow-y-auto border-t border-border-subtle bg-terminal-surface font-mono"
+        >
           {filteredSuggestions.map((cmd, i) => (
             <button
               key={cmd.name}
+              ref={i === suggestionIndex ? reveal : undefined}
+              id={optionId(i)}
               type="button"
+              role="option"
+              aria-selected={i === suggestionIndex}
+              tabIndex={-1}
               onMouseDown={(e) => {
                 e.preventDefault();
                 onSelectSuggestion(cmd.name);
@@ -59,14 +75,22 @@ export const TerminalInput = (props: TerminalInputProps) => {
           data-testid="terminal-input"
           ref={inputRef}
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={hasSuggestions}
+          aria-controls={hasSuggestions ? listId : undefined}
+          aria-activedescendant={
+            suggestionIndex >= 0 ? optionId(suggestionIndex) : undefined
+          }
           value={input}
           onChange={onInputChange}
           onKeyDown={onKeyDown}
-          className="flex-1 bg-transparent text-text-primary caret-plum-300 outline-none placeholder:text-text-muted"
+          className="ph-no-capture min-w-0 flex-1 bg-transparent text-base text-text-primary caret-plum-300 outline-none placeholder:text-text-muted"
           placeholder={t("input-placeholder")}
           aria-label={t("input-label")}
           autoComplete="off"
           autoCorrect="off"
+          autoCapitalize="off"
           spellCheck={false}
         />
       </footer>

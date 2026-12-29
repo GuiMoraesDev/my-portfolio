@@ -8,7 +8,6 @@ type UseTerminalInputArgs = {
   currentHistoryIndex: number;
   onSubmitCommand: (cmd: string) => void;
   onUpdateCurrentHistoryIndex: (index: number) => void;
-  scrollToBottom: () => void;
 };
 
 export const useTerminalInput = ({
@@ -17,7 +16,6 @@ export const useTerminalInput = ({
   currentHistoryIndex,
   onSubmitCommand,
   onUpdateCurrentHistoryIndex,
-  scrollToBottom,
 }: UseTerminalInputArgs) => {
   const [input, setInput] = useState("");
   const [suggestionIndex, setSuggestionIndex] = useState(-1);
@@ -42,7 +40,6 @@ export const useTerminalInput = ({
       return;
     }
     onSubmitCommand(input);
-    scrollToBottom();
     setInput("");
     setSuggestionIndex(-1);
   };
@@ -77,11 +74,11 @@ export const useTerminalInput = ({
   };
 
   const handleTab = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (filteredSuggestions.length === 0) return;
+    const target = filteredSuggestions[Math.max(suggestionIndex, 0)];
+    if (e.shiftKey || !target || target.name === input) return;
     e.preventDefault();
-    const target =
-      filteredSuggestions[suggestionIndex >= 0 ? suggestionIndex : 0];
-    if (target) selectSuggestion(target.name);
+    e.stopPropagation();
+    selectSuggestion(target.name);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

@@ -1,76 +1,82 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 
-import { TerminalContact } from "./TerminalContact";
+import { TerminalDialog } from "./TerminalDialog";
+
+import { closeTerminal, openTerminal as launch } from "@/stores/stage";
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = jest.fn<() => void>();
+  closeTerminal();
 });
 
-const openTerminal = () =>
-  fireEvent.click(screen.getByTestId("terminal-open-button"));
+const openTerminal = () => act(() => launch({ from: document.body }));
 
 const getInput = () => screen.getByTestId("terminal-input") as HTMLInputElement;
 
-describe("TerminalContact", () => {
-  describe("trigger button", () => {
-    it("renders the open button", () => {
-      render(<TerminalContact />);
-      expect(screen.getByTestId("terminal-open-button")).not.toBeNull();
-    });
-
-    it("opens the dialog when clicked", () => {
-      render(<TerminalContact />);
-      openTerminal();
-      expect(screen.getByTestId("terminal-dialog")).not.toBeNull();
-    });
-  });
-
+describe("TerminalDialog", () => {
   describe("dialog", () => {
     it("renders the dialog after opening", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       expect(screen.getByTestId("terminal-dialog")).not.toBeNull();
     });
 
     it("closes the dialog when the close button is clicked", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       fireEvent.click(screen.getByTestId("terminal-close-button"));
       expect(screen.queryByTestId("terminal-dialog")).toBeNull();
     });
 
-    it("shows the terminal path in the header", () => {
-      render(<TerminalContact />);
-      openTerminal();
-      expect(screen.getByTestId("terminal-path").textContent).toBe(
-        "~/.guimoraes.dev",
-      );
-    });
-
     it("shows the welcome message on mount", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const outputLines = screen.getAllByTestId("terminal-line-output");
       expect(
         outputLines.some((el) =>
           el.textContent?.includes(
-            "Welcome. Type '/help' for available commands.",
+            "Welcome. Pick a command below, or type one:",
           ),
         ),
       ).toBe(true);
     });
   });
 
+  describe("chips", () => {
+    it("runs the command of the clicked chip", () => {
+      render(<TerminalDialog />);
+      openTerminal();
+      fireEvent.click(screen.getByRole("button", { name: "/contact" }));
+      expect(screen.getAllByTestId("terminal-line-link")).toHaveLength(2);
+    });
+  });
+
+  it("runs the command it was opened with", async () => {
+    render(<TerminalDialog />);
+    act(() => launch({ from: document.body, command: "/plum" }));
+    await waitFor(() =>
+      expect(screen.getByTestId("terminal-line-input").textContent).toContain(
+        "/plum",
+      ),
+    );
+  });
+
   describe("input", () => {
     it("renders the terminal input", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       expect(getInput()).not.toBeNull();
     });
 
     it("updates the input value as the user types", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -79,7 +85,7 @@ describe("TerminalContact", () => {
     });
 
     it("clears the input after pressing Enter", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -89,7 +95,7 @@ describe("TerminalContact", () => {
     });
 
     it("renders the submitted command as an input line", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -103,7 +109,7 @@ describe("TerminalContact", () => {
     });
 
     it("navigates history with ArrowUp and restores value in input", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -120,7 +126,7 @@ describe("TerminalContact", () => {
     });
 
     it("navigates forward with ArrowDown and clears when past the start", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -137,7 +143,7 @@ describe("TerminalContact", () => {
 
   describe("drag", () => {
     it("renders the drag handle in the header", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       expect(screen.getByTestId("terminal-drag-handle")).not.toBeNull();
     });
@@ -145,7 +151,7 @@ describe("TerminalContact", () => {
 
   describe("line rendering", () => {
     it("renders error lines for unknown commands", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 
@@ -161,7 +167,7 @@ describe("TerminalContact", () => {
     });
 
     it("renders link lines with correct hrefs for the contact command", () => {
-      render(<TerminalContact />);
+      render(<TerminalDialog />);
       openTerminal();
       const input = getInput();
 

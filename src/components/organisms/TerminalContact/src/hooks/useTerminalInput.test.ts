@@ -17,7 +17,6 @@ const renderWithCommandLine = () =>
       currentHistoryIndex: cl.currentHistoryIndex,
       onSubmitCommand: cl.onSubmitCommand,
       onUpdateCurrentHistoryIndex: cl.onUpdateCurrentHistoryIndex,
-      scrollToBottom: jest.fn(),
     });
     return { ...input, lines: cl.lines };
   });
@@ -33,7 +32,7 @@ describe("useTerminalInput", () => {
       const { result } = renderWithCommandLine();
       expect(
         result.current.lines.some((l) =>
-          l.text.includes("Welcome. Type '/help' for available commands."),
+          l.text.includes("Welcome. Pick a command below, or type one:"),
         ),
       ).toBe(true);
     });

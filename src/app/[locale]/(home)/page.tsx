@@ -1,111 +1,184 @@
 import { getTranslations } from "next-intl/server";
 
+import { Tag } from "@/components/atoms/Tag";
+import { Section } from "@/components/molecules/Section";
 import { SocialMedia } from "@/components/molecules/SocialMedia";
+import {
+  HomeTime,
+  NewPostPill,
+  StartHerePill,
+} from "@/components/molecules/VisitorPill";
+import { Cria } from "@/components/organisms/Cria";
+import { Experience } from "@/components/organisms/Experience";
+import { PlumHunt, Relic } from "@/components/organisms/PlumHunt";
+import { Teammates } from "@/components/organisms/Teammates";
+import { TerminalContact } from "@/components/organisms/TerminalContact";
+import { VisitorScene } from "@/components/organisms/VisitorScene";
+import { POSTS } from "@/constants/posts";
+import { CRIA_URL, RPS_URL, TASKFLOW_URL } from "@/constants/projects";
 import { getYearsOfExperience } from "@/utils/yearsOfExperience";
 
-const FOCUS_AREAS = ["design-systems", "web-apps", "product"] as const;
+const FOCUS_AREAS = ["architecture", "quality", "ai"] as const;
+
+const TOOLS = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "GraphQL",
+  "Node.js",
+  "PostgreSQL",
+  "Playwright",
+  "Jest",
+  "GitHub Actions",
+  "Sentry",
+];
 
 export default async function Home() {
   const t = await getTranslations();
 
-  const stack = t("presentation.stack").split(" · ");
-
   return (
-    <div className="flex flex-col gap-24 md:gap-32">
+    <div className="flex flex-col gap-28">
       <section
+        id="intro"
         data-testid="presentation"
-        className="flex flex-col justify-center gap-8 pt-10 md:pt-24"
+        className="flex flex-col gap-8 pt-10 md:pt-24"
       >
         <div className="flex flex-col gap-5">
           <p
             data-testid="my-title"
-            className="motion-enter font-mono text-sm text-accent-500"
+            className="motion-enter font-mono text-sm text-plum-200"
           >
             {t("presentation.title")}
           </p>
 
-          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
+          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl">
             {t("presentation.headline")}
           </h1>
 
           <p className="motion-enter motion-enter-delay-2 max-w-[58ch] text-lg leading-relaxed text-text-secondary">
             {t("presentation.subtitle", { years: getYearsOfExperience() })}
           </p>
+
+          <p className="motion-enter motion-enter-delay-3 text-text-secondary">
+            {t("presentation.based-in")} <HomeTime /> ·{" "}
+            {t("presentation.availability")}
+          </p>
         </div>
 
         <SocialMedia className="motion-enter motion-enter-delay-3" />
+
+        <TerminalContact />
       </section>
 
-      <Section label={t("home.focus.label")}>
-        <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
-          {FOCUS_AREAS.map((area) => (
-            <li key={area} className="flex flex-col gap-2 bg-bg-canvas p-6">
-              <h3 className="font-medium">{t(`home.focus.${area}.title`)}</h3>
-              <p className="text-sm leading-relaxed text-text-secondary">
-                {t(`home.focus.${area}.body`)}
-              </p>
+      <Section id="experience" label={t("home.experience.label")}>
+        <Experience />
+      </Section>
+
+      <Relic name="mug" className="right-[9%]" />
+
+      <Teammates />
+
+      <SectionPair>
+        <Section id="what-i-do" label={t("home.focus.label")}>
+          <ul className="grid gap-8 md:grid-cols-3">
+            {FOCUS_AREAS.map((area) => (
+              <li key={area} className="flex flex-col gap-2">
+                <h3 className="text-lg font-medium">
+                  {t(`home.focus.${area}.title`)}
+                </h3>
+                <p className="leading-relaxed text-text-secondary">
+                  {t(`home.focus.${area}.body`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="tools" label={t("home.stack.label")}>
+          <ul className="flex flex-wrap gap-2">
+            {TOOLS.map((tool) => (
+              <Tag key={tool}>{tool}</Tag>
+            ))}
+          </ul>
+        </Section>
+      </SectionPair>
+
+      <Relic name="disk" className="left-[38%]" />
+
+      <Section id="writing" label={t("home.writing.label")}>
+        <ul>
+          {POSTS.map(({ id, href, publishedAt }) => (
+            <li key={id} className="motion-rise border-t border-border-subtle">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 focus-ring"
+              >
+                <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
+                  <h3 className="text-lg font-medium">
+                    {t(`home.writing.${id}.title`)}
+                    <NewPostPill publishedAt={publishedAt} />
+                  </h3>
+                  <p className="leading-relaxed text-text-secondary">
+                    {t(`home.writing.${id}.body`)}
+                  </p>
+                </div>
+                <CallToAction>{t("home.writing.cta")}</CallToAction>
+              </a>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section label={t("home.stack.label")}>
-        <ul className="flex flex-wrap gap-2">
-          {stack.map((tool) => (
-            <li
-              key={tool}
-              className="rounded-md border border-border-subtle px-3 py-1.5 font-mono text-xs text-text-secondary"
-            >
-              {tool}
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <Relic name="cartridge" className="right-[24%]" />
 
-      <Section label={t("home.projects.label")}>
+      <Section id="side-projects" label={t("home.projects.label")}>
         <ul className="flex flex-col gap-3">
-          {[
-            {
-              href: "https://github.com/GuiMoraesDev/taskflow",
-              title: t("home.projects.taskflow.title"),
-              description: t("home.projects.taskflow.description"),
-              cta: t("home.projects.cta-code"),
-            },
-            {
-              href: "https://github.com/GuiMoraesDev/cria-virtual",
-              title: t("home.projects.cria-virtual.title"),
-              description: t("home.projects.cria-virtual.description"),
-              cta: t("home.projects.cta-code"),
-            },
-            {
-              href: "https://rock-paper-scissor.guimoraes.dev/",
-              title: t("terminal.commands.games.rps-title"),
-              description: t("terminal.commands.games.rps-description"),
-              cta: t("home.projects.cta"),
-            },
-          ].map((project) => (
-            <li key={project.href}>
-              <ProjectCard {...project} />
-            </li>
-          ))}
+          <ProjectCard
+            href={TASKFLOW_URL}
+            title="taskflow"
+            pill={<StartHerePill />}
+            description={t("home.projects.taskflow")}
+            cta={t("home.projects.cta-code")}
+          />
+          <ProjectCard
+            href={CRIA_URL}
+            title="cria-virtual"
+            description={t("home.projects.cria-virtual")}
+            cta={t("home.projects.cta-code")}
+          />
+          <ProjectCard
+            href={RPS_URL}
+            title="Rock Paper Scissors"
+            description={t("terminal.commands.games.rps-description")}
+            cta={t("home.projects.cta")}
+          />
         </ul>
       </Section>
+
+      <VisitorScene />
+      <PlumHunt />
+      <Cria />
     </div>
   );
 }
 
-type SectionProps = {
-  label: string;
-  children: React.ReactNode;
-};
+const SectionPair = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex flex-col gap-14">{children}</div>
+);
 
-const Section = ({ label, children }: SectionProps) => (
-  <section className="grid gap-6 md:grid-cols-[10rem_1fr] md:gap-10">
-    <h2 className="font-mono text-xs tracking-wide text-text-muted uppercase md:pt-1">
-      {label}
-    </h2>
-    <div>{children}</div>
-  </section>
+const CallToAction = ({ children }: { children: React.ReactNode }) => (
+  <span className="font-mono text-sm whitespace-nowrap text-accent-500">
+    {children}{" "}
+    <span
+      aria-hidden
+      className="inline-block transition group-hover:translate-x-1"
+    >
+      →
+    </span>
+  </span>
 );
 
 type ProjectCardProps = {
@@ -113,29 +186,33 @@ type ProjectCardProps = {
   title: string;
   description: string;
   cta: string;
+  pill?: React.ReactNode;
 };
 
-const ProjectCard = ({ href, title, description, cta }: ProjectCardProps) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 transition hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 md:flex-row md:items-center md:justify-between md:gap-8"
-  >
-    <div className="flex flex-col gap-2">
-      <h3 className="font-medium">{title}</h3>
-      <p className="max-w-[60ch] text-sm leading-relaxed text-text-secondary">
-        {description}
-      </p>
-    </div>
-    <span className="font-mono text-sm whitespace-nowrap text-accent-500">
-      {cta}{" "}
-      <span
-        aria-hidden
-        className="inline-block transition group-hover:translate-x-1"
-      >
-        →
-      </span>
-    </span>
-  </a>
+const ProjectCard = ({
+  href,
+  title,
+  description,
+  cta,
+  pill,
+}: ProjectCardProps) => (
+  <li className="motion-rise">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 focus-ring hover:border-border-strong has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
+    >
+      <div className="flex flex-col gap-2">
+        <h3 className="text-lg font-medium">
+          {title}
+          {pill}
+        </h3>
+        <p className="max-w-[60ch] leading-relaxed text-text-secondary">
+          {description}
+        </p>
+      </div>
+      <CallToAction>{cta}</CallToAction>
+    </a>
+  </li>
 );

@@ -4,7 +4,7 @@ import { MotionToggle } from "@/components/molecules/MotionToggle";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 
 const linkClassName =
-  "text-text-secondary underline-offset-4 transition hover:text-text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
+  "text-text-secondary underline-offset-4 transition hover:text-text-primary hover:underline focus-ring";
 
 export const Footer = async () => {
   const t = await getTranslations();
@@ -23,7 +23,7 @@ export const Footer = async () => {
           <p className="max-w-[55ch] text-text-secondary">{t("footer.body")}</p>
           <a
             href={`mailto:${EMAIL}`}
-            className="w-fit font-mono text-lg wrap-anywhere text-accent-500 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            className="w-fit font-mono text-lg wrap-anywhere text-accent-500 underline-offset-4 focus-ring hover:underline"
           >
             {EMAIL}
           </a>

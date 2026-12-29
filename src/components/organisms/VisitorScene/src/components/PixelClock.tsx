@@ -67,7 +67,7 @@ export const PixelClock = ({ visitor }: { visitor: Visitor }) => {
               y={y + 0.5}
               width={PIXEL}
               height={PIXEL}
-              fill="#0d3a38"
+              className="fill-visit-shadow"
             />
           ))}
           {digits.cells.map(({ x, y, fill }) => (

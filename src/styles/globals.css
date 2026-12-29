@@ -43,6 +43,7 @@
   --color-visit-pale: #d4fbf5;
   --color-visit-mark: #c4f3ec;
   --color-visit-ink: #0b3b35;
+  --color-visit-shadow: #0d3a38;
 
   /* Speech balloon */
   --color-balloon-ink: #4a3342;
@@ -51,6 +52,8 @@
   --color-balloon-edge: #c9a9bd;
   --color-balloon-line: #e6d3df;
   --color-balloon-hover: #f0dfe9;
+  --color-balloon-visitor: #b0508c;
+  --color-balloon-host: #c98f00;
 
   /* Terminal UI chrome */
   --color-terminal-surface: #0d0d0d;
@@ -63,11 +66,13 @@
   /* Semantic colors */
   --color-bg-canvas: var(--night);
   --color-bg-elevated: #26101f;
+  --color-bg-card: #35182b;
   --color-text-primary: #fbf5f9;
   --color-text-secondary: #d6c2ce;
   --color-text-muted: #b195a6;
   --color-border-subtle: #3f1c31;
   --color-border-strong: #7a4568;
+  --color-border-card: #5c2c4b;
 
   --breakpoint-ultra: 2000px;
 
@@ -153,6 +158,13 @@
     100% {
       transform: translateY(0%);
     }
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
   }
 }
 

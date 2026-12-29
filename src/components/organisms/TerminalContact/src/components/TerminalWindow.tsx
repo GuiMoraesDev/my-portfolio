@@ -142,7 +142,7 @@ export const TerminalWindow = ({
             key={chip}
             type="button"
             onClick={() => onSubmitCommand(chip)}
-            className="h-8 cursor-pointer rounded-md border border-border-subtle px-3 font-mono text-xs text-text-muted transition hover:border-plum-300 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            className="h-8 cursor-pointer rounded-md border border-border-subtle px-3 font-mono text-xs text-text-muted focus-ring transition hover:border-plum-300 hover:text-text-primary"
           >
             {chip}
           </button>

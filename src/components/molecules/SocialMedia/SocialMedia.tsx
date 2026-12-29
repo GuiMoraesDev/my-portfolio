@@ -16,7 +16,7 @@ const PROFILES = [
 ];
 
 const baseLink =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-md text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-md text-sm font-medium transition focus-ring";
 
 export const SocialMedia = async ({
   className,

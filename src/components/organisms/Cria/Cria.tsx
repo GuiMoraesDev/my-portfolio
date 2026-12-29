@@ -61,7 +61,7 @@ export const Cria = () => {
         data-dancing={isDancing}
         aria-expanded={isOpen}
         onClick={toggle}
-        className="cria relative cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+        className="cria relative cursor-pointer focus-ring"
       >
         <span className="sr-only">{t("talk")}</span>
         <CriaSprite isAsking={isOpen && !isPeeking} />

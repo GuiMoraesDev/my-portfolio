@@ -21,7 +21,7 @@ export const Teammates = async () => {
         {TEAMMATES.map(({ id, name }) => (
           <li
             key={id}
-            className="motion-rise motion-hover-lift rounded-xl border border-[#5c2c4b] bg-[#35182b] p-6 hover:border-border-strong"
+            className="motion-rise motion-hover-lift rounded-xl border border-border-card bg-bg-card p-6 hover:border-border-strong"
           >
             <figure className="flex flex-col gap-5">
               <figcaption className="flex min-h-16 items-center gap-3">
@@ -50,7 +50,7 @@ export const Teammates = async () => {
         href={`${LINKEDIN_URL}/details/recommendations/`}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-fit text-sm text-plum-200 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+        className="w-fit text-sm text-plum-200 underline-offset-4 focus-ring hover:underline"
       >
         {t("read-more")}
       </a>

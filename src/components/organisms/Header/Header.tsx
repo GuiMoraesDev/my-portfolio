@@ -11,13 +11,8 @@ import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useStore } from "@/stores/createStore";
 import { stageStore } from "@/stores/stage";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
-
-const linkClassName = twMerge(
-  "rounded-sm py-3 text-sm transition hover:text-text-primary",
-  focusRing,
-);
+const linkClassName =
+  "focus-ring rounded-sm py-3 text-sm transition hover:text-text-primary";
 
 export const Header = () => {
   const t = useTranslations("links");
@@ -36,7 +31,7 @@ export const Header = () => {
       <div className="mx-auto flex min-h-16 w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 md:px-8">
         <a
           href="#top"
-          className={twMerge("flex items-center gap-2.5 rounded-sm", focusRing)}
+          className="flex items-center gap-2.5 rounded-sm focus-ring"
         >
           <LogoMark className="size-8" />
           <LogoWordmark className="hidden h-4.5 sm:block" />
@@ -97,8 +92,7 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
       data-testid="language-switcher"
       onClick={handleLanguageChange}
       className={twMerge(
-        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-[11px] tracking-wide uppercase transition disabled:cursor-wait disabled:opacity-60",
-        focusRing,
+        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-[11px] tracking-wide uppercase focus-ring transition disabled:cursor-wait disabled:opacity-60",
         className,
       )}
     >

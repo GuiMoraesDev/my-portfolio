@@ -115,7 +115,7 @@ export default async function Home() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                className="group flex items-center justify-between gap-6 py-5 focus-ring"
               >
                 <span className="flex flex-col gap-1">
                   <span className="font-medium">
@@ -202,7 +202,7 @@ const ProjectCard = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
+      className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 focus-ring hover:border-border-strong has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
     >
       <div className="flex flex-col gap-2">
         <h3 className="font-medium">

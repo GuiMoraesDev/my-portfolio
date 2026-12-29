@@ -152,6 +152,17 @@ describe("useControlCommandLine", () => {
       expect(result.current.lines[0].text).toContain("Welcome");
     });
 
+    it("'sudo' answers with an email link, whatever follows it", () => {
+      const { result } = renderHook(() => useControlCommandLine());
+
+      act(() => {
+        result.current.onSubmitCommand("sudo hire guilherme");
+      });
+
+      const link = result.current.lines.find((l) => l.type === "link");
+      expect(link?.href).toMatch(/^mailto:/);
+    });
+
     it("'/open github' calls window.open with the GitHub URL", () => {
       const { result } = renderHook(() => useControlCommandLine());
 

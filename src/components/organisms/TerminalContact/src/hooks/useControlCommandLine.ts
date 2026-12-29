@@ -13,7 +13,9 @@ import {
 import { RPS_URL } from "@/constants/projects";
 import { GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 import { huntStore } from "@/stores/hunt";
+import { exciteCria } from "@/stores/stage";
 import { track } from "@/utils/analytics";
+import { mailTo } from "@/utils/mailTo";
 import { getYearsOfExperience } from "@/utils/yearsOfExperience";
 
 export type TerminalLine = {
@@ -27,7 +29,13 @@ export type SlashCommand = {
   description: string;
 };
 
-const PLAIN_COMMAND_NAMES = ["whoami", "echo", "clear", ...HUNT_COMMANDS];
+const PLAIN_COMMAND_NAMES = [
+  "whoami",
+  "echo",
+  "clear",
+  "sudo",
+  ...HUNT_COMMANDS,
+];
 
 const STARTERS = [
   { id: "whoami", command: "whoami" },
@@ -41,6 +49,7 @@ type RunCommandResult = { lines: TerminalLine[]; clear?: boolean };
 export const useControlCommandLine = () => {
   const t = useTranslations("terminal");
   const tHunt = useTranslations("hunt");
+  const tInvitation = useTranslations("cria.invitation");
 
   const slashCommands = useMemo<SlashCommand[]>(
     () => [
@@ -218,6 +227,22 @@ export const useControlCommandLine = () => {
 
       case "echo":
         return { lines: rawArgs ? [{ type: "output", text: rawArgs }] : [] };
+
+      case "sudo":
+        exciteCria({ duration: 3_000 });
+        return {
+          lines: [
+            { type: "output", text: t("commands.sudo.granted") },
+            {
+              type: "link",
+              text: tInvitation("send"),
+              href: mailTo({
+                subject: tInvitation("email-subject"),
+                body: tInvitation("email-body"),
+              }),
+            },
+          ],
+        };
 
       case "clear":
         return { clear: true, lines: [] };

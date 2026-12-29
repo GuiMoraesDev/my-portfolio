@@ -4,7 +4,7 @@ import { MotionToggle } from "@/components/molecules/MotionToggle";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 
 const linkClassName =
-  "text-text-secondary underline-offset-4 transition hover:text-text-primary hover:underline focus-ring";
+  "inline-block py-0.5 text-text-secondary underline-offset-4 transition hover:text-text-primary hover:underline focus-ring";
 
 export const Footer = async () => {
   const t = await getTranslations();

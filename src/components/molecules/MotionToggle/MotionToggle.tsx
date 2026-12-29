@@ -14,7 +14,7 @@ export const MotionToggle = ({ className }: { className: string }) => {
       type="button"
       data-testid="motion-toggle"
       data-paused={isMotionPaused}
-      className={`cursor-pointer py-0.5 ${className}`}
+      className={`cursor-pointer ${className}`}
       onClick={() => stageStore.set({ isMotionPaused: !isMotionPaused })}
     >
       {t(isMotionPaused ? "play-motion" : "pause-motion")}

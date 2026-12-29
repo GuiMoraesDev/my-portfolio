@@ -58,11 +58,11 @@ export const TerminalWindow = ({
           <DialogClose
             aria-label={t("close-label")}
             data-testid="terminal-close-button"
-            className="group relative h-3.5 w-3.5 rounded-full bg-terminal-close focus-visible:outline-2 focus-visible:outline-offset-1"
+            className="group relative h-3.5 w-3.5 cursor-pointer rounded-full bg-terminal-close focus-ring before:absolute before:-inset-1.5"
           >
             <Icon
               name="Cross"
-              className="absolute top-1/2 left-1/2 flex size-3.5! -translate-1/2 items-center justify-center stroke-2 font-medium text-black opacity-0 transition-opacity group-hover:opacity-100"
+              className="absolute top-1/2 left-1/2 flex size-3.5! -translate-1/2 items-center justify-center stroke-2 font-medium text-black opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100"
             />
           </DialogClose>
           <span className="h-3.5 w-3.5 rounded-full bg-terminal-minimize" />

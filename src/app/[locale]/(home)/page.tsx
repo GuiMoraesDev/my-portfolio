@@ -114,9 +114,9 @@ export default async function Home() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-6 py-5 focus-ring"
+                className="group flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 focus-ring"
               >
-                <div className="flex flex-col gap-1">
+                <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
                   <h3 className="text-lg font-medium">
                     {t(`home.writing.${id}.title`)}
                     <NewPostPill publishedAt={publishedAt} />

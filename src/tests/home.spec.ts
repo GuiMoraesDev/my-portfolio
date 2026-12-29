@@ -632,6 +632,18 @@ test("Nothing but Cria floats over the text on narrow screens", async ({
   );
 });
 
+test("Text at 200% fits a phone without scrolling sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(390);
+});
+
 test.describe("Results race", () => {
   const runningLanes = (page: Page) =>
     page

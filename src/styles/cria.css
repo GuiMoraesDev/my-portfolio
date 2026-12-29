@@ -1,6 +1,6 @@
 .balloon {
   transform-origin: 90% 100%;
-  animation: balloon-pop 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) 0.2s backwards;
+  animation: balloon-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
 }
 
 .balloon-tail {

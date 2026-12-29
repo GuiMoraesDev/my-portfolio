@@ -17,7 +17,7 @@ export const Footer = async () => {
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 py-16 md:px-8">
         <div className="flex flex-col gap-4">
-          <h2 className="motion-flow max-w-[20ch] pb-1 text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="max-w-[20ch] pb-1 text-3xl font-semibold tracking-tight md:text-4xl">
             {t("footer.title")}
           </h2>
           <p className="max-w-[55ch] text-text-secondary">{t("footer.body")}</p>

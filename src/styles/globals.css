@@ -211,14 +211,6 @@
     }
   }
 
-  .motion-flow {
-    background: linear-gradient(90deg, #daa8c6, #c26e9f, #f2e2ec, #c26e9f) 0 50% /
-      200% 100%;
-    background-clip: text;
-    color: transparent;
-    animation: flow 9s ease-in-out infinite alternate;
-  }
-
   .backdrop-glow {
     background: radial-gradient(closest-side, currentColor, transparent);
     animation: glow 12s ease-in-out infinite alternate;
@@ -246,12 +238,6 @@
     }
   }
 
-  @keyframes flow {
-    to {
-      background-position: 100% 50%;
-    }
-  }
-
   @keyframes glow {
     from {
       opacity: 0.55;
@@ -272,7 +258,6 @@
 }
 
 :root:has([data-paused="true"]) {
-  .motion-flow,
   .backdrop-glow {
     animation-play-state: paused;
   }

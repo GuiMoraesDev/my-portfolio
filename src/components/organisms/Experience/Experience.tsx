@@ -1,4 +1,7 @@
 import { getTranslations } from "next-intl/server";
+import { type CSSProperties } from "react";
+
+import { Race } from "./src/components/Race";
 
 import { NearbyPill } from "@/components/molecules/VisitorPill";
 
@@ -24,10 +27,10 @@ const JOBS: Job[] = [
 ];
 
 const ACHIEVEMENTS = [
-  { id: "tests", remaining: "3%" },
-  { id: "clicks", remaining: "36%" },
-  { id: "cpu", remaining: "5.5%" },
-];
+  { id: "tests", share: 0.03 },
+  { id: "clicks", share: 0.36 },
+  { id: "cpu", share: 0.055 },
+] as const;
 
 const latestIn = (country: Job["country"]) =>
   JOBS.find((job) => job.country === country)?.id;
@@ -72,32 +75,38 @@ const Achievements = async () => {
   const t = await getTranslations("home.experience.achievements");
 
   return (
-    <>
-      <h4 className="mt-3 font-medium">{t("title")}</h4>
-      <ul className="mt-1 mb-4 flex flex-col gap-7">
-        {ACHIEVEMENTS.map(({ id, remaining }) => (
-          <li key={id} className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <span className="text-text-secondary">{t(`${id}.label`)}</span>
-              <span className="font-mono text-text-muted">
-                {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
-                <span className="font-body text-3xl font-semibold tracking-tight text-accent-500 sm:text-4xl">
-                  {t(`${id}.after`)}
-                </span>
+    <Race title={t("title")} again={t("again")}>
+      {ACHIEVEMENTS.map(({ id, share }) => (
+        <li key={id} className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span className="text-text-secondary">{t(`${id}.label`)}</span>
+            <span className="font-mono text-text-muted">
+              {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
+              <span className="font-body text-3xl font-semibold tracking-tight text-accent-500 sm:text-4xl">
+                {t(`${id}.after`)}
               </span>
-            </div>
-            <div
-              aria-hidden
-              className="h-1.5 overflow-clip rounded-xs bg-border-subtle"
-            >
-              <div
-                style={{ width: remaining }}
-                className="motion-shrink h-full rounded-xs bg-accent-500"
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
+            </span>
+          </div>
+          <div aria-hidden className="flex flex-col gap-1.5">
+            <Lane share={1} className="bg-border-strong" />
+            <Lane share={share} className="bg-accent-500" />
+          </div>
+          {id !== "cpu" && (
+            <p className="race-note text-sm text-text-muted">
+              {t(`${id}.speed`)}
+            </p>
+          )}
+        </li>
+      ))}
+    </Race>
   );
 };
+
+type LaneProps = { share: number; className: string };
+
+const Lane = ({ share, className }: LaneProps) => (
+  <div
+    className={`race-lane ${className}`}
+    style={{ width: `${share * 100}%`, "--share": share } as CSSProperties}
+  />
+);

@@ -34,15 +34,18 @@
       },
       "achievements": {
         "title": "Achievements",
+        "again": "Race again",
         "tests": {
           "label": "Unit test suite, same 532 tests",
           "before": "225 s",
-          "after": "6.7 s"
+          "after": "6.7 s",
+          "speed": "Raced 45 times faster than real time"
         },
         "clicks": {
           "label": "Click handling in long lists",
           "before": "111 ms",
-          "after": "under 40 ms"
+          "after": "under 40 ms",
+          "speed": "Raced 45 times slower than real time"
         },
         "cpu": {
           "label": "Extension CPU while typing",

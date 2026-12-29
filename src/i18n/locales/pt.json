@@ -34,15 +34,18 @@
       },
       "achievements": {
         "title": "Conquistas",
+        "again": "Correr de novo",
         "tests": {
           "label": "Testes unitários, os mesmos 532",
           "before": "225 s",
-          "after": "6,7 s"
+          "after": "6,7 s",
+          "speed": "Corrida 45 vezes mais rápida que o tempo real"
         },
         "clicks": {
           "label": "Resposta ao clique em listas longas",
           "before": "111 ms",
-          "after": "menos de 40 ms"
+          "after": "menos de 40 ms",
+          "speed": "Corrida 45 vezes mais lenta que o tempo real"
         },
         "cpu": {
           "label": "CPU da extensão ao digitar",

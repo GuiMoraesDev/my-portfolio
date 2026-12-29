@@ -77,12 +77,12 @@ const Achievements = async () => {
   return (
     <Race title={t("title")} again={t("again")}>
       {ACHIEVEMENTS.map(({ id, share }) => (
-        <li key={id} className="flex flex-col gap-3">
+        <li key={id} className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <span className="text-text-secondary">{t(`${id}.label`)}</span>
             <span className="font-mono text-text-muted">
               {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
-              <span className="font-body text-3xl font-semibold tracking-tight text-accent-500 sm:text-4xl">
+              <span className="font-body text-2xl font-medium tracking-tight text-accent-500">
                 {t(`${id}.after`)}
               </span>
             </span>

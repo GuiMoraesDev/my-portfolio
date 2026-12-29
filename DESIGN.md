@@ -29,8 +29,8 @@ typography:
     letterSpacing: "-0.025em"
   result:
     fontFamily: "Geist, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 600
+    fontSize: "1.5rem"
+    fontWeight: 500
     letterSpacing: "-0.025em"
   title:
     fontFamily: "Geist, sans-serif"
@@ -133,7 +133,8 @@ A near-black plum with one warm signal and one cool one.
 ### Hierarchy
 
 - **Display** (600, 60 px, 36 px on phones, line height 1.05): the headline only.
-- **Result** (600, 36 px, 30 px on phones): the new value of a measured result. The closing footer heading shares this size.
+- **Closing heading** (600, 36 px, 30 px on phones): the footer heading only.
+- **Result** (500, 24 px): the new value of a measured result.
 - **Headline** (600, 24 px): section titles.
 - **Title** (500, 18 px): jobs, focus areas, articles and projects.
 - **Body** (400, 16 px, line height 1.625, at most 62 characters): sentences.

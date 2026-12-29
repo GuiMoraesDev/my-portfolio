@@ -316,7 +316,7 @@
       "kind": "custom",
       "description": "Old and new results in true proportion.",
       "html": "<div class=\"ds-race\"><div class=\"ds-race-old\"></div><div class=\"ds-race-new\"></div></div>",
-      "css": ".ds-race { display: grid; gap: 6px; width: 320px; } .ds-race-old, .ds-race-new { height: 6px; border-radius: 2px; } .ds-race-old { background: #7a4568; } .ds-race-new { width: 36%; background: #ebb220; }"
+      "css": ".ds-race { display: grid; gap: 6px; width: 320px; } .ds-race-old, .ds-race-new { height: 5px; border-radius: 2px; } .ds-race-old { background: #7a4568; } .ds-race-new { width: 36%; background: #ebb220; }"
     }
   ],
   "narrative": {
@@ -360,6 +360,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "e8e7f6e97c5220ddd74fda14d7aee54f5c65c1c5eea3cc0f4900d63cfa449c49"
+    "digest": "f498758a702ccd6f4aed9f81248cc67f2298bcd4ca7a12c3de0bff4d358e58bc"
   }
 }

@@ -81,9 +81,9 @@ export default async function Home() {
 
       <SectionPair>
         <Section id="what-i-do" label={t("home.focus.label")}>
-          <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
+          <ul className="grid gap-8 md:grid-cols-3">
             {FOCUS_AREAS.map((area) => (
-              <li key={area} className="flex flex-col gap-2 bg-bg-canvas p-6">
+              <li key={area} className="flex flex-col gap-2">
                 <h3 className="text-lg font-medium">
                   {t(`home.focus.${area}.title`)}
                 </h3>

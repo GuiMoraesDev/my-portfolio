@@ -106,7 +106,9 @@ export const TerminalWindow = ({
                   <a
                     data-testid="terminal-line-link"
                     href={line.href}
-                    target="_blank"
+                    target={
+                      line.href?.startsWith("mailto:") ? undefined : "_blank"
+                    }
                     rel="noopener noreferrer"
                     className="text-plum-300 underline hover:opacity-80"
                   >

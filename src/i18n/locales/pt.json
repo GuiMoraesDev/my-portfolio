@@ -178,6 +178,9 @@
       },
       "plum": {
         "description": "jogar Plum Hunt"
+      },
+      "sudo": {
+        "granted": "Permissão concedida. Ninguém pede root por acaso, então vamos conversar:"
       }
     },
     "errors": {

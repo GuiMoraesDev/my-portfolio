@@ -64,5 +64,19 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "whatwg-fetch": "^3.6.20"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    },
+    "glob": {
+      ".": "^14.0.9",
+      "minimatch": "^11.0.10"
+    },
+    "test-exclude": {
+      ".": "^8.0.0",
+      "minimatch": "^11.0.10"
+    },
+    "parse5": "^8.1.1"
   }
 }

@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
+import { commandName } from "../utils/commandName";
 import { findSuggestion } from "../utils/suggestion";
 
 import {
@@ -12,6 +13,9 @@ import {
 import { RPS_URL } from "@/constants/projects";
 import { GITHUB_URL, LINKEDIN_URL } from "@/constants/socialMedia";
 import { huntStore } from "@/stores/hunt";
+import { exciteCria } from "@/stores/stage";
+import { track } from "@/utils/analytics";
+import { mailTo } from "@/utils/mailTo";
 import { getYearsOfExperience } from "@/utils/yearsOfExperience";
 
 export type TerminalLine = {
@@ -25,13 +29,27 @@ export type SlashCommand = {
   description: string;
 };
 
-const PLAIN_COMMAND_NAMES = ["whoami", "echo", "clear", ...HUNT_COMMANDS];
+const PLAIN_COMMAND_NAMES = [
+  "whoami",
+  "echo",
+  "clear",
+  "sudo",
+  ...HUNT_COMMANDS,
+];
+
+const STARTERS = [
+  { id: "whoami", command: "whoami" },
+  { id: "contact", command: "/contact" },
+  { id: "games", command: "/games" },
+  { id: "plum", command: "/plum" },
+] as const;
 
 type RunCommandResult = { lines: TerminalLine[]; clear?: boolean };
 
 export const useControlCommandLine = () => {
   const t = useTranslations("terminal");
   const tHunt = useTranslations("hunt");
+  const tInvitation = useTranslations("cria.invitation");
 
   const slashCommands = useMemo<SlashCommand[]>(
     () => [
@@ -55,7 +73,13 @@ export const useControlCommandLine = () => {
     ...new Set(slashCommands.map((c) => c.name.slice(1).split(" ")[0])),
   ];
 
-  const initialLines: TerminalLine[] = [{ type: "output", text: t("welcome") }];
+  const initialLines: TerminalLine[] = [
+    { type: "output", text: t("welcome") },
+    ...STARTERS.map(({ id, command }) => ({
+      type: "output" as const,
+      text: `${command.padEnd(10)}${t(`commands.${id}.description`)}`,
+    })),
+  ];
 
   const [lines, setLines] = useState<TerminalLine[]>(initialLines);
   const [history, setHistory] = useState<string[]>([]);
@@ -172,9 +196,7 @@ export const useControlCommandLine = () => {
                 lines: [
                   {
                     type: "error",
-                    text: t("errors.unknown-target", {
-                      target: args[0] ?? "",
-                    }),
+                    text: t("errors.unknown-target"),
                   },
                 ],
               };
@@ -197,7 +219,7 @@ export const useControlCommandLine = () => {
           lines: [
             { type: "output", text: t("commands.whoami.line1") },
             { type: "output", text: t("commands.whoami.line2", { years }) },
-            { type: "link", text: "Github", href: GITHUB_URL },
+            { type: "link", text: "GitHub", href: GITHUB_URL },
             { type: "link", text: "LinkedIn", href: LINKEDIN_URL },
           ],
         };
@@ -205,6 +227,22 @@ export const useControlCommandLine = () => {
 
       case "echo":
         return { lines: rawArgs ? [{ type: "output", text: rawArgs }] : [] };
+
+      case "sudo":
+        exciteCria({ duration: 3_000 });
+        return {
+          lines: [
+            { type: "output", text: t("commands.sudo.granted") },
+            {
+              type: "link",
+              text: tInvitation("send"),
+              href: mailTo({
+                subject: tInvitation("email-subject"),
+                body: tInvitation("email-body"),
+              }),
+            },
+          ],
+        };
 
       case "clear":
         return { clear: true, lines: [] };
@@ -216,12 +254,21 @@ export const useControlCommandLine = () => {
     }
   };
 
+  const knownNames = [
+    ...PLAIN_COMMAND_NAMES,
+    ...slashCommandNames.map((name) => `/${name}`),
+  ];
+
   const onSubmitCommand = (input: string) => {
     const trimmed = input.trim();
     const result = runCommand(trimmed);
 
     if (trimmed) {
       setHistory((prev) => [trimmed, ...prev]);
+      track({
+        event: "terminal_command",
+        properties: { command: commandName({ text: trimmed, knownNames }) },
+      });
     }
 
     if (result.clear) {

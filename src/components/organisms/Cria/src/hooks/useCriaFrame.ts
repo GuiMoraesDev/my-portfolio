@@ -61,10 +61,10 @@ const useAttention = () => {
 };
 
 export const useCriaFrame = ({ isAsking }: { isAsking: boolean }) => {
-  const { isExcited, isPeeking } = useStore(stageStore);
+  const { isExcited, isPeeking, isMotionPaused } = useStore(stageStore);
   const { isReading, isAsleep, gaze } = useAttention();
   const [step, setStep] = useState(0);
-  const isStill = prefersStill();
+  const isStill = isMotionPaused || prefersStill();
 
   const findMood = (): Mood => {
     if (isPeeking) return "idle";
@@ -88,7 +88,8 @@ export const useCriaFrame = ({ isAsking }: { isAsking: boolean }) => {
     mood,
     step,
     isStill,
-    isBlinking: !isAnimated(mood) && step % FRAMES_BETWEEN_BLINKS === 35,
+    isBlinking:
+      !isStill && !isAnimated(mood) && step % FRAMES_BETWEEN_BLINKS === 35,
     gaze,
   });
 };

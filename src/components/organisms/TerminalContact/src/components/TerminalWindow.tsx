@@ -58,11 +58,11 @@ export const TerminalWindow = ({
           <DialogClose
             aria-label={t("close-label")}
             data-testid="terminal-close-button"
-            className="group relative h-3.5 w-3.5 rounded-full bg-terminal-close focus-visible:outline-2 focus-visible:outline-offset-1"
+            className="group relative h-3.5 w-3.5 cursor-pointer rounded-full bg-terminal-close focus-ring before:absolute before:-inset-1.5"
           >
             <Icon
               name="Cross"
-              className="absolute top-1/2 left-1/2 flex size-3.5! -translate-1/2 items-center justify-center stroke-2 font-medium text-black opacity-0 transition-opacity group-hover:opacity-100"
+              className="absolute top-1/2 left-1/2 flex size-3.5! -translate-1/2 items-center justify-center stroke-2 font-medium text-black opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100"
             />
           </DialogClose>
           <span className="h-3.5 w-3.5 rounded-full bg-terminal-minimize" />
@@ -83,48 +83,60 @@ export const TerminalWindow = ({
         {t("description")}
       </DialogDescription>
 
-      <ul className="flex flex-1 flex-col gap-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed">
-        {lines.map((line, index) => (
-          <li key={index} className="flex flex-col">
-            {line.type === "input" && (
-              <div data-testid="terminal-line-input" className="flex gap-2">
-                <span className="text-plum-300 select-none">$</span>
-                <span className="text-text-primary">{line.text}</span>
-              </div>
-            )}
-            {line.type === "link" && (
-              <div className="pl-4">
-                <a
-                  data-testid="terminal-line-link"
-                  href={line.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-plum-300 underline hover:opacity-80"
+      <div
+        role="log"
+        aria-label={t("output-label")}
+        tabIndex={0}
+        className="flex-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed wrap-anywhere focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500"
+      >
+        <ul className="flex flex-col gap-1">
+          {lines.map((line, index) => (
+            <li key={index} className="flex flex-col">
+              {line.type === "input" && (
+                <div
+                  data-testid="terminal-line-input"
+                  className="ph-no-capture flex gap-2"
+                >
+                  <span className="text-plum-300 select-none">$</span>
+                  <span className="text-text-primary">{line.text}</span>
+                </div>
+              )}
+              {line.type === "link" && (
+                <div className="pl-4">
+                  <a
+                    data-testid="terminal-line-link"
+                    href={line.href}
+                    target={
+                      line.href?.startsWith("mailto:") ? undefined : "_blank"
+                    }
+                    rel="noopener noreferrer"
+                    className="text-plum-300 underline hover:opacity-80"
+                  >
+                    {line.text}
+                  </a>
+                </div>
+              )}
+              {line.type === "error" && (
+                <div
+                  data-testid="terminal-line-error"
+                  className="ph-no-capture pl-4 text-red-400"
                 >
                   {line.text}
-                </a>
-              </div>
-            )}
-            {line.type === "error" && (
-              <div
-                data-testid="terminal-line-error"
-                className="pl-4 text-red-400"
-              >
-                {line.text}
-              </div>
-            )}
-            {line.type === "output" && (
-              <div
-                data-testid="terminal-line-output"
-                className="pl-4 wrap-anywhere whitespace-pre-wrap text-text-secondary"
-              >
-                {line.text}
-              </div>
-            )}
-          </li>
-        ))}
+                </div>
+              )}
+              {line.type === "output" && (
+                <div
+                  data-testid="terminal-line-output"
+                  className="ph-no-capture pl-4 whitespace-pre-wrap text-text-secondary"
+                >
+                  {line.text}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
         <div ref={bottomRef} />
-      </ul>
+      </div>
 
       <div className="flex shrink-0 flex-wrap gap-2 px-4 pb-3">
         {chips.map((chip) => (
@@ -132,7 +144,7 @@ export const TerminalWindow = ({
             key={chip}
             type="button"
             onClick={() => onSubmitCommand(chip)}
-            className="h-8 cursor-pointer rounded-md border border-border-subtle px-3 font-mono text-xs text-text-muted transition hover:border-plum-300 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            className="h-8 cursor-pointer rounded-md border border-border-subtle px-3 font-mono text-xs text-text-muted focus-ring transition hover:border-plum-300 hover:text-text-primary"
           >
             {chip}
           </button>

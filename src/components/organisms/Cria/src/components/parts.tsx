@@ -88,6 +88,7 @@ const Highlight = ({
     <BasedOn
       reason={because}
       isFocusable={false}
+      isBeside
       className="block rounded-md bg-visit-mark"
     >
       {children}

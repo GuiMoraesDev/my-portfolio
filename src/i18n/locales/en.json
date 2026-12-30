@@ -6,12 +6,14 @@
   },
   "links": {
     "home": "Home",
-    "contact": "Contact"
+    "contact": "Contact",
+    "switch-language": "Switch to Portuguese"
   },
   "presentation": {
     "title": "Senior Software Engineer",
     "subtitle": "{years} years in frontend architecture, quality and AI-assisted development. Working remotely since 2020 with product teams in the United States and Switzerland.",
     "my-resume": "My resume",
+    "email-me": "Email me",
     "headline": "I build frontend systems that stay reliable as products and teams grow.",
     "based-in": "I’m in Brazil, where it’s",
     "availability": "Remote · English and Portuguese",
@@ -32,15 +34,18 @@
       },
       "achievements": {
         "title": "Achievements",
+        "again": "Race again",
         "tests": {
           "label": "Unit test suite, same 532 tests",
           "before": "225 s",
-          "after": "6.7 s"
+          "after": "6.7 s",
+          "speed": "Raced 45 times faster than real time"
         },
         "clicks": {
           "label": "Click handling in long lists",
           "before": "111 ms",
-          "after": "under 40 ms"
+          "after": "under 40 ms",
+          "speed": "Raced 45 times slower than real time"
         },
         "cpu": {
           "label": "Extension CPU while typing",
@@ -125,16 +130,19 @@
   "footer": {
     "title": "Let's build something reliable together.",
     "body": "Based in Brazil and working remotely. The fastest way to reach me is email.",
-    "made-with-love": "Made with coffee"
+    "made-with-love": "Made with coffee",
+    "pause-motion": "Pause animations",
+    "play-motion": "Play animations"
   },
   "terminal": {
-    "open-label": "Open terminal",
     "close-label": "Close terminal",
     "description": "Interactive terminal to explore my portfolio and get in touch.",
     "input-placeholder": "type a command...",
     "input-label": "Terminal input",
+    "output-label": "Terminal output",
+    "suggestions-label": "Command suggestions",
     "tagline": "Senior Software Engineer · React · Next.js · TypeScript",
-    "welcome": "Welcome. Type '/help' for available commands.",
+    "welcome": "Welcome. Pick a command below, or type one:",
     "commands": {
       "help": {
         "description": "show available commands",
@@ -167,18 +175,22 @@
         "opening-linkedin": "Opening LinkedIn..."
       },
       "whoami": {
+        "description": "who is this person",
         "line1": "Guilherme Moraes, Senior Software Engineer",
         "line2": "{years} years in frontend architecture, quality and AI-assisted development."
       },
       "plum": {
         "description": "play Plum Hunt"
+      },
+      "sudo": {
+        "granted": "Permission granted. Nobody asks for root by accident, so let’s talk:"
       }
     },
     "errors": {
       "not-found": "command not found: {prefix}{cmd}",
       "not-found-suggestion": "command not found: {prefix}{cmd}. Do you mean {prefix}{suggestion}?",
       "try-help": "type '/help' for available commands",
-      "unknown-target": "unknown target: {target}"
+      "unknown-target": "/open works with github or linkedin"
     },
     "preview": "Open the terminal to try it"
   },
@@ -208,7 +220,7 @@
   "cria": {
     "label": "Cria, the site’s guide",
     "talk": "Talk to Cria",
-    "close": "Close tip",
+    "close": "Close Cria’s message",
     "tease": "Made for your visit",
     "legend": "Hover or tap anything in <mark>teal</mark> to see why.",
     "standard-greeting": "This is the standard version.",
@@ -328,7 +340,32 @@
         "label": "Plum Hunt",
         "progress": "{pieces} of 3 pieces",
         "how": "Your progress in the game, saved in this browser."
+      },
+      "usage": {
+        "label": "Analytics",
+        "all": "All allowed",
+        "anonymous": "Anonymous only",
+        "off": "Off",
+        "unanswered": "Not answered yet",
+        "how": "“Allow all” records your clicks, scrolling, reading time, answers to me, game progress, right and wrong console answers, hints and terminal command names, plus a replay of your visit with the messages in the browser console, and saves an ID in this browser. “Anonymous only” collects the same without the replay or the ID: a code made from your connection counts you instead. An analytics service keeps it in the EU. Any other text you type in the terminal, or as a game answer, is never sent."
+      },
+      "counts": {
+        "label": "Visit counts",
+        "how": "Counts every visit without cookies: page, country, device and the site that sent you here.",
+        "value": "Every visit, anonymously"
+      },
+      "errors": {
+        "label": "Errors and speed",
+        "how": "Receives errors and loading times, with your browser and device type, so Guilherme can fix problems.",
+        "value": "Sent automatically"
       }
+    },
+    "tracking": {
+      "ask": "Allow analytics?",
+      "details": "This website uses analytics to improve. You can change this any time in “See how”.",
+      "all": "Allow all",
+      "anonymous": "Anonymous only",
+      "off": "Turn off"
     }
   },
   "hunt": {

@@ -95,6 +95,23 @@ test.describe("Language switcher", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt");
   });
 
+  test("has a name in the page's language that includes its visible text", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const name = (translations: typeof enTranslations) =>
+      `PT-BR EN ${translations.links["switch-language"]}`;
+    const switcher = page.getByTestId("language-switcher");
+    await expect(switcher).toHaveAccessibleName(name(enTranslations), {
+      ignoreCase: true,
+    });
+
+    await clickLanguageSwitcher(page);
+    await expect(switcher).toHaveAccessibleName(name(ptTranslations), {
+      ignoreCase: true,
+    });
+  });
+
   test("keeps the address and the scroll position", async ({ page }) => {
     await page.goto("/?from=linkedin");
     await expect(page.getByTestId("cria")).toBeVisible();
@@ -158,9 +175,12 @@ test.describe("Terminal", () => {
     await page.getByTestId("terminal-open-button").click();
     await expect(page.getByTestId("terminal-dialog")).toBeVisible();
 
-    await page.mouse.click(10, 10);
-
-    await expect(page.getByTestId("terminal-dialog")).not.toBeVisible();
+    await expect(async () => {
+      await page.mouse.click(10, 10);
+      await expect(page.getByTestId("terminal-dialog")).toBeHidden({
+        timeout: 1_000,
+      });
+    }).toPass();
   });
 
   test("closes when the Escape key is pressed", async ({ page }) => {
@@ -238,6 +258,61 @@ test.describe("Terminal", () => {
   });
 });
 
+test.describe("Terminal accessibility", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("terminal-open-button").click();
+    await expect(page.getByTestId("terminal-input")).toBeFocused();
+  });
+
+  test("completes a command with Tab and lets the keyboard leave", async ({
+    page,
+  }) => {
+    const input = page.getByRole("combobox", { name: t["input-label"] });
+    await input.pressSequentially("/he");
+    await input.press("Tab");
+    await expect(input).toHaveValue("/help");
+    await expect(input).toBeFocused();
+
+    await input.press("Shift+Tab");
+    await expect(input).not.toBeFocused();
+  });
+
+  test("exposes the output and the selected suggestion", async ({ page }) => {
+    const input = page.getByRole("combobox", { name: t["input-label"] });
+    await expect(input).toHaveAttribute("aria-expanded", "false");
+    await input.pressSequentially("/");
+    await input.press("ArrowDown");
+    const selected = page.getByRole("option", { selected: true });
+    await expect(selected).toContainText("/help");
+    await expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      (await selected.getAttribute("id")) ?? "",
+    );
+
+    await input.fill("whoami");
+    await input.press("Enter");
+    await expect(
+      page.getByRole("log", { name: t["output-label"] }),
+    ).toContainText(t.commands.whoami.line1);
+  });
+
+  test("keeps the input visible while suggestions are open", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    const input = page.getByTestId("terminal-input");
+    await input.fill("/");
+    await input.press("ArrowUp");
+    for (let i = 0; i < 6; i++) await input.press("ArrowDown");
+
+    await expect(page.getByRole("option", { selected: true })).toBeInViewport({
+      ratio: 1,
+    });
+    await input.click();
+  });
+});
+
 test.describe("Cria", () => {
   test.use({ locale: "en-US", timezoneId: "America/New_York" });
 
@@ -248,9 +323,13 @@ test.describe("Cria", () => {
     return balloon;
   };
 
+  const chooseAnonymous = (page: Page) =>
+    page.getByText(enTranslations.cria.tracking.anonymous).click();
+
   test("greets by source and answers a hiring question", async ({ page }) => {
     await page.goto("/?from=linkedin");
     const balloon = await openBalloon(page);
+    await chooseAnonymous(page);
     await expect(balloon).toContainText("LinkedIn");
 
     await balloon.getByText(enTranslations.cria.intents.hiring).click();
@@ -262,9 +341,103 @@ test.describe("Cria", () => {
     await expect(balloon.locator('a[href^="mailto:"]')).toBeVisible();
   });
 
+  test("asks before tracking and lets visitors change their mind", async ({
+    page,
+  }) => {
+    const { tracking, "see-how": seeHow } = enTranslations.cria;
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+
+    await expect(balloon).toContainText(tracking.ask);
+    await chooseAnonymous(page);
+    await expect(balloon).toBeFocused();
+    await expect(balloon).toContainText(enTranslations.cria["what-brings-you"]);
+
+    await page.reload();
+    await openBalloon(page);
+    await expect(balloon).not.toContainText(tracking.ask);
+
+    await balloon.getByText(seeHow.open, { exact: true }).click();
+    await expect(balloon).toContainText(seeHow.usage.anonymous);
+    await page.getByTestId("tracking-off").click();
+    await expect(page.getByTestId("tracking-off")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(requests.filter((url) => url.includes("posthog"))).toEqual([]);
+  });
+
+  test("keeps keyboard focus on every step and after closing", async ({
+    page,
+  }) => {
+    const { intents, questions, "see-how": seeHow } = enTranslations.cria;
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+    const choose = async (name: string) => {
+      await balloon.getByRole("button", { name, exact: true }).press("Enter");
+      await expect(balloon).toBeFocused();
+    };
+
+    await choose(seeHow.open);
+    await choose(seeHow.back);
+    await choose(enTranslations.cria.tracking.anonymous);
+    await choose(intents.hiring);
+    await choose(questions.led.label);
+    await choose(enTranslations.cria["other-questions"]);
+    await choose(enTranslations.cria["change-answer"]);
+
+    await balloon
+      .getByRole("button", { name: enTranslations.cria.close })
+      .press("Enter");
+    await expect(balloon).toHaveCount(0);
+    await expect(page.getByTestId("cria")).toBeFocused();
+  });
+
+  test("lets the pointer reach an explanation and Escape close it", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Phones have no hover");
+    await page.goto("/?from=linkedin");
+    await openBalloon(page);
+    await chooseAnonymous(page);
+    const tooltip = page.getByRole("tooltip");
+    const guess = page.getByRole("button", {
+      name: enTranslations.cria.intents.hiring,
+    });
+
+    await guess.hover();
+    await expect(tooltip).toBeVisible();
+    await tooltip.hover();
+    await expect(tooltip).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
+  });
+
+  test("folds at the contact links and opens again when asked", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const balloon = await openBalloon(page);
+    const email = page.locator('footer a[href^="mailto:"]');
+
+    await email.scrollIntoViewIfNeeded();
+    await expect(balloon).toHaveCount(0);
+
+    await page.getByTestId("cria").click();
+    await expect(balloon).toBeVisible();
+
+    await email.focus();
+    await expect(balloon).toHaveCount(0);
+  });
+
   test("hides everything custom in the standard version", async ({ page }) => {
     await page.goto("/?from=linkedin");
     await openBalloon(page);
+    await chooseAnonymous(page);
     await expect(page.getByTestId("visitor-scene")).toBeVisible();
 
     await page.getByTestId("toggle-standard").click();
@@ -438,6 +611,115 @@ test.describe("Plum Hunt", () => {
     await page.reload();
     await expect(page.getByTestId("cria")).toBeVisible();
     await expect(prize).toHaveCount(0);
+  });
+});
+
+test("Nothing but Cria floats over the text on narrow screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByTestId("cria")).toHaveText(
+    new RegExp(enTranslations.cria.tease),
+  );
+
+  await page.locator("#experience").scrollIntoViewIfNeeded();
+  await page.locator("#teammates").scrollIntoViewIfNeeded();
+
+  await expect(page.getByTestId("terminal-open-button")).not.toBeInViewport();
+  await expect(page.getByTestId("cria")).not.toHaveText(
+    new RegExp(enTranslations.cria.tease),
+  );
+});
+
+test("Text at 200% fits a phone without scrolling sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(390);
+});
+
+test.describe("Results race", () => {
+  const runningLanes = (page: Page) =>
+    page
+      .getByTestId("race")
+      .evaluate(
+        (race) =>
+          race
+            .getAnimations({ subtree: true })
+            .filter(({ playState }) => playState === "running").length,
+      );
+
+  test("starts in view, ends on the real proportions and runs again", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const race = page.getByTestId("race");
+    await race.scrollIntoViewIfNeeded();
+    await expect.poll(() => runningLanes(page)).toBeGreaterThan(0);
+    await expect.poll(() => runningLanes(page), { timeout: 8_000 }).toBe(0);
+
+    const widths = await race
+      .locator(".race-lane")
+      .evaluateAll((lanes) =>
+        lanes.map((lane) => lane.getBoundingClientRect().width),
+      );
+    expect(widths[1] / widths[0]).toBeCloseTo(0.03, 2);
+
+    await race.getByRole("button").click();
+    await expect.poll(() => runningLanes(page)).toBeGreaterThan(0);
+  });
+
+  test("shows the final bars at once with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByTestId("race").scrollIntoViewIfNeeded();
+
+    expect(await runningLanes(page)).toBe(0);
+    await expect(page.getByTestId("race").getByRole("button")).toBeHidden();
+  });
+});
+
+test.describe("Motion", () => {
+  const countEndless = (page: Page) =>
+    page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter(
+            ({ effect, playState }) =>
+              playState === "running" &&
+              effect?.getTiming().iterations === Infinity,
+          ).length,
+    );
+
+  test("pauses and plays every endless animation", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByTestId("motion-toggle");
+    expect(await countEndless(page)).toBeGreaterThan(0);
+
+    await toggle.click();
+    await expect(toggle).toHaveText(enTranslations.footer["play-motion"]);
+    await expect.poll(() => countEndless(page)).toBe(0);
+
+    await toggle.click();
+    await expect.poll(() => countEndless(page)).toBeGreaterThan(0);
+  });
+
+  test("scrolls instantly and needs no pause with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    await expect(page.getByTestId("motion-toggle")).toBeHidden();
+    expect(await countEndless(page)).toBe(0);
   });
 });
 

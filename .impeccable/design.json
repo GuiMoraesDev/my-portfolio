@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T01:25:04Z",
+  "title": "Design System: guimoraes.dev",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0d020d",
+        "tonalRamp": [
+          "#371537",
+          "#731273",
+          "#a81aa8",
+          "#d921d9",
+          "#e453e4",
+          "#ec83ec",
+          "#f4b8f4",
+          "#f8edf8"
+        ]
+      },
+      "elevated": {
+        "role": "neutral",
+        "displayName": "Elevated",
+        "canonical": "#26101f",
+        "tonalRamp": [
+          "#301d2a",
+          "#5d274c",
+          "#88396f",
+          "#b04a8f",
+          "#c473aa",
+          "#d59bc2",
+          "#e7c6dc",
+          "#f5eff3"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#35182b",
+        "tonalRamp": [
+          "#2f1e29",
+          "#5b294a",
+          "#853c6c",
+          "#ac4e8c",
+          "#c176a7",
+          "#d29dc0",
+          "#e6c7db",
+          "#f5eff3"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Text Primary",
+        "canonical": "#fbf5f9",
+        "tonalRamp": [
+          "#301c2a",
+          "#5f264c",
+          "#8a376f",
+          "#b2478f",
+          "#c671aa",
+          "#d699c2",
+          "#e8c5dc",
+          "#f6eff3"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "#d6c2ce",
+        "tonalRamp": [
+          "#2b2227",
+          "#4f3545",
+          "#744e65",
+          "#956482",
+          "#af889f",
+          "#c6aaba",
+          "#deced8",
+          "#f4f1f3"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text Muted",
+        "canonical": "#b195a6",
+        "tonalRamp": [
+          "#2a2327",
+          "#4c3844",
+          "#705264",
+          "#906a81",
+          "#ab8c9f",
+          "#c2adba",
+          "#dcd0d8",
+          "#f3f1f2"
+        ]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Border Subtle",
+        "canonical": "#3f1c31",
+        "tonalRamp": [
+          "#2f1d28",
+          "#5c2947",
+          "#863c68",
+          "#ad4d87",
+          "#c275a3",
+          "#d39cbd",
+          "#e6c7d9",
+          "#f5eff3"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Border Strong",
+        "canonical": "#7a4568",
+        "tonalRamp": [
+          "#2d2028",
+          "#553048",
+          "#7c466a",
+          "#a05a88",
+          "#b780a4",
+          "#cba4be",
+          "#e2cbda",
+          "#f4f0f3"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Gold",
+        "canonical": "#ebb220",
+        "tonalRamp": [
+          "#392f13",
+          "#7a5b0b",
+          "#b28410",
+          "#e5ab15",
+          "#efc048",
+          "#f3d27c",
+          "#f8e5b4",
+          "#f9f5ec"
+        ]
+      },
+      "plum": {
+        "role": "tertiary",
+        "displayName": "Plum",
+        "canonical": "#ce8bb3",
+        "tonalRamp": [
+          "#301d28",
+          "#5d2748",
+          "#883a69",
+          "#b04a87",
+          "#c473a3",
+          "#d59bbd",
+          "#e7c6d9",
+          "#f5eff3"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "Blush",
+        "canonical": "#daa8c6",
+        "tonalRamp": [
+          "#301d28",
+          "#5d2848",
+          "#883a69",
+          "#af4b87",
+          "#c473a4",
+          "#d49bbd",
+          "#e7c6d9",
+          "#f5eff3"
+        ]
+      },
+      "visit": {
+        "role": "secondary",
+        "displayName": "Visit",
+        "canonical": "#7ff0e2",
+        "tonalRamp": [
+          "#143834",
+          "#0e776a",
+          "#14ad9a",
+          "#1ae0c7",
+          "#4dead7",
+          "#7ff0e2",
+          "#b6f6ee",
+          "#ecf8f7"
+        ]
+      },
+      "visit-soft": {
+        "role": "secondary",
+        "displayName": "Visit Soft",
+        "canonical": "#123b3b",
+        "tonalRamp": [
+          "#1a3232",
+          "#1f6666",
+          "#2d9494",
+          "#3abfbf",
+          "#67d1d1",
+          "#92dede",
+          "#c0ecec",
+          "#eef6f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "The new value of a measured result."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Jobs, focus areas, articles and projects."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentences."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, tools, old values and calls to action."
+      }
+    },
+    "shadows": [
+      {
+        "name": "balloon",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Cria's balloon."
+      },
+      {
+        "name": "window",
+        "value": "0 16px 48px rgba(0, 0, 0, 0.7)",
+        "purpose": "The open terminal."
+      }
+    ],
+    "motion": [
+      {
+        "name": "enter",
+        "value": "240ms ease-out",
+        "purpose": "Hero text on load."
+      },
+      {
+        "name": "balloon",
+        "value": "350ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cria's balloon opening."
+      },
+      {
+        "name": "race",
+        "value": "5s linear, times the bar's share",
+        "purpose": "Results race."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "terminal-dock",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The resume. One per view.",
+      "html": "<a class=\"ds-primary\" href=\"#\">My resume</a>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 6px; font: 500 14px Geist, sans-serif; text-decoration: none; transition: background 150ms; background: #fbf5f9; color: #0d020d; } .ds-primary:hover, .ds-primary:active { background: #fff; } .ds-primary:focus-visible { outline: 2px solid var(--color-accent-500, #ebb220); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The email.",
+      "html": "<a class=\"ds-secondary\" href=\"#\">Email me</a>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 6px; font: 500 14px Geist, sans-serif; text-decoration: none; transition: background 150ms; color: #fbf5f9; border: 1px solid #7a4568; box-sizing: border-box; } .ds-secondary:hover, .ds-secondary:active { background: #26101f; } .ds-secondary:focus-visible { outline: 2px solid var(--color-accent-500, #ebb220); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A tool name. Not interactive.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag { display: inline-block; padding: 6px 12px; border: 1px solid #3f1c31; border-radius: 6px; color: #d6c2ce; font: 12px 'Geist Mono', monospace; }"
+    },
+    {
+      "name": "Visitor Pill",
+      "kind": "chip",
+      "refersTo": "pill-visit",
+      "description": "Something made for the visitor, with a reason.",
+      "html": "<span class=\"ds-pill\">Same country as you</span>",
+      "css": ".ds-pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #123b3b; color: #7ff0e2; font: 500 12px/1.625 Geist, sans-serif; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "A whole-card link.",
+      "html": "<a class=\"ds-card\" href=\"#\"><strong>taskflow</strong><span class=\"ds-card-cta\">View code</span></a>",
+      "css": ".ds-card { display: flex; justify-content: space-between; padding: 24px; border: 1px solid #3f1c31; border-radius: 8px; background: #26101f; color: #fbf5f9; font: 500 18px Geist, sans-serif; text-decoration: none; transition: transform 200ms, border-color 200ms; } .ds-card:hover { transform: translateY(-2px); border-color: #7a4568; } .ds-card:active { transform: none; } .ds-card:focus-visible { outline: 2px solid var(--color-accent-500, #ebb220); outline-offset: 2px; } .ds-card-cta { color: #ebb220; font: 14px 'Geist Mono', monospace; }"
+    },
+    {
+      "name": "Results Race",
+      "kind": "custom",
+      "description": "Old and new results in true proportion.",
+      "html": "<div class=\"ds-race\"><div class=\"ds-race-old\"></div><div class=\"ds-race-new\"></div></div>",
+      "css": ".ds-race { display: grid; gap: 6px; width: 320px; } .ds-race-old, .ds-race-new { height: 5px; border-radius: 2px; } .ds-race-old { background: #7a4568; } .ds-race-new { width: 36%; background: #ebb220; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Plum Night Workshop",
+    "overview": "A dark plum room, lit softly from behind, where the work on the bench is easy to see. Large, plain type states what the work does, and yellow marks what was measured or what can be opened. The pixel pieces (logo, Cria, clock, Plum Hunt) are the owner's things in the room. They give it a person without standing in front of the evidence.\n\nThe North Star name was inferred from PRODUCT.md and the shipped page, not chosen in an interview.",
+    "keyCharacteristics": [
+      "Dark plum canvas with large, soft glows and no hard light",
+      "One sans for reading, one mono for facts",
+      "Yellow for actions and results, teal for anything made for the visitor",
+      "Pixel art for characters and objects, never for text to read"
+    ],
+    "rules": [
+      {
+        "name": "The Two Meanings Rule",
+        "body": "Gold means \"you can click this\" or \"this was measured\". Decoration never uses it, except the pixel art and the terminal's caret.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal Promise Rule",
+        "body": "Teal appears only on something made for the visitor, and it always says why.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Mono is for dates, numbers, commands and tool names. Sentences are always sans.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use the tokens in `src/styles/globals.css`; pixel art, flags and logos keep their own colors.",
+      "Do stop endless animations under `:root:has([data-paused=\"true\"])` and with reduced motion.",
+      "Do keep targets at least 24 px tall, and main buttons 44 px."
+    ],
+    "donts": [
+      "Don't give hover effects to things that cannot be clicked.",
+      "Don't let anything but Cria float over the text on narrow screens.",
+      "Don't use gradient text or easing that bounces.",
+      "Don't put a box around text that needs no frame."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f498758a702ccd6f4aed9f81248cc67f2298bcd4ca7a12c3de0bff4d358e58bc"
+  }
+}

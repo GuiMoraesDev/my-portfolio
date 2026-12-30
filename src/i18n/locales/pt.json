@@ -6,12 +6,14 @@
   },
   "links": {
     "home": "Início",
-    "contact": "Contato"
+    "contact": "Contato",
+    "switch-language": "Mudar para inglês"
   },
   "presentation": {
     "title": "Engenheiro de Software Sênior",
     "subtitle": "{years} anos em arquitetura de frontend, qualidade e desenvolvimento com IA. Trabalho remoto desde 2020 com times de produto nos Estados Unidos e na Suíça.",
     "my-resume": "Meu currículo",
+    "email-me": "Enviar e-mail",
     "headline": "Construo sistemas de frontend que continuam confiáveis enquanto produtos e times crescem.",
     "based-in": "Estou no Brasil, onde são",
     "availability": "Remoto · Inglês e português",
@@ -32,15 +34,18 @@
       },
       "achievements": {
         "title": "Conquistas",
+        "again": "Correr de novo",
         "tests": {
           "label": "Testes unitários, os mesmos 532",
           "before": "225 s",
-          "after": "6,7 s"
+          "after": "6,7 s",
+          "speed": "Corrida 45 vezes mais rápida que o tempo real"
         },
         "clicks": {
           "label": "Resposta ao clique em listas longas",
           "before": "111 ms",
-          "after": "menos de 40 ms"
+          "after": "menos de 40 ms",
+          "speed": "Corrida 45 vezes mais lenta que o tempo real"
         },
         "cpu": {
           "label": "CPU da extensão ao digitar",
@@ -125,16 +130,19 @@
   "footer": {
     "title": "Vamos construir algo confiável juntos.",
     "body": "Moro no Brasil e trabalho remotamente. O jeito mais rápido de falar comigo é por e-mail.",
-    "made-with-love": "Feito com café"
+    "made-with-love": "Feito com café",
+    "pause-motion": "Pausar animações",
+    "play-motion": "Retomar animações"
   },
   "terminal": {
-    "open-label": "Abrir terminal",
     "close-label": "Fechar terminal",
     "description": "Terminal interativo para explorar meu portfólio e entrar em contato.",
     "input-placeholder": "digite um comando...",
     "input-label": "Entrada do terminal",
+    "output-label": "Saída do terminal",
+    "suggestions-label": "Sugestões de comandos",
     "tagline": "Engenheiro de Software Sênior · React · Next.js · TypeScript",
-    "welcome": "Boas-vindas. Digite '/help' para ver os comandos.",
+    "welcome": "Boas-vindas. Escolha um comando abaixo ou digite:",
     "commands": {
       "help": {
         "description": "mostrar comandos disponíveis",
@@ -167,18 +175,22 @@
         "opening-linkedin": "Abrindo LinkedIn..."
       },
       "whoami": {
+        "description": "quem é essa pessoa",
         "line1": "Guilherme Moraes, Engenheiro de Software Sênior",
         "line2": "{years} anos em arquitetura de frontend, qualidade e desenvolvimento com IA."
       },
       "plum": {
         "description": "jogar Plum Hunt"
+      },
+      "sudo": {
+        "granted": "Permissão concedida. Ninguém pede root por acaso, então vamos conversar:"
       }
     },
     "errors": {
       "not-found": "comando não encontrado: {prefix}{cmd}",
       "not-found-suggestion": "comando não encontrado: {prefix}{cmd}. Você quis dizer {prefix}{suggestion}?",
       "try-help": "digite '/help' para ver os comandos disponíveis",
-      "unknown-target": "destino desconhecido: {target}"
+      "unknown-target": "/open funciona com github ou linkedin"
     },
     "preview": "Abra o terminal para testar"
   },
@@ -208,7 +220,7 @@
   "cria": {
     "label": "Cria, guia do site",
     "talk": "Falar com a Cria",
-    "close": "Fechar dica",
+    "close": "Fechar mensagem da Cria",
     "tease": "Feito para a sua visita",
     "legend": "Passe o mouse ou toque no que está em <mark>verde-água</mark> para ver o motivo.",
     "standard-greeting": "Esta é a versão padrão.",
@@ -328,7 +340,32 @@
         "label": "Plum Hunt",
         "progress": "{pieces} de 3 peças",
         "how": "Seu progresso no jogo, salvo neste navegador."
+      },
+      "usage": {
+        "label": "Análise de uso",
+        "all": "Tudo permitido",
+        "anonymous": "Só dados anônimos",
+        "off": "Desativada",
+        "unanswered": "Ainda sem resposta",
+        "how": "“Permitir tudo” registra seus cliques, a rolagem, o tempo de leitura, suas respostas para mim, o progresso no jogo, os acertos, erros e dicas no console e os nomes dos comandos do terminal, com uma gravação da sua visita e as mensagens do console do navegador, e salva um ID neste navegador. “Só dados anônimos” coleta o mesmo sem a gravação e sem o ID: um código criado a partir da sua conexão conta você. Um serviço de análise guarda tudo na União Europeia. Nenhum outro texto que você digita no terminal, ou como resposta do jogo, é enviado."
+      },
+      "counts": {
+        "label": "Contagem de visitas",
+        "how": "Conta todas as visitas sem cookies: página, país, dispositivo e o site que trouxe você aqui.",
+        "value": "Todas as visitas, de forma anônima"
+      },
+      "errors": {
+        "label": "Erros e velocidade",
+        "how": "Recebe erros e tempos de carregamento, com o tipo de navegador e dispositivo, para Guilherme corrigir problemas.",
+        "value": "Enviados automaticamente"
       }
+    },
+    "tracking": {
+      "ask": "Permitir análise de uso?",
+      "details": "Este site usa análise de uso para melhorar. Você pode mudar isso quando quiser em “Ver como”.",
+      "all": "Permitir tudo",
+      "anonymous": "Só dados anônimos",
+      "off": "Desativar"
     }
   },
   "hunt": {

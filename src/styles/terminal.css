@@ -22,9 +22,7 @@
 }
 
 .terminal-preview[data-docked="true"] {
-  position: fixed;
   z-index: 2;
-  width: 340px;
 }
 
 .terminal-preview[data-docked="true"]:hover {
@@ -84,38 +82,6 @@
   }
 
   .terminal-preview[data-docked="true"]:not(:hover) .terminal-lines {
-    visibility: hidden;
-  }
-}
-
-@media (max-width: 1199px) {
-  .terminal-preview[data-docked="true"] {
-    bottom: 20px;
-    left: 16px;
-    transform: scale(0.3);
-    transform-origin: 0 100%;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    animation: terminal-dock 0.4s ease backwards;
-  }
-
-  .terminal-preview[data-docked="true"]:not(:hover) .terminal-screen {
-    --edge: 130%;
-    opacity: 1;
-    filter: none;
-  }
-}
-
-@media (max-width: 699px) {
-  .terminal-preview[data-docked="true"]:hover {
-    z-index: 2;
-    transform: scale(0.3);
-  }
-
-  .terminal-preview[data-docked="true"] .terminal-prompt {
-    display: flex;
-  }
-
-  .terminal-preview[data-docked="true"] .terminal-lines {
     visibility: hidden;
   }
 }
@@ -186,17 +152,6 @@
 
 .terminal-window[data-state="closed"] {
   animation: terminal-close 0.28s ease-in forwards;
-}
-
-@keyframes terminal-dock {
-  from {
-    opacity: 0;
-    translate: -24px 0;
-    pointer-events: none;
-  }
-  99% {
-    pointer-events: none;
-  }
 }
 
 @keyframes terminal-launch {

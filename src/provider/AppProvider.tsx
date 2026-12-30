@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { type PropsWithChildren } from "react";
 
 import { LanguageProvider } from "./src/LanguageProvider";
+import { Tracking } from "./src/Tracking";
 import { VisitorProvider } from "./src/VisitorProvider";
 
 import { isTrackingEnabled } from "@/utils/tracking";
@@ -12,7 +13,10 @@ export const AppProvider = async ({ children }: PropsWithChildren) => {
 
   return (
     <LanguageProvider>
-      <VisitorProvider country={country}>{children}</VisitorProvider>
+      <VisitorProvider country={country}>
+        {children}
+        <Tracking />
+      </VisitorProvider>
       {isTrackingEnabled() && <Analytics />}
     </LanguageProvider>
   );

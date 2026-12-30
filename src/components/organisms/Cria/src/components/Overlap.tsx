@@ -45,14 +45,14 @@ export const OverlapBars = ({ visitor }: { visitor: Visitor }) => {
         time={visitor.time}
         start={WORKDAY_START}
         now={now}
-        className="bg-[#b0508c]"
+        className="bg-balloon-visitor"
       />
       <WorkdayBar
         label="Guilherme"
         time={visitor.homeTime}
         start={WORKDAY_START + visitor.hoursAhead}
         now={now}
-        className="bg-[#c98f00]"
+        className="bg-balloon-host"
       />
     </div>
   );

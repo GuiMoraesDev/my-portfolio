@@ -27,6 +27,7 @@ import {
   tellIntent,
   visitorStore,
 } from "@/stores/visitor";
+import { track } from "@/utils/analytics";
 
 const Legend = () => {
   const t = useTranslations("cria");
@@ -50,6 +51,7 @@ export const IntentQuestion = ({ visitor }: { visitor: Visitor }) => {
 
   const pick = (intent: Intent) => {
     tellIntent(intent);
+    track({ event: "cria_intent_told", properties: { answer: intent } });
     exciteCria({ duration: 1_600 });
   };
 

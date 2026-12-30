@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./cria.css";
 @import "./plum-hunt.css";
+@import "./race.css";
 @import "./terminal.css";
 @import "./visitor-scene.css";
 
@@ -26,9 +27,6 @@
   --color-plum-300: #ce8bb3;
   --color-plum-350: #6e1858;
   --color-plum-400: #57123f;
-  --color-plum-500: #49213b;
-  --color-plum-600: #421138;
-  --color-plum-700: #351726;
   --color-plum-900: #0d020d;
   --color-cyan-400: #1ff1da;
   --color-rose-400: #a47972;
@@ -43,6 +41,7 @@
   --color-visit-pale: #d4fbf5;
   --color-visit-mark: #c4f3ec;
   --color-visit-ink: #0b3b35;
+  --color-visit-shadow: #0d3a38;
 
   /* Speech balloon */
   --color-balloon-ink: #4a3342;
@@ -51,6 +50,8 @@
   --color-balloon-edge: #c9a9bd;
   --color-balloon-line: #e6d3df;
   --color-balloon-hover: #f0dfe9;
+  --color-balloon-visitor: #b0508c;
+  --color-balloon-host: #c98f00;
 
   /* Terminal UI chrome */
   --color-terminal-surface: #0d0d0d;
@@ -63,35 +64,22 @@
   /* Semantic colors */
   --color-bg-canvas: var(--night);
   --color-bg-elevated: #26101f;
+  --color-bg-card: #35182b;
   --color-text-primary: #fbf5f9;
   --color-text-secondary: #d6c2ce;
   --color-text-muted: #b195a6;
   --color-border-subtle: #3f1c31;
   --color-border-strong: #7a4568;
-
-  --breakpoint-ultra: 2000px;
+  --color-border-card: #5c2c4b;
 
   --animate-tail: tail 1s forwards;
   --animate-fill-dash: dash 1s linear forwards, fill 0.4s 0.6s linear forwards;
   --animate-download: download 650ms linear infinite;
-  --animate-gradient-x: gradient-x 3s ease infinite;
   --animate-terminal-caret: caret 1s steps(1) infinite;
 
   @keyframes caret {
     50% {
       opacity: 0;
-    }
-  }
-
-  @keyframes gradient-x {
-    0%,
-    100% {
-      background-size: 200% 200%;
-      background-position: left center;
-    }
-    50% {
-      background-size: 200% 200%;
-      background-position: right center;
     }
   }
 
@@ -156,12 +144,30 @@
   }
 }
 
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+}
+
 @layer base {
   body {
     background: var(--color-bg-canvas);
     color: var(--color-text-primary);
     font-family: var(--font-body);
     transition: background-color 0.6s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  blockquote {
+    text-wrap: pretty;
   }
 }
 
@@ -206,14 +212,6 @@
     }
   }
 
-  .motion-flow {
-    background: linear-gradient(90deg, #daa8c6, #c26e9f, #f2e2ec, #c26e9f) 0 50% /
-      200% 100%;
-    background-clip: text;
-    color: transparent;
-    animation: flow 9s ease-in-out infinite alternate;
-  }
-
   .backdrop-glow {
     background: radial-gradient(closest-side, currentColor, transparent);
     animation: glow 12s ease-in-out infinite alternate;
@@ -233,18 +231,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 140px;
     }
-
-    .motion-shrink {
-      animation: shrink ease-out backwards;
-      animation-timeline: view();
-      animation-range: entry 100% cover 45%;
-    }
-  }
-
-  @keyframes flow {
-    to {
-      background-position: 100% 50%;
-    }
   }
 
   @keyframes glow {
@@ -258,11 +244,18 @@
       opacity: 0;
     }
   }
+}
 
-  @keyframes shrink {
-    from {
-      width: 100%;
-    }
+:root:has([data-paused="true"]) {
+  .backdrop-glow {
+    animation-play-state: paused;
+  }
+
+  .animate-terminal-caret,
+  .portrait-blink,
+  .story-prompt,
+  .cria svg {
+    animation: none;
   }
 }
 

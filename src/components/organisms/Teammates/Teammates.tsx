@@ -14,14 +14,12 @@ export const Teammates = async () => {
 
   return (
     <section id="teammates" className="flex flex-col gap-7">
-      <h2 className="text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
-        {t("title")}
-      </h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{t("title")}</h2>
       <ul className="grid gap-4 md:grid-cols-3">
         {TEAMMATES.map(({ id, name }) => (
           <li
             key={id}
-            className="motion-rise motion-hover-lift rounded-xl border border-[#5c2c4b] bg-[#35182b] p-6 hover:border-border-strong"
+            className="motion-rise rounded-xl border border-border-card bg-bg-card p-6"
           >
             <figure className="flex flex-col gap-5">
               <figcaption className="flex min-h-16 items-center gap-3">
@@ -34,7 +32,7 @@ export const Teammates = async () => {
                 />
                 <span className="flex flex-col">
                   <span className="font-medium">{name}</span>
-                  <span className="text-[13px] text-plum-200">
+                  <span className="text-sm text-plum-200">
                     {t(`${id}.role`)}
                   </span>
                 </span>
@@ -50,7 +48,7 @@ export const Teammates = async () => {
         href={`${LINKEDIN_URL}/details/recommendations/`}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-fit text-sm text-plum-200 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+        className="w-fit py-0.5 text-sm text-accent-500 underline-offset-4 focus-ring hover:underline"
       >
         {t("read-more")}
       </a>

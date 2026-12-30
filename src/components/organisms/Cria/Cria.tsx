@@ -1,11 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { CriaBalloon } from "./src/components/CriaBalloon";
 import { CriaSprite } from "./src/components/CriaSprite";
+import { useFoldAtFooter } from "./src/hooks/useFoldAtFooter";
 
+import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useVisitor } from "@/provider/src/VisitorProvider";
 import { useStore } from "@/stores/createStore";
 import { hushCria, stageStore } from "@/stores/stage";
@@ -16,18 +18,33 @@ const canGreetRightAway = () => window.innerWidth > 700;
 export const Cria = () => {
   const t = useTranslations("cria");
   const visitor = useVisitor();
-  const { isTalking, isPeeking, isDancing } = useStore(stageStore);
+  const criaRef = useRef<HTMLButtonElement>(null);
+  const { isTalking, isPeeking, isDancing, news } = useStore(stageStore);
+  const { isFolded, unfold } = useFoldAtFooter({
+    isReady: !!visitor,
+    criaRef,
+  });
+
+  const isScrolled = useScrollCheck(isPageScrolled);
 
   useEffect(countVisit, []);
 
   if (!visitor) return null;
 
-  const isOpen = isPeeking || (isTalking ?? canGreetRightAway());
-  const isTeasing = !isOpen && isTalking === null && !visitor.isStandard;
+  const isGreeting = !isFolded && (isTalking ?? canGreetRightAway());
+  const isOpen = isPeeking || !!news || isGreeting;
+  const isTeasing =
+    !isOpen && !isScrolled && isTalking === null && !visitor.isStandard;
 
   const toggle = () => {
-    if (isOpen) hushCria();
-    else stageStore.set({ isTalking: true });
+    if (isOpen) return hushCria();
+    unfold();
+    stageStore.set({ isTalking: true });
+  };
+
+  const close = () => {
+    hushCria();
+    criaRef.current?.focus();
   };
 
   return (
@@ -35,17 +52,18 @@ export const Cria = () => {
       aria-label={t("label")}
       className="fixed right-[clamp(12px,2.5vw,32px)] bottom-5 z-10 flex flex-col items-end gap-3"
     >
-      {isOpen && <CriaBalloon visitor={visitor} />}
+      {isOpen && <CriaBalloon visitor={visitor} onClose={close} />}
 
       <button
+        ref={criaRef}
         type="button"
         data-testid="cria"
         data-dancing={isDancing}
-        aria-label={t("talk")}
         aria-expanded={isOpen}
         onClick={toggle}
-        className="cria relative cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+        className="cria relative cursor-pointer focus-ring"
       >
+        <span className="sr-only">{t("talk")}</span>
         <CriaSprite isAsking={isOpen && !isPeeking} />
         {!isOpen && (
           <span

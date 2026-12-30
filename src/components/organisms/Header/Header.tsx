@@ -11,13 +11,8 @@ import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useStore } from "@/stores/createStore";
 import { stageStore } from "@/stores/stage";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
-
-const linkClassName = twMerge(
-  "rounded-sm py-3 text-sm transition hover:text-text-primary",
-  focusRing,
-);
+const linkClassName =
+  "focus-ring rounded-sm py-3 text-sm transition hover:text-text-primary";
 
 export const Header = () => {
   const t = useTranslations("links");
@@ -33,17 +28,17 @@ export const Header = () => {
         isDocked && "bg-bg-canvas/88 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 md:px-8">
+      <div className="mx-auto flex min-h-16 w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 md:px-8">
         <a
           href="#top"
-          className={twMerge("flex items-center gap-2.5 rounded-sm", focusRing)}
+          className="flex items-center gap-2.5 rounded-sm focus-ring"
         >
           <LogoMark className="size-8" />
           <LogoWordmark className="hidden h-4.5 sm:block" />
           <span className="sr-only">{SITE_NAME}</span>
         </a>
 
-        <nav className="flex items-center gap-2 min-[380px]:gap-4">
+        <nav className="ml-auto flex flex-wrap items-center justify-end gap-x-2 min-[380px]:gap-x-4">
           <a
             href="#top"
             className={twMerge(
@@ -71,6 +66,7 @@ export const Header = () => {
 let scrollBeforeSwitch: number | null = null;
 
 const LanguageSwitcher = ({ className }: { className?: string }) => {
+  const t = useTranslations("links");
   const locale = useLocale();
   const router = useRouter();
 
@@ -94,15 +90,9 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
       disabled={isPending}
       type="button"
       data-testid="language-switcher"
-      aria-label={
-        locale === "en"
-          ? "Switch language to Portuguese"
-          : "Switch language to English"
-      }
       onClick={handleLanguageChange}
       className={twMerge(
-        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-[11px] tracking-wide uppercase transition disabled:cursor-wait disabled:opacity-60",
-        focusRing,
+        "inline-flex h-7 w-fit cursor-pointer items-center rounded-md border border-border-subtle p-0.5 font-mono text-xs uppercase focus-ring transition disabled:cursor-wait disabled:opacity-60",
         className,
       )}
     >
@@ -119,6 +109,7 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
           {option === "pt" ? "PT-BR" : "EN"}
         </span>
       ))}
+      <span className="sr-only">{t("switch-language")}</span>
     </button>
   );
 };

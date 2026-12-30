@@ -2,19 +2,14 @@
 
 import { useTranslations } from "next-intl";
 
-import { useScrollCheck } from "@/hooks/useScrollCheck";
+import { isPageScrolled, useScrollCheck } from "@/hooks/useScrollCheck";
 import { useStore } from "@/stores/createStore";
 import { openTerminal, stageStore } from "@/stores/stage";
 
-const SLOT_ID = "terminal-slot";
 const WIDE_LAYOUT = 1200;
-const HEADER_HEIGHT = 64;
 
-const isTerminalDocked = () => {
-  if (window.innerWidth >= WIDE_LAYOUT) return window.scrollY > 48;
-  const slot = document.getElementById(SLOT_ID);
-  return !!slot && slot.getBoundingClientRect().bottom < HEADER_HEIGHT;
-};
+const isTerminalDocked = () =>
+  window.innerWidth >= WIDE_LAYOUT && isPageScrolled();
 
 export const TerminalTrigger = () => {
   const t = useTranslations("terminal");
@@ -22,11 +17,11 @@ export const TerminalTrigger = () => {
   const { terminal } = useStore(stageStore);
 
   return (
-    <div id={SLOT_ID} className="terminal-slot">
+    <div className="terminal-slot">
       <button
         type="button"
         data-testid="terminal-open-button"
-        aria-label={t("open-label")}
+        aria-label={t("preview")}
         data-docked={isDocked}
         data-open={!!terminal?.isOpen}
         onClick={({ currentTarget }) => openTerminal({ from: currentTarget })}

@@ -40,18 +40,19 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-28">
       <section
+        id="intro"
         data-testid="presentation"
         className="flex flex-col gap-8 pt-10 md:pt-24"
       >
         <div className="flex flex-col gap-5">
           <p
             data-testid="my-title"
-            className="motion-enter font-mono text-sm text-accent-500"
+            className="motion-enter font-mono text-sm text-plum-200"
           >
             {t("presentation.title")}
           </p>
 
-          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
+          <h1 className="motion-enter motion-enter-delay-1 max-w-[18ch] text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl">
             {t("presentation.headline")}
           </h1>
 
@@ -59,7 +60,7 @@ export default async function Home() {
             {t("presentation.subtitle", { years: getYearsOfExperience() })}
           </p>
 
-          <p className="motion-enter motion-enter-delay-3 text-[15px] text-text-secondary">
+          <p className="motion-enter motion-enter-delay-3 text-text-secondary">
             {t("presentation.based-in")} <HomeTime /> ·{" "}
             {t("presentation.availability")}
           </p>
@@ -78,29 +79,30 @@ export default async function Home() {
 
       <Teammates />
 
-      <Section id="what-i-do" label={t("home.focus.label")}>
-        <ul className="grid gap-px overflow-hidden rounded-lg border border-border-subtle bg-border-subtle md:grid-cols-3">
-          {FOCUS_AREAS.map((area) => (
-            <li
-              key={area}
-              className="flex flex-col gap-2 bg-bg-canvas p-6 transition hover:bg-bg-elevated"
-            >
-              <h3 className="font-medium">{t(`home.focus.${area}.title`)}</h3>
-              <p className="text-sm leading-relaxed text-text-secondary">
-                {t(`home.focus.${area}.body`)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <SectionPair>
+        <Section id="what-i-do" label={t("home.focus.label")}>
+          <ul className="grid gap-8 md:grid-cols-3">
+            {FOCUS_AREAS.map((area) => (
+              <li key={area} className="flex flex-col gap-2">
+                <h3 className="text-lg font-medium">
+                  {t(`home.focus.${area}.title`)}
+                </h3>
+                <p className="leading-relaxed text-text-secondary">
+                  {t(`home.focus.${area}.body`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section id="tools" label={t("home.stack.label")}>
-        <ul className="flex flex-wrap gap-2">
-          {TOOLS.map((tool) => (
-            <Tag key={tool}>{tool}</Tag>
-          ))}
-        </ul>
-      </Section>
+        <Section id="tools" label={t("home.stack.label")}>
+          <ul className="flex flex-wrap gap-2">
+            {TOOLS.map((tool) => (
+              <Tag key={tool}>{tool}</Tag>
+            ))}
+          </ul>
+        </Section>
+      </SectionPair>
 
       <Relic name="disk" className="left-[38%]" />
 
@@ -112,17 +114,17 @@ export default async function Home() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                className="group flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 focus-ring"
               >
-                <span className="flex flex-col gap-1">
-                  <span className="font-medium">
+                <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
+                  <h3 className="text-lg font-medium">
                     {t(`home.writing.${id}.title`)}
                     <NewPostPill publishedAt={publishedAt} />
-                  </span>
-                  <span className="text-sm leading-relaxed text-text-secondary">
+                  </h3>
+                  <p className="leading-relaxed text-text-secondary">
                     {t(`home.writing.${id}.body`)}
-                  </span>
-                </span>
+                  </p>
+                </div>
                 <CallToAction>{t("home.writing.cta")}</CallToAction>
               </a>
             </li>
@@ -163,6 +165,10 @@ export default async function Home() {
   );
 }
 
+const SectionPair = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex flex-col gap-14">{children}</div>
+);
+
 const CallToAction = ({ children }: { children: React.ReactNode }) => (
   <span className="font-mono text-sm whitespace-nowrap text-accent-500">
     {children}{" "}
@@ -195,14 +201,14 @@ const ProjectCard = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
+      className="motion-hover-lift group flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-elevated p-6 focus-ring hover:border-border-strong has-data-custom:border-visit-edge has-data-custom:shadow-[0_0_48px_rgba(127,240,226,0.14)] md:flex-row md:items-center md:justify-between md:gap-8"
     >
       <div className="flex flex-col gap-2">
-        <h3 className="font-medium">
+        <h3 className="text-lg font-medium">
           {title}
           {pill}
         </h3>
-        <p className="max-w-[60ch] text-sm leading-relaxed text-text-secondary">
+        <p className="max-w-[60ch] leading-relaxed text-text-secondary">
           {description}
         </p>
       </div>

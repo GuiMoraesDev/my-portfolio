@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { type CSSProperties } from "react";
 
-import { Tag } from "@/components/atoms/Tag";
+import { Race } from "./src/components/Race";
+
 import { NearbyPill } from "@/components/molecules/VisitorPill";
 
 type Job = { id: string; country: "US" | "CH"; tools: string[] };
@@ -25,10 +27,13 @@ const JOBS: Job[] = [
 ];
 
 const ACHIEVEMENTS = [
-  { id: "tests", remaining: "3%" },
-  { id: "clicks", remaining: "36%" },
-  { id: "cpu", remaining: "5.5%" },
-];
+  { id: "tests", share: 0.03 },
+  { id: "clicks", share: 0.36 },
+  { id: "cpu", share: 0.055 },
+] as const;
+
+const latestIn = (country: Job["country"]) =>
+  JOBS.find((job) => job.country === country)?.id;
 
 export const Experience = async () => {
   const t = await getTranslations("home.experience");
@@ -39,9 +44,9 @@ export const Experience = async () => {
         <li
           key={id}
           id={id}
-          className="motion-rise group grid gap-x-8 gap-y-2 border-t border-border-subtle py-7 sm:grid-cols-[8.125rem_1fr]"
+          className="motion-rise grid gap-x-8 gap-y-2 border-t border-border-subtle py-7 sm:grid-cols-[8.125rem_1fr]"
         >
-          <p className="pt-0.75 font-mono text-[13px] text-text-muted transition group-hover:text-accent-500">
+          <p className="pt-0.75 font-mono text-sm text-text-muted">
             {t(`${id}.period`)}
           </p>
           <div className="flex min-w-0 flex-col gap-3">
@@ -49,18 +54,16 @@ export const Experience = async () => {
               <h3 className="text-lg font-medium">{t(`${id}.title`)}</h3>
               <p className="mt-0.5 text-sm text-text-muted">
                 {t(`places.${country}`)}
-                <NearbyPill country={country} />
+                {id === latestIn(country) && <NearbyPill country={country} />}
               </p>
             </div>
-            <p className="max-w-[62ch] text-[15px] leading-relaxed text-text-secondary">
+            <p className="max-w-[62ch] leading-relaxed text-text-secondary">
               {t(`${id}.body`)}
             </p>
             {id === "resquared" && <Achievements />}
-            <ul className="flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <Tag key={tool}>{tool}</Tag>
-              ))}
-            </ul>
+            <p className="font-mono text-sm text-text-muted">
+              {tools.join(" · ")}
+            </p>
           </div>
         </li>
       ))}
@@ -72,34 +75,38 @@ const Achievements = async () => {
   const t = await getTranslations("home.experience.achievements");
 
   return (
-    <>
-      <h4 className="mt-3 text-[15px] font-medium text-accent-500">
-        {t("title")}
-      </h4>
-      <ul className="mt-1 mb-2 flex flex-col gap-4.5">
-        {ACHIEVEMENTS.map(({ id, remaining }) => (
-          <li key={id} className="flex flex-col gap-2">
-            <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 text-sm">
-              <span className="text-text-secondary">{t(`${id}.label`)}</span>
-              <span className="font-mono text-[13px] text-text-muted">
-                {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
-                <span className="font-medium text-accent-500">
-                  {t(`${id}.after`)}
-                </span>
+    <Race title={t("title")} again={t("again")}>
+      {ACHIEVEMENTS.map(({ id, share }) => (
+        <li key={id} className="flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span className="text-text-secondary">{t(`${id}.label`)}</span>
+            <span className="font-mono text-text-muted">
+              {t(`${id}.before`)} <span aria-hidden>→</span>{" "}
+              <span className="font-body text-2xl font-medium tracking-tight text-accent-500">
+                {t(`${id}.after`)}
               </span>
-            </div>
-            <div
-              aria-hidden
-              className="h-1 overflow-clip rounded-xs bg-border-subtle"
-            >
-              <div
-                style={{ width: remaining }}
-                className="motion-shrink h-full rounded-xs bg-linear-to-r from-plum-300 to-accent-500"
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
+            </span>
+          </div>
+          <div aria-hidden className="flex flex-col gap-1.5">
+            <Lane share={1} className="bg-border-strong" />
+            <Lane share={share} className="bg-accent-500" />
+          </div>
+          {id !== "cpu" && (
+            <p className="race-note text-sm text-text-muted">
+              {t(`${id}.speed`)}
+            </p>
+          )}
+        </li>
+      ))}
+    </Race>
   );
 };
+
+type LaneProps = { share: number; className: string };
+
+const Lane = ({ share, className }: LaneProps) => (
+  <div
+    className={`race-lane ${className}`}
+    style={{ width: `${share * 100}%`, "--share": share } as CSSProperties}
+  />
+);

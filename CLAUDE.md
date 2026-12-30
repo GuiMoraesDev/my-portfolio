@@ -31,7 +31,7 @@ npm run test:unit -- --testPathPattern=<filename>
 - `src/components/molecules/` — composed atoms (SocialMedia, Section, BasedOn: the "Based on…" tooltip, VisitorPill)
 - `src/components/organisms/` — feature-level components (Header, Footer, Experience, Teammates, VisitorScene, Cria, PlumHunt, TerminalContact)
 
-Each component folder uses an `index.ts` barrel re-export and keeps the implementation in a same-named `.tsx` file.
+Each component folder uses an `index.ts` barrel re-export and keeps the implementation in a same-named `.tsx` file. This wins over any skill that says to avoid barrel files (e.g. `bundle-barrel-imports` in `vercel-react-best-practices`).
 
 **Pages:** only the home page exists (`src/app/[locale]/(home)/page.tsx`): hero, experience, teammates, focus areas, tools, writing, side projects. `Header` and `Footer` are rendered by `src/app/[locale]/layout.tsx` on every page.
 
@@ -45,7 +45,7 @@ Each component folder uses an `index.ts` barrel re-export and keeps the implemen
 
 - `views/TerminalContact.tsx` — the trigger, plus the dialog loaded client-only on first open
 - `views/TerminalDialog.tsx` — owns the Radix dialog and the command line state
-- `components/TerminalTrigger.tsx` — the tilted preview in the hero that docks to the left on scroll
+- `components/TerminalTrigger.tsx` — the tilted preview in the hero that docks to the left on scroll from 1200 px up
 - `components/TerminalWindow.tsx` — renders terminal lines, command chips and the `motion` drag wrapper
 - `components/TerminalInput.tsx` — input field and autocomplete suggestions
 - `hooks/useControlCommandLine.ts` — all command dispatch logic (slash commands + plain commands, history)
@@ -58,7 +58,11 @@ Each component folder uses an `index.ts` barrel re-export and keeps the implemen
 
 **Posts:** `src/posts/` holds Markdown drafts and templates that are not rendered yet (e.g. `draft/Engineering principles.md`, moved out of the removed `/principles` page).
 
-**Styling** uses Tailwind CSS v4 with `tailwind-merge` and `tailwind-variants`. Canonical class ordering is enforced by ESLint (`eslint-plugin-tailwind-canonical-classes`). Theme tokens live in `src/styles/globals.css`: prefer the semantic ones (e.g. `bg-bg-canvas`, `bg-bg-elevated`, `text-text-primary/secondary/muted`, `border-border-subtle/strong`, `text-accent-500`). Styles that need custom keyframes or docking positions sit next to it, one file per organism. Fonts are Geist (`font-body`/`font-title`) and Geist Mono (`font-mono`). `:root[data-plum]` is the Plum Hunt prize theme.
+**Design system:** `DESIGN.md` holds the visual rules (color meanings, text roles, spacing); read it before changing the UI.
+
+**Styling** uses Tailwind CSS v4 with `tailwind-merge` and `tailwind-variants`. Canonical class ordering is enforced by ESLint (`eslint-plugin-tailwind-canonical-classes`). Theme tokens live in `src/styles/globals.css`: prefer the semantic ones (e.g. `bg-bg-canvas`, `bg-bg-elevated`, `text-text-primary/secondary/muted`, `border-border-subtle/strong`, `text-accent-500`) and the `focus-ring` utility for keyboard focus. Styles that need custom keyframes or docking positions sit next to it, one file per organism. Fonts are Geist (`font-body`/`font-title`) and Geist Mono (`font-mono`). `:root[data-plum]` is the Plum Hunt prize theme. Endless animations must also stop under `:root:has([data-paused="true"])`, the footer's "Pause animations" button (`isMotionPaused` in `stageStore`).
+
+**Analytics**: Vercel Analytics counts every visit. PostHog (`src/utils/analytics.ts`, started by `Tracking` in `src/provider/src/`) loads only in production and only after the visitor answers Cria (`visitorStore.tracking`): `all` adds replays (with console output, for Plum Hunt) and a saved ID, `anonymous` is cookieless, `off` sends nothing. Send events with `track`; never send text the visitor typed, and add `ph-no-capture` to elements that show it. New data collection must be added to `cria.see-how`.
 
 **Observability**: Sentry is integrated via `@sentry/nextjs` with source map upload. `src/instrumentation.ts` / `src/instrumentation-client.ts` initialize it.
 

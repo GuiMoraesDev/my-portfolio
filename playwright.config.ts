@@ -44,6 +44,10 @@ export default defineConfig({
     command: `npm run build && npm run start -- -p ${PORT}`,
     url: BASE_URL,
     timeout: 180_000,
-    env: { NEXT_PUBLIC_VERCEL_ENV: "preview", SENTRY_AUTH_TOKEN: "" },
+    env: {
+      NEXT_PUBLIC_VERCEL_ENV: "preview",
+      NEXT_PUBLIC_POSTHOG_KEY: "test",
+      SENTRY_AUTH_TOKEN: "",
+    },
   },
 });
